@@ -28,3 +28,5 @@ desktop.ini
 wp-config.php
 wordpress/wp-content/uploads/*
 !wordpress/wp-content/uploads/.gitkeep
+
+.vercel
