@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Next.js / Vite build outputs
+.next/
+*/.next/
+out/
+dist/
+*/dist/
+.vercel/
+
+# Env & secrets
+.env
+.env.local
+.env*.local
+*/.env
+*/.env.local
+
+# Logs & OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# PHP / WordPress local overrides
+wp-config.php
+wordpress/wp-content/uploads/*
+!wordpress/wp-content/uploads/.gitkeep

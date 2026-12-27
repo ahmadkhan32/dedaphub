@@ -1,0 +1,128 @@
+/*
+Theme Name: DedaHub Education Consultancy
+Theme URI: https://www.dedaphub.com/
+Author: DedaHub Development Team
+Author URI: https://github.com/ahmadkhan32/dedaphub
+Description: Original Malaysia University Admission & Fee Portal WordPress theme using exact DedaHub logo colors (Navy #222E68, Gold #CCA847, Off-White #F9F9F7), zero gradients, full Admin Dashboard CRUD for universities, campuses, programmes, study levels, tuition fees (International vs Malaysian), intakes, scholarships, applications, enquiries, testimonials, CSV/JSON import, and scraping logs.
+Version: 1.0.0
+Requires at least: 6.4
+Requires PHP: 8.0
+License: GPL-2.0-or-later
+Text Domain: dedaphub-education
+*/
+
+:root {
+  --dh-navy: #222E68;
+  --dh-navy-dark: #151D44;
+  --dh-gold: #CCA847;
+  --dh-gold-dark: #B08A35;
+  --dh-canvas: #F9F9F7;
+  --dh-surface: #FFFFFF;
+  --dh-text: #22283A;
+  --dh-muted: #5A6275;
+  --dh-border: #DFE3EC;
+  --dh-container: 1200px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--dh-canvas);
+  color: var(--dh-text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Heebo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--dh-navy);
+  line-height: 1.25;
+  margin-top: 0;
+}
+a { color: var(--dh-navy); text-decoration: none; }
+a:hover { color: var(--dh-gold-dark); }
+img { max-width: 100%; height: auto; display: block; }
+.dh-container { max-width: var(--dh-container); margin: 0 auto; padding: 0 20px; }
+
+.dh-topbar { background: var(--dh-navy-dark); color: #FFFFFF; font-size: 13px; padding: 8px 0; }
+.dh-topbar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.dh-topbar a { color: #FFFFFF; }
+.dh-topbar a:hover { color: var(--dh-gold); }
+
+.dh-header { background: var(--dh-surface); border-bottom: 1px solid var(--dh-border); position: sticky; top: 0; z-index: 50; }
+.dh-header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 16px; }
+.dh-brand img { height: 50px; width: auto; }
+
+.dh-nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 22px; }
+.dh-nav li { position: relative; }
+.dh-nav a { font-weight: 600; font-size: 14px; color: var(--dh-navy); padding: 10px 0; display: inline-flex; align-items: center; gap: 4px; }
+.dh-nav a:hover { color: var(--dh-gold-dark); }
+.dh-nav .sub-menu {
+  display: none; position: absolute; left: 0; top: 100%; min-width: 240px;
+  background: var(--dh-surface); border: 1px solid var(--dh-border); border-top: 3px solid var(--dh-gold);
+  padding: 8px 0; flex-direction: column; gap: 0; z-index: 60;
+}
+.dh-nav li:hover > .sub-menu,
+.dh-nav li:focus-within > .sub-menu,
+.dh-nav li.is-open > .sub-menu { display: flex; }
+.dh-nav .sub-menu a { padding: 9px 16px; width: 100%; font-weight: 500; border-bottom: 1px solid #F1F3F7; }
+.dh-nav .sub-menu li:last-child a { border-bottom: 0; }
+.dh-nav .sub-menu a:hover { background: var(--dh-canvas); color: var(--dh-navy); }
+
+.dh-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 22px; border-radius: 6px; font-weight: 700; font-size: 14px;
+  border: 2px solid transparent; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease;
+}
+.dh-btn-primary { background: var(--dh-navy); color: #FFFFFF; }
+.dh-btn-primary:hover { background: var(--dh-navy-dark); color: #FFFFFF; }
+.dh-btn-gold { background: var(--dh-gold); color: var(--dh-navy-dark); }
+.dh-btn-gold:hover { background: var(--dh-gold-dark); color: #FFFFFF; }
+.dh-btn-outline { background: transparent; border-color: var(--dh-navy); color: var(--dh-navy); }
+.dh-btn-outline:hover { background: var(--dh-navy); color: #FFFFFF; }
+
+.dh-hero { background: var(--dh-navy); color: #FFFFFF; padding: 72px 0; border-bottom: 5px solid var(--dh-gold); }
+.dh-hero h1 { color: #FFFFFF; font-size: clamp(28px, 4vw, 46px); margin-bottom: 16px; }
+.dh-hero p { color: #E4E8F5; max-width: 640px; font-size: 17px; }
+
+.dh-section { padding: 64px 0; }
+.dh-section-alt { background: var(--dh-surface); border-top: 1px solid var(--dh-border); border-bottom: 1px solid var(--dh-border); }
+.dh-grid { display: grid; gap: 24px; }
+.dh-grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.dh-grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+.dh-card { background: var(--dh-surface); border: 1px solid var(--dh-border); border-radius: 8px; padding: 24px; }
+.dh-badge { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.dh-badge-navy { background: #E9ECF5; color: var(--dh-navy); }
+.dh-badge-gold { background: #FBF4DF; color: #7C5F16; border: 1px solid var(--dh-gold); }
+
+.dh-table-wrap { overflow-x: auto; border: 1px solid var(--dh-border); border-radius: 8px; background: #FFFFFF; }
+.dh-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.dh-table th { background: var(--dh-navy); color: #FFFFFF; text-align: left; padding: 12px 14px; font-size: 13px; }
+.dh-table td { padding: 12px 14px; border-bottom: 1px solid var(--dh-border); font-size: 14px; vertical-align: top; }
+.dh-table tr:last-child td { border-bottom: 0; }
+
+.dh-footer { background: var(--dh-navy-dark); color: #E4E8F5; padding: 56px 0 24px; border-top: 5px solid var(--dh-gold); }
+.dh-footer h3 { color: #FFFFFF; font-size: 16px; margin-bottom: 14px; }
+.dh-footer a { color: #D4DAE9; }
+.dh-footer a:hover { color: var(--dh-gold); }
+.dh-footer-bottom { border-top: 1px solid rgba(255,255,255,0.14); margin-top: 36px; padding-top: 20px; font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+.dh-whatsapp-float {
+  position: fixed; right: 20px; bottom: 20px; z-index: 90;
+  background: #1B7A43; color: #FFFFFF; border-radius: 50px; padding: 12px 18px;
+  font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px;
+  border: 2px solid #FFFFFF; box-shadow: 0 6px 18px rgba(21,29,68,0.22);
+}
+.dh-whatsapp-float:hover { background: #145F33; color: #FFFFFF; }
+
+.dh-mobile-toggle { display: none; background: var(--dh-navy); color: #FFFFFF; border: 0; padding: 8px 12px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+@media (max-width: 960px) {
+  .dh-mobile-toggle { display: inline-flex; }
+  .dh-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 2px solid var(--dh-gold); padding: 16px 20px; }
+  .dh-nav.is-open { display: block; }
+  .dh-nav ul { flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; }
+  .dh-nav li { width: 100%; }
+  .dh-nav .sub-menu { position: static; border: 0; border-left: 3px solid var(--dh-gold); margin-left: 12px; min-width: 0; display: flex; }
+}

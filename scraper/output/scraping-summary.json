@@ -1,0 +1,114 @@
+{
+  "target_url": "https://newwindowconsultancy.com",
+  "primary_data_reference_note": "https://www.dedaphub.com/ returned HTTP 401 Unauthorized (Squarespace) during pre-crawl verification; not bypassed.",
+  "started_at": "2026-12-27T18:57:25.382Z",
+  "completed_at": "2026-12-27T18:58:46.612Z",
+  "robots_txt": {
+    "url": "https://newwindowconsultancy.com/robots.txt",
+    "status": 200,
+    "raw": "User-agent: *\r\nAllow: /\r\nSitemap: https://newwindowconsultancy.com/sitemap.xml",
+    "disallow_rules": [],
+    "sitemaps_declared": [
+      "https://newwindowconsultancy.com/sitemap.xml"
+    ]
+  },
+  "sitemaps": [
+    {
+      "url": "https://newwindowconsultancy.com/sitemap.xml",
+      "status": 200,
+      "count": 6
+    },
+    {
+      "url": "https://newwindowconsultancy.com/sitemap_index.xml",
+      "status": 200,
+      "count": 6
+    },
+    {
+      "url": "https://newwindowconsultancy.com/page-sitemap.xml",
+      "status": 200,
+      "count": 14
+    },
+    {
+      "url": "https://newwindowconsultancy.com/post-sitemap.xml",
+      "status": 200,
+      "count": 6
+    },
+    {
+      "url": "https://newwindowconsultancy.com/edubin_megamenu-sitemap.xml",
+      "status": 200,
+      "count": 2
+    },
+    {
+      "url": "https://newwindowconsultancy.com/eb_header-sitemap.xml",
+      "status": 200,
+      "count": 5
+    },
+    {
+      "url": "https://newwindowconsultancy.com/eb_footer-sitemap.xml",
+      "status": 200,
+      "count": 2
+    },
+    {
+      "url": "https://newwindowconsultancy.com/category-sitemap.xml",
+      "status": 200,
+      "count": 3
+    }
+  ],
+  "wordpress_rest_totals": {
+    "pages": 14,
+    "posts": 6,
+    "categories": 6,
+    "tags": 10
+  },
+  "crawl_stats": {
+    "urls_discovered": 81,
+    "pages_processed": 60,
+    "successful_pages": 48,
+    "failed_pages": 12,
+    "skipped_by_robots": 0,
+    "blog_posts_collected": 6,
+    "nwc_university_cards_found": 24,
+    "nwc_unique_universities": 24,
+    "duplicates_removed": {
+      "pages": 0,
+      "posts": 0,
+      "universities": 0
+    }
+  },
+  "missing_fields": {
+    "pages": {
+      "title": 0,
+      "meta_description": 18,
+      "h1": 11,
+      "phone": 4,
+      "email": 4,
+      "address": 48,
+      "price": 48,
+      "opening_hours": 48,
+      "rating_reviews": 48
+    },
+    "universities": {
+      "name": 0,
+      "category": 0,
+      "address": 24,
+      "phone": 24,
+      "email": 24,
+      "website": 0,
+      "price": 24,
+      "opening_hours": 24,
+      "rating_reviews": 24
+    }
+  },
+  "output_files": [
+    "newwindow-pages.json",
+    "newwindow-pages.csv",
+    "pages.csv",
+    "newwindow-posts.json",
+    "newwindow-posts.csv",
+    "newwindow-universities.json",
+    "newwindow-universities.csv",
+    "newwindow-navigation.json",
+    "failed-urls.json",
+    "scraping-summary.json"
+  ]
+}

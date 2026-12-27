@@ -1,0 +1,122 @@
+[
+  {
+    "label": "Home",
+    "href": "https://newwindowconsultancy.com/",
+    "isDropdownParent": false,
+    "inSubmenu": false
+  },
+  {
+    "label": "About",
+    "href": "#",
+    "isDropdownParent": true,
+    "inSubmenu": false
+  },
+  {
+    "label": "About",
+    "href": "https://newwindowconsultancy.com/about/",
+    "isDropdownParent": false,
+    "inSubmenu": false
+  },
+  {
+    "label": "Success Gallery",
+    "href": "https://newwindowconsultancy.com/gallery/",
+    "isDropdownParent": false,
+    "inSubmenu": false
+  },
+  {
+    "label": "Partners Engagement",
+    "href": "https://newwindowconsultancy.com/partners-engagement/",
+    "isDropdownParent": false,
+    "inSubmenu": false
+  },
+  {
+    "label": "FAQS",
+    "href": "https://newwindowconsultancy.com/faqs/",
+    "isDropdownParent": false,
+    "inSubmenu": false
+  },
+  {
+    "label": "Our Branches",
+    "href": "https://newwindowconsultancy.com/contact/",
+    "isDropdownParent": false,
+    "inSubmenu": false
+  },
+  {
+    "label": "Universities",
+    "href": "https://newwindowconsultancy.com/universities/",
+    "isDropdownParent": false,
+    "inSubmenu": false
+  },
+  {
+    "label": "Resources",
+    "href": "",
+    "isDropdownParent": true,
+    "inSubmenu": false
+  },
+  {
+    "label": "Academic Pathway & EMGS Stage",
+    "href": "https://drive.google.com/drive/folders/1H7nnBtNvBF6q3FTStF7teKWdmQfgP29E/?usp=sharing",
+    "isDropdownParent": true,
+    "inSubmenu": false
+  },
+  {
+    "label": "Application Checklist",
+    "href": "https://drive.google.com/drive/folders/1Rs4yJ35JZeySP7LmJYNZNEoRQmZaXu2n/?usp=drive_link",
+    "isDropdownParent": true,
+    "inSubmenu": false
+  },
+  {
+    "label": "Passport Submission Guidelines",
+    "href": "https://drive.google.com/file/d/1d14ymF6Hv6nJYVZEyAxJfUskEfxwRWtN/view/?usp=drive_link",
+    "isDropdownParent": true,
+    "inSubmenu": false
+  },
+  {
+    "label": "Photo Submission Guidelines",
+    "href": "https://drive.google.com/file/d/1N8B0zZjC4DpapHlVSmtGZzOqDH-owm9S/view/?usp=drive_link",
+    "isDropdownParent": true,
+    "inSubmenu": false
+  },
+  {
+    "label": "Student Arrival Guidelines",
+    "href": "https://drive.google.com/file/d/1PG-c7wEC2hZiOaXxllUS5XQtfXoNvaFM/view/?usp=drive_link",
+    "isDropdownParent": true,
+    "inSubmenu": false
+  },
+  {
+    "label": "Malaysia Digital Arrival Card",
+    "href": "https://imigresen-online.imi.gov.my/mdac/main/",
+    "isDropdownParent": true,
+    "inSubmenu": false
+  },
+  {
+    "label": "Tourist Visa Checklist",
+    "href": "https://drive.google.com/drive/folders/16N-2ozCjQizBnhZrSr5iwY_JW1mfunTi/",
+    "isDropdownParent": true,
+    "inSubmenu": false
+  },
+  {
+    "label": "Health Declaration Form",
+    "href": "https://drive.google.com/drive/folders/1830ESpAlizvi1_1pyEtzvoDsCjBZ3AzW/",
+    "isDropdownParent": true,
+    "inSubmenu": false
+  },
+  {
+    "label": "Services",
+    "href": "https://newwindowconsultancy.com/services/",
+    "isDropdownParent": false,
+    "inSubmenu": false
+  },
+  {
+    "label": "Track Application",
+    "href": "https://newwindowconsultancy.com/track-application/",
+    "isDropdownParent": false,
+    "inSubmenu": false
+  },
+  {
+    "label": "Become Agent/Partner",
+    "href": "https://newwindowconsultancy.com/become-b2b-agent/",
+    "isDropdownParent": false,
+    "inSubmenu": false
+  }
+]

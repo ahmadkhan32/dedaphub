@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DedaHub MongoDB Collections Schema",
+  "description": "MongoDB validation schema for the university web-scraping assignment alongside relational Supabase PostgreSQL schema.",
+  "collections": {
+    "scraped_pages": {
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["url", "title", "category", "status_code", "scraped_at"],
+          "properties": {
+            "url": { "bsonType": "string", "description": "Canonical unique page URL (unique index)." },
+            "canonical_url": { "bsonType": "string" },
+            "title": { "bsonType": "string" },
+            "name": { "bsonType": "string" },
+            "category": {
+              "enum": [
+                "homepage", "about", "services", "contact", "faq", "gallery",
+                "listing_universities", "listing_blog", "category_archive", "tag_archive",
+                "paginated_archive", "megamenu_template", "header_template", "footer_template",
+                "lead_form", "utility", "legal", "page_or_post", "unknown"
+              ]
+            },
+            "status_code": { "bsonType": "int" },
+            "h1": { "bsonType": "string" },
+            "h2_headings": { "bsonType": "array", "items": { "bsonType": "string" } },
+            "meta_description": { "bsonType": "string" },
+            "phone": { "bsonType": "string" },
+            "email": { "bsonType": "string" },
+            "address": { "bsonType": "string" },
+            "city_location": { "bsonType": "string" },
+            "website": { "bsonType": "string" },
+            "price": { "bsonType": "string" },
+            "opening_hours": { "bsonType": "string" },
+            "rating_reviews": { "bsonType": "string" },
+            "image_urls": { "bsonType": "array", "items": { "bsonType": "string" } },
+            "has_wp_pagination": { "bsonType": "bool" },
+            "word_count": { "bsonType": "int" },
+            "scraped_at": { "bsonType": "string" }
+          }
+        }
+      },
+      "indexes": [
+        { "keys": { "url": 1 }, "options": { "unique": true } },
+        { "keys": { "category": 1 } }
+      ]
+    },
+    "universities": {
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["name", "slug", "university_type", "city", "country"],
+          "properties": {
+            "name": { "bsonType": "string" },
+            "slug": { "bsonType": "string" },
+            "university_type": { "enum": ["public", "private", "branch_campus"] },
+            "tier": { "enum": ["top_ranking", "mid_budget", "low_budget", "research_university"] },
+            "city": { "bsonType": "string" },
+            "state": { "bsonType": "string" },
+            "country": { "bsonType": "string" },
+            "website": { "bsonType": "string" },
+            "official_fee_url": { "bsonType": "string" },
+            "phone": { "bsonType": "string" },
+            "email": { "bsonType": "string" },
+            "description": { "bsonType": "string" },
+            "verification_status": { "enum": ["verified_official", "estimated_range", "pending_verification"] },
+            "fees": {
+              "bsonType": "array",
+              "items": {
+                "bsonType": "object",
+                "required": ["study_level", "student_category", "currency", "fee_period"],
+                "properties": {
+                  "programme_name": { "bsonType": "string" },
+                  "study_level": { "enum": ["foundation", "diploma", "bachelor", "masters", "phd"] },
+                  "student_category": { "enum": ["international", "malaysian"] },
+                  "tuition_fee_min": { "bsonType": "number" },
+                  "tuition_fee_max": { "bsonType": "number" },
+                  "currency": { "enum": ["MYR", "USD"] },
+                  "fee_period": { "enum": ["total_programme", "per_year", "per_semester"] },
+                  "sst_applicable": { "bsonType": "bool" },
+                  "academic_year": { "bsonType": "string" },
+                  "source_url": { "bsonType": "string" },
+                  "fee_status": { "enum": ["verified_official", "estimated_range", "unverified"] }
+                }
+              }
+            }
+          }
+        }
+      },
+      "indexes": [
+        { "keys": { "slug": 1 }, "options": { "unique": true } },
+        { "keys": { "university_type": 1, "city": 1 } }
+      ]
+    },
+    "scraping_runs": {
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["target_url", "started_at", "completed_at", "crawl_stats"],
+          "properties": {
+            "target_url": { "bsonType": "string" },
+            "started_at": { "bsonType": "string" },
+            "completed_at": { "bsonType": "string" },
+            "robots_txt": { "bsonType": "object" },
+            "crawl_stats": { "bsonType": "object" },
+            "missing_fields": { "bsonType": "object" }
+          }
+        }
+      }
+    }
+  }
+}

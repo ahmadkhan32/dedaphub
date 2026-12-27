@@ -1,0 +1,16 @@
+{
+  "name": "dedaphub-scraper",
+  "version": "1.0.0",
+  "description": "Respectful educational Node.js web scraper for New Window Consultancy structure analysis and Malaysia university dataset export.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "crawl": "node src/index.js",
+    "export-portal": "node src/export-portal-dataset.js"
+  },
+  "dependencies": {
+    "axios": "^1.8.4",
+    "cheerio": "^1.0.0",
+    "csv-stringify": "^6.5.2"
+  }
+}

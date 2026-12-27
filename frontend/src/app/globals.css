@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+:root {
+  /* Exact colors measured directly from uploaded DedaHub logo (media_1798396951610_531106b4.jpg) */
+  --dh-navy: #222E68;        /* Primary D stroke, node connectors, "Dedap" wordmark */
+  --dh-navy-dark: #151D44;   /* Flat darkened navy for top bar, footer, hover states */
+  --dh-gold: #CCA847;        /* Academic mortarboard cap, hub circle, "Hub" wordmark */
+  --dh-gold-dark: #B08A35;   /* Cap shadow band — borders, hover states, accessible text accent */
+  --dh-gold-soft: #FBF4DF;   /* Flat subtle highlight tint for badges/callouts */
+  --dh-navy-soft: #E9ECF5;   /* Flat subtle tint for category badges & secondary pills */
+  --dh-canvas: #F9F9F7;      /* Exact logo background off-white */
+  --dh-surface: #FFFFFF;     /* Crisp white card & table surface */
+  --dh-text: #22283A;        /* High-contrast charcoal body text */
+  --dh-muted: #5A6275;       /* Secondary body text */
+  --dh-border: #DFE3EC;      /* Flat crisp structural border */
+}
+
+@theme inline {
+  --color-dh-navy: #222E68;
+  --color-dh-navy-dark: #151D44;
+  --color-dh-gold: #CCA847;
+  --color-dh-gold-dark: #B08A35;
+  --color-dh-gold-soft: #FBF4DF;
+  --color-dh-navy-soft: #E9ECF5;
+  --color-dh-canvas: #F9F9F7;
+  --color-dh-surface: #FFFFFF;
+  --color-dh-text: #22283A;
+  --color-dh-muted: #5A6275;
+  --color-dh-border: #DFE3EC;
+  --font-sans: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Heebo", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--dh-canvas);
+  color: var(--dh-text);
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Heebo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--dh-gold-dark);
+  outline-offset: 2px;
+}
+
+.dh-container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+/* Strictly NO gradients — flat, authoritative academic styling */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--dh-navy);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.7rem 1.35rem;
+  border-radius: 0.375rem;
+  border: 2px solid var(--dh-navy);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn-primary:hover {
+  background-color: var(--dh-navy-dark);
+  border-color: var(--dh-navy-dark);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--dh-gold);
+  color: var(--dh-navy-dark);
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.7rem 1.35rem;
+  border-radius: 0.375rem;
+  border: 2px solid var(--dh-gold);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btn-gold:hover {
+  background-color: var(--dh-gold-dark);
+  border-color: var(--dh-gold-dark);
+  color: #FFFFFF;
+}
+
+.btn-outline-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--dh-navy);
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.7rem 1.35rem;
+  border-radius: 0.375rem;
+  border: 2px solid var(--dh-navy);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn-outline-navy:hover {
+  background-color: var(--dh-navy);
+  color: #FFFFFF;
+}
+
+.btn-outline-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.7rem 1.35rem;
+  border-radius: 0.375rem;
+  border: 2px solid #FFFFFF;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn-outline-white:hover {
+  background-color: #FFFFFF;
+  color: var(--dh-navy-dark);
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "color": {
+      "customGradient": false,
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        { "slug": "dedap-navy", "color": "#222E68", "name": "DedaHub Navy" },
+        { "slug": "dedap-navy-dark", "color": "#151D44", "name": "DedaHub Dark Navy" },
+        { "slug": "dedap-gold", "color": "#CCA847", "name": "DedaHub Gold" },
+        { "slug": "dedap-gold-dark", "color": "#B08A35", "name": "DedaHub Deep Gold" },
+        { "slug": "dedap-canvas", "color": "#F9F9F7", "name": "Academic Off-White" },
+        { "slug": "surface-white", "color": "#FFFFFF", "name": "Surface White" },
+        { "slug": "body-ink", "color": "#22283A", "name": "Body Ink" },
+        { "slug": "muted-slate", "color": "#5A6275", "name": "Muted Slate" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        { "slug": "heebo", "fontFamily": "\"Heebo\", system-ui, sans-serif", "name": "Heebo (Headings)" },
+        { "slug": "open-sans", "fontFamily": "\"Open Sans\", system-ui, sans-serif", "name": "Open Sans (Body)" }
+      ]
+    },
+    "layout": {
+      "contentSize": "1200px",
+      "wideSize": "1320px"
+    }
+  }
+}
