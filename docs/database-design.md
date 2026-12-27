@@ -32,12 +32,12 @@ erDiagram
 8. `admission_requirements` — Academic grade threshold, English requirement (IELTS/TOEFL/MUET), required documents JSONB.
 9. `intakes` — Intake name, start month, application deadline, status.
 10. `scholarships` — Award coverage, eligibility (`international`/`malaysian`/`both`), levels JSONB, source URL.
-11. `enquiries` — Public-insert, admin-managed counselling/application enquiries with workflow status (`new` → `contacted` → `shortlisting` → `applied` → `visa_stage` → `closed`).
+11. `enquiries` — Private, server-written requests including country, country_code, dial_code and nullable phone and email with workflow status (`new` → `contacted` → `shortlisting` → `applied` → `visa_stage` → `closed`).
 12. `testimonials` — Student quotes managed from CMS admin.
 13. `scraping_logs` — Crawl summary telemetry stored after each scraper run.
 14. `site_settings` — Mirrors WordPress Admin Dashboard settings (logo, phone, WhatsApp, FB/IG/GitHub URLs, flat brand colors).
 
-Row Level Security (RLS) is enabled on all 14 tables: public `SELECT` only for published catalog data; public `INSERT` only for `enquiries`; `authenticated`/`service_role` required for admin reads/updates/deletes.
+Row level security is enabled. Anonymous and signed-in clients have no direct access to student submissions. The server uses the service role for Supabase intake. Public fee reads require a published matching institution and programme, verified status, year, source and date. See the [upgrade instructions](portal-deployment.md).
 
 ## 3. CSV Schema (`scraper/output/*.csv`)
 
@@ -45,7 +45,7 @@ Row Level Security (RLS) is enabled on all 14 tables: public `SELECT` only for p
 - **`newwindow-universities.csv`**: `sn, name, slug, category, source_table, country, city_location, address, phone, email, website, fee_structure_label, fee_schedule_url, price, description, features, opening_hours, rating_reviews, listing_url, image_urls, verification_status, scraped_at`
 - **`universities.csv`**: `name, short_name, slug, university_type, tier, country, city, state, established_year, website, official_fee_url, campuses, intakes, highlights, description, verification_status, source_note`
 - **`programmes.csv`**: `university_slug, university_name, university_type, study_level, course_area, name, slug, duration_months, official_url`
-- **`fees.csv`**: `university_slug, university_name, university_type, study_level, programme_name, student_category, tuition_fee_min, tuition_fee_max, currency, fee_period, registration_fee, sst_applicable, sst_rate_percent, academic_year, source_url, fee_status, notes`
+- **`fees.csv`**: `university_slug, university_name, university_type, study_level, programme_name, student_category, tuition_fee_min, tuition_fee_max, currency, fee_period, academic_year, source_url, fee_status, verified_at, notes`
 
 ## 4. JSON Schema (`scraper/output/*.json`)
 

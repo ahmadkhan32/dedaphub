@@ -13,7 +13,7 @@ $email = dedaphub_get_setting('contact_email', 'info@dedaphub.com');
 $fb    = dedaphub_get_setting('facebook_url', '');
 $ig    = dedaphub_get_setting('instagram_url', '');
 $gh    = dedaphub_get_setting('github_url', 'https://github.com/ahmadkhan32/dedaphub');
-$logo  = dedaphub_get_setting('logo_url', DEDAPHUB_URI . '/assets/images/dedaphub-logo.jpg');
+$logo  = dedaphub_get_setting('logo_url', DEDAPHUB_URI . '/assets/images/dedaphub.webp');
 ?>
 <div class="dh-topbar">
   <div class="dh-container dh-topbar-inner">

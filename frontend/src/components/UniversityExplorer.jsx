@@ -13,7 +13,7 @@ export default function UniversityExplorer({ universities, initialType = 'all' }
     const q = query.trim().toLowerCase();
     return universities.filter((u) => {
       if (type !== 'all' && u.type !== type) return false;
-      if (level !== 'all' && !u.fees.some((f) => f.level === level)) return false;
+      if (level !== 'all' && !u.programmes.some((f) => f.level === level)) return false;
       if (q) {
         const hay = `${u.name} ${u.shortName} ${u.city} ${u.state} ${u.description}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -51,7 +51,7 @@ export default function UniversityExplorer({ universities, initialType = 'all' }
             <option value="all">All Types ({universities.length})</option>
             <option value="public">Public Universities (IPTA)</option>
             <option value="private">Private Universities (IPTS)</option>
-            <option value="branch_campus">Branch Campuses (UK/AU)</option>
+            <option value="branch_campus">Branch campuses</option>
           </select>
         </div>
         <div>
@@ -75,7 +75,8 @@ export default function UniversityExplorer({ universities, initialType = 'all' }
       </div>
 
       <p className="text-sm text-[#5A6275] mb-5">
-        Showing <strong className="text-[#222E68]">{filtered.length}</strong> of {universities.length} Malaysian universities.
+        Showing <strong className="text-[#222E68]">{filtered.length}</strong> of {universities.length}{' '}
+        Malaysian universities.
       </p>
 
       {filtered.length ? (

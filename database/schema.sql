@@ -118,7 +118,7 @@ create table if not exists public.programme_fees (
   fee_period text not null default 'total_programme'
     check (fee_period in ('total_programme', 'per_year', 'per_semester')),
   intake text,
-  academic_year text default '2025/2026',
+  academic_year text,
   source_url text,
   verified_at timestamptz,
   fee_status text not null default 'estimated_range'
@@ -172,11 +172,14 @@ create table if not exists public.scholarships (
 create table if not exists public.enquiries (
   id uuid primary key default gen_random_uuid(),
   enquiry_type text not null default 'counselling'
-    check (enquiry_type in ('counselling', 'application', 'fee_quote', 'partner_agent')),
+    check (enquiry_type in ('counselling', 'application', 'fee_quote', 'partner_agent', 'registration', 'contact')),
   full_name text not null,
-  email text not null,
-  phone text not null,
-  nationality text default 'Pakistan',
+  country text not null check (length(trim(country))>0),
+  country_code varchar(2) not null check (country_code ~ '^[A-Z]{2}$'),
+  dial_code varchar(4) check (dial_code ~ '^\+[1-9][0-9]{0,2}$'),
+  email text,
+  phone text,
+  nationality text,
   preferred_level text check (preferred_level in ('foundation', 'diploma', 'bachelor', 'masters', 'phd')),
   preferred_university_id uuid references public.universities(id) on delete set null,
   preferred_university_name text,
@@ -254,14 +257,20 @@ create policy "Public read study_levels" on public.study_levels for select using
 create policy "Public read courses" on public.courses for select using (true);
 create policy "Public read programmes" on public.programmes for select using (is_published = true);
 create policy "Public read fee_sources" on public.fee_sources for select using (true);
-create policy "Public read programme_fees" on public.programme_fees for select using (true);
+create policy "Public read programme_fees" on public.programme_fees for select using (
+  fee_status='verified_official' and verified_at <= now() and source_url like 'https://%'
+  and academic_year ~ '^[0-9]{4}(/[0-9]{4})?$' and tuition_fee_min > 0 and tuition_fee_max >= tuition_fee_min
+  and exists (select 1 from public.programmes p join public.universities u on u.id=p.university_id
+              where p.id=programme_fees.programme_id and p.university_id=programme_fees.university_id
+              and p.is_published and u.is_published)
+);
 create policy "Public read admission_requirements" on public.admission_requirements for select using (true);
 create policy "Public read intakes" on public.intakes for select using (true);
 create policy "Public read scholarships" on public.scholarships for select using (is_active = true);
 create policy "Public read testimonials" on public.testimonials for select using (is_published = true);
 create policy "Public read site_settings" on public.site_settings for select using (true);
 
--- Enquiries: anyone can submit, only authenticated/service role can read/modify
-create policy "Public insert enquiries" on public.enquiries for insert with check (true);
-create policy "Authenticated manage enquiries" on public.enquiries for all using (auth.role() = 'authenticated' or auth.role() = 'service_role');
+-- Enquiries are private. Only server credentials may access submissions.
+revoke all on public.enquiries from anon, authenticated;
+grant insert, select, update, delete on public.enquiries to service_role;
 create policy "Authenticated read scraping_logs" on public.scraping_logs for select using (auth.role() = 'authenticated' or auth.role() = 'service_role');

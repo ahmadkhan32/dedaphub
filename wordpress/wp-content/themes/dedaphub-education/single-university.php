@@ -6,11 +6,12 @@ while (have_posts()): the_post();
   $website  = get_post_meta($uni_id, '_dh_website', true);
   $fee_url  = get_post_meta($uni_id, '_dh_official_fee_url', true);
   $note     = get_post_meta($uni_id, '_dh_source_note', true);
-  $fees     = get_posts(array(
-    'post_type'      => 'tuition_fee',
-    'posts_per_page' => 100,
-    'meta_query'     => array(array('key' => '_dh_university_id', 'value' => $uni_id)),
-  ));
+  $fees = [];
+  if (function_exists('dh_catalogue')) {
+      foreach (dh_catalogue()['universities'] as $school) {
+          if ($school['id']===$uni_id) $fees=$school['fees'];
+      }
+  }
 ?>
 <section class="dh-hero" style="padding:48px 0;">
   <div class="dh-container">
@@ -41,28 +42,22 @@ while (have_posts()): the_post();
             <th>Student Category</th>
             <th>Tuition Range</th>
             <th>Period</th>
-            <th>6% SST</th>
+            <th>Year and verification</th>
             <th>Source</th>
           </tr>
         </thead>
         <tbody>
-          <?php if ($fees): foreach ($fees as $f):
-            $cur = get_post_meta($f->ID, '_dh_currency', true) ?: 'MYR';
-            $min = number_format((float) get_post_meta($f->ID, '_dh_fee_min', true));
-            $max = number_format((float) get_post_meta($f->ID, '_dh_fee_max', true));
-            $sst = get_post_meta($f->ID, '_dh_sst_applicable', true) === '1' ? 'Applicable (+6%)' : 'No';
-            $src = get_post_meta($f->ID, '_dh_source_url', true);
-          ?>
+          <?php if ($fees): foreach ($fees as $f): ?>
             <tr>
-              <td><?php echo esc_html(get_post_meta($f->ID, '_dh_programme_name', true) ?: $f->post_title); ?></td>
-              <td><span class="dh-badge dh-badge-navy"><?php echo esc_html(ucfirst(get_post_meta($f->ID, '_dh_student_cat', true) ?: 'international')); ?></span></td>
-              <td><strong><?php echo esc_html($cur === 'USD' ? "USD {$min} – {$max}" : "RM {$min} – {$max}"); ?></strong></td>
-              <td><?php echo esc_html(str_replace('_', ' ', get_post_meta($f->ID, '_dh_fee_period', true) ?: 'total_programme')); ?></td>
-              <td><?php echo esc_html($sst); ?></td>
-              <td><?php echo $src ? '<a href="' . esc_url($src) . '" target="_blank" rel="noopener noreferrer">Official Link</a>' : 'Verify with university'; ?></td>
+              <td><?php echo esc_html($f['programme']); ?></td>
+              <td><?php echo esc_html($f['category']); ?></td>
+              <td><?php echo esc_html($f['currency'].' '.number_format($f['min'],2).($f['min']===$f['max']?'':' – '.number_format($f['max'],2))); ?></td>
+              <td><?php echo esc_html(str_replace('_',' ',$f['period'])); ?></td>
+              <td><?php echo esc_html($f['academicYear'].' · Checked '.$f['verifiedAt']); ?></td>
+              <td><a href="<?php echo esc_url($f['sourceUrl']); ?>">Official schedule</a></td>
             </tr>
           <?php endforeach; else: ?>
-            <tr><td colspan="6">No tuition fee entries linked yet. Add fee records under <strong>Tuition Fees &rarr; Add New</strong>.</td></tr>
+            <tr><td colspan="6">Confirm fees with the university for your programme and intake.</td></tr>
           <?php endif; ?>
         </tbody>
       </table>

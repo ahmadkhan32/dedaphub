@@ -6,12 +6,12 @@ $email = dedaphub_get_setting('contact_email', 'info@dedaphub.com');
 $fb    = dedaphub_get_setting('facebook_url', '');
 $ig    = dedaphub_get_setting('instagram_url', '');
 $gh    = dedaphub_get_setting('github_url', 'https://github.com/ahmadkhan32/dedaphub');
-$logo  = dedaphub_get_setting('logo_url', DEDAPHUB_URI . '/assets/images/dedaphub-logo.jpg');
+$logo  = dedaphub_get_setting('logo_url', DEDAPHUB_URI . '/assets/images/dedaphub-light.webp');
 ?>
 <footer class="dh-footer">
   <div class="dh-container dh-grid dh-grid-4">
     <div>
-      <img src="<?php echo esc_url($logo); ?>" alt="DedaHub" style="height:54px;background:#FFFFFF;padding:6px 10px;border-radius:6px;margin-bottom:14px;" />
+      <img src="<?php echo esc_url($logo); ?>" alt="DedaHub" style="width:174px;height:auto;margin-bottom:14px;" />
       <p style="font-size:14px;">Malaysia University Admission &amp; Fee Portal — transparent public, private, and branch campus pathways from Foundation to PhD.</p>
     </div>
     <div>

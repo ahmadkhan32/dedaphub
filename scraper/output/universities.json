@@ -24,8 +24,8 @@
       "Heavily subsidized local Malaysian fees"
     ],
     "description": "Universiti Malaya (UM) is Malaysia’s premier public research university located in Kuala Lumpur, offering comprehensive undergraduate and postgraduate programmes across science, engineering, medicine, business, law, and humanities.",
-    "verification_status": "estimated_range",
-    "source_note": "Cross-checked against published UM fee frameworks (2025/2026); verify final faculty schedule directly on study.um.edu.my."
+    "verification_status": "pending_verification",
+    "source_note": "Refer to the programme and intake on each published schedule."
   },
   {
     "name": "Universiti Kebangsaan Malaysia",
@@ -53,8 +53,8 @@
       "Strong Medicine, Social Sciences & Engineering"
     ],
     "description": "Universiti Kebangsaan Malaysia (UKM) in Bangi is a flagship national research university serving both Malaysian and international students through its UKMi international admission unit.",
-    "verification_status": "estimated_range",
-    "source_note": "Based on published UKMi package-fee estimates (2025/2026); registration ~RM 2,520 one-time for international UG."
+    "verification_status": "pending_verification",
+    "source_note": "Refer to the programme and intake on each published schedule."
   },
   {
     "name": "Universiti Putra Malaysia",
@@ -82,8 +82,8 @@
       "Affordable public postgraduate tuition"
     ],
     "description": "Universiti Putra Malaysia (UPM) is a globally recognized research university in Serdang known for science, engineering, biotechnology, computer science, business, and agriculture.",
-    "verification_status": "estimated_range",
-    "source_note": "Based on publicly published UPM fee schedules (2025/2026); Medicine/Veterinary tracks exceed RM 500,000 for international."
+    "verification_status": "pending_verification",
+    "source_note": "Refer to the programme and intake on each published schedule."
   },
   {
     "name": "Universiti Sains Malaysia",
@@ -112,8 +112,8 @@
       "International fees often quoted in USD"
     ],
     "description": "Universiti Sains Malaysia (USM) is Penang’s renowned APEX public research university with strong programmes in sciences, engineering, pharmacy, computing, and graduate management.",
-    "verification_status": "estimated_range",
-    "source_note": "USM publishes several international schedules directly in USD (2025/2026); verify current MYR/USD billing on admissions.usm.my."
+    "verification_status": "pending_verification",
+    "source_note": "Refer to the programme and intake on each published schedule."
   },
   {
     "name": "Universiti Teknologi Malaysia",
@@ -141,8 +141,8 @@
       "Strong AI, Robotics & Engineering Management Master’s"
     ],
     "description": "Universiti Teknologi Malaysia (UTM) leads Malaysian public engineering, computing, architecture, and applied technology education with campuses in Johor Bahru and Kuala Lumpur.",
-    "verification_status": "estimated_range",
-    "source_note": "Derived from official UTM UG & PG fee summaries (2025/2026); confirm faculty-specific lab/registration add-ons on admission.utm.my."
+    "verification_status": "pending_verification",
+    "source_note": "Refer to the programme and intake on each published schedule."
   },
   {
     "name": "Universiti Utara Malaysia",
@@ -170,8 +170,8 @@
       "Accessible public tuition for business & accounting"
     ],
     "description": "Universiti Utara Malaysia (UUM) is Malaysia’s dedicated public management university offering business, accounting, Islamic finance, economics, IT, and law with affordable campus living.",
-    "verification_status": "estimated_range",
-    "source_note": "Estimated from published UUM international/local fee structures (2025/2026); verify exact offer schedule on uum.edu.my."
+    "verification_status": "pending_verification",
+    "source_note": "Refer to the programme and intake on each published schedule."
   },
   {
     "name": "Asia Pacific University (APU)",
@@ -199,8 +199,8 @@
       "130+ nationalities represented on campus"
     ],
     "description": "Asia Pacific University of Technology & Innovation (APU) in Bukit Jalil, Kuala Lumpur is one of Malaysia’s leading private universities for computing, digital technology, engineering, and business.",
-    "verification_status": "estimated_range",
-    "source_note": "Base tuition ranges before 6% SST for non-Malaysian students (effective mid-2025). Confirm final invoice on apu.edu.my."
+    "verification_status": "pending_verification",
+    "source_note": "Refer to the programme and intake on each published schedule."
   },
   {
     "name": "Taylor's University",
@@ -228,8 +228,8 @@
       "Modern Lakeside Campus with on-site residence"
     ],
     "description": "Taylor's University is a flagship private university in Subang Jaya renowned for hospitality, business, design, computing, and dual-degree programmes with leading global partners.",
-    "verification_status": "estimated_range",
-    "source_note": "Base tuition ranges (2025/2026); 6% SST applies to non-Malaysian students. Medicine/Dentistry substantially higher."
+    "verification_status": "pending_verification",
+    "source_note": "Refer to the programme and intake on each published schedule."
   },
   {
     "name": "Sunway University",
@@ -256,8 +256,8 @@
       "Safe, walkable Sunway City campus"
     ],
     "description": "Sunway University is a leading non-profit private university located in Bandar Sunway, Selangor, recognized for strong business, computing, accounting, psychology, and Lancaster University dual degrees.",
-    "verification_status": "estimated_range",
-    "source_note": "Base tuition ranges (2025/2026); 6% SST applies to non-Malaysian students. Verify exact offer sheet on sunwayuniversity.edu.my."
+    "verification_status": "pending_verification",
+    "source_note": "Refer to the programme and intake on each published schedule."
   },
   {
     "name": "UCSI University",
@@ -287,8 +287,8 @@
       "Industry co-op placement integrated every year"
     ],
     "description": "UCSI University is a multi-campus private university headquartered in Kuala Lumpur, widely recognized for medical, pharmacy, music, engineering, and business education with mandatory industry co-op training.",
-    "verification_status": "estimated_range",
-    "source_note": "Base tuition before 6% SST for non-Malaysian students. Refundable caution deposit typically RM 300–1,000."
+    "verification_status": "pending_verification",
+    "source_note": "Refer to the programme and intake on each published schedule."
   },
   {
     "name": "Multimedia University (MMU)",
@@ -317,8 +317,8 @@
       "More affordable than top-tier KL private universities"
     ],
     "description": "Multimedia University (MMU), established by Telekom Malaysia, operates campuses in Cyberjaya and Melaka offering strong, competitively priced programmes in ICT, engineering, creative multimedia, law, and business.",
-    "verification_status": "estimated_range",
-    "source_note": "Base tuition before 6% SST for non-Malaysian students. Verify Cyberjaya vs Melaka campus fees on mmu.edu.my."
+    "verification_status": "pending_verification",
+    "source_note": "Refer to the programme and intake on each published schedule."
   },
   {
     "name": "SEGi University",
@@ -350,8 +350,8 @@
       "Flexible mid-budget tuition options"
     ],
     "description": "SEGi University & Colleges is one of Malaysia’s largest private higher education groups offering accessible, industry-aligned diplomas, degrees, Master’s, and PhD programmes across five campuses.",
-    "verification_status": "estimated_range",
-    "source_note": "Base tuition ranges before 6% SST for non-Malaysian students. Verify campus-specific fees on segi.edu.my."
+    "verification_status": "pending_verification",
+    "source_note": "Refer to the programme and intake on each published schedule."
   },
   {
     "name": "Monash University Malaysia",
@@ -379,8 +379,8 @@
       "Strong Medicine (MD), Engineering, IT & Business"
     ],
     "description": "Monash University Malaysia is the Malaysian campus of Australia’s prestigious Monash University, awarding the same globally recognized degree in Bandar Sunway at significantly lower tuition and living expenses than studying in Australia.",
-    "verification_status": "estimated_range",
-    "source_note": "Based on published Monash Malaysia ranges (2025/2026); 6% SST applies to non-Malaysian students. Verify exact cohort fees on monash.edu.my."
+    "verification_status": "pending_verification",
+    "source_note": "Refer to the programme and intake on each published schedule."
   },
   {
     "name": "University of Nottingham Malaysia",
@@ -408,8 +408,8 @@
       "Scenic residential campus in Semenyih"
     ],
     "description": "University of Nottingham Malaysia brings a Russell Group UK education to Semenyih, Selangor, with identical academic standards across Engineering, Business, Computer Science, Pharmacy, and Social Sciences.",
-    "verification_status": "estimated_range",
-    "source_note": "Based on published Nottingham Malaysia schedules (2025/2026); 6% SST applies to non-Malaysian students. Check fee calculator on nottingham.edu.my."
+    "verification_status": "pending_verification",
+    "source_note": "Refer to the programme and intake on each published schedule."
   },
   {
     "name": "Heriot-Watt University Malaysia",
@@ -437,7 +437,7 @@
       "Go Global inter-campus transfer to Edinburgh or Dubai"
     ],
     "description": "Heriot-Watt University Malaysia operates a purpose-built lakeside campus in Putrajaya delivering British-accredited degrees in actuarial science, engineering, business, construction, and psychology.",
-    "verification_status": "estimated_range",
-    "source_note": "Based on published Heriot-Watt Malaysia fee guides (2025/2026); 6% SST applies to non-Malaysian students."
+    "verification_status": "pending_verification",
+    "source_note": "Refer to the programme and intake on each published schedule."
   }
 ]

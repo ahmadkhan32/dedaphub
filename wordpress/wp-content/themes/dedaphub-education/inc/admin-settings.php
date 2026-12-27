@@ -57,7 +57,7 @@ function dedaphub_render_settings_page() {
       <form method="post" action="options.php">
         <?php settings_fields('dedaphub_settings_group'); ?>
         <table class="form-table">
-          <tr><th>Logo Image URL</th><td><input class="regular-text" type="url" name="dedaphub_settings[logo_url]" value="<?php echo esc_attr($opts['logo_url'] ?? ''); ?>" placeholder="Leave blank for bundled DedaHub logo" /></td></tr>
+          <tr><th>Logo Image URL</th><td><input class="regular-text" type="url" id="dh_site_logo" name="dedaphub_settings[logo_url]" value="<?php echo esc_attr($opts['logo_url'] ?? ''); ?>" placeholder="Leave blank for bundled DedaHub logo" /><button type="button" class="button dh-pick" data-field="dh_site_logo" data-type="image">Media Library</button></td></tr>
           <tr><th>Contact Phone Display</th><td><input class="regular-text" type="text" name="dedaphub_settings[contact_phone]" value="<?php echo esc_attr($opts['contact_phone'] ?? '+92 332 0809686'); ?>" /></td></tr>
           <tr><th>WhatsApp Number (digits only)</th><td><input class="regular-text" type="text" name="dedaphub_settings[whatsapp_number]" value="<?php echo esc_attr($opts['whatsapp_number'] ?? '923320809686'); ?>" /></td></tr>
           <tr><th>Public Email</th><td><input class="regular-text" type="email" name="dedaphub_settings[contact_email]" value="<?php echo esc_attr($opts['contact_email'] ?? 'info@dedaphub.com'); ?>" /></td></tr>

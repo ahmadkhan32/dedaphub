@@ -86,7 +86,9 @@ function dedaphub_register_post_types() {
             ),
             'public'        => $is_public,
             'show_ui'       => isset($cfg['show_ui']) ? (bool) $cfg['show_ui'] : true,
-            'show_in_rest'  => $is_public,
+            'show_in_rest'  => $is_public && $key !== 'tuition_fee',
+            'capabilities' => in_array($key, ['dh_enquiry','dh_application'], true)
+                ? array_fill_keys(['edit_post','read_post','delete_post','edit_posts','edit_others_posts','publish_posts','read_private_posts','delete_posts','delete_others_posts','edit_private_posts','edit_published_posts','delete_private_posts','delete_published_posts','create_posts'], 'manage_options') : [],
             'has_archive'   => $cfg['has_archive'],
             'rewrite'       => array('slug' => $cfg['slug']),
             'menu_icon'     => $cfg['icon'],

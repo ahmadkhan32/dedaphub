@@ -21,7 +21,7 @@ function dedaphub_field_row($label, $name, $value, $type = 'text', $placeholder 
     if ($type === 'textarea') {
         echo '<textarea class="large-text" rows="3" id="' . esc_attr($name) . '" name="' . esc_attr($name) . '" placeholder="' . esc_attr($placeholder) . '">' . esc_textarea($value) . '</textarea>';
     } else {
-        echo '<input class="regular-text" type="' . esc_attr($type) . '" id="' . esc_attr($name) . '" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '" placeholder="' . esc_attr($placeholder) . '" />';
+        echo '<input class="regular-text" step="any" type="' . esc_attr($type) . '" id="' . esc_attr($name) . '" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '" placeholder="' . esc_attr($placeholder) . '" />';
     }
     echo '</td></tr>';
 }
@@ -74,7 +74,7 @@ function dedaphub_render_fee_meta($post) {
         echo '<option value="' . esc_attr($u->ID) . '" ' . selected($get('university_id'), $u->ID, false) . '>' . esc_html($u->post_title) . '</option>';
     }
     echo '</select></td></tr>';
-    dedaphub_field_row('Programme Name', 'dh_programme_name', $get('programme_name'), 'text', 'BSc (Hons) Computer Science');
+    echo '<tr><th>Programme</th><td>Select the matching programme in Portal details. The site checks its university before displaying fees.</td></tr>';
     echo '<tr><th><label for="dh_student_cat">Student Category</label></th><td><select name="dh_student_cat" id="dh_student_cat">';
     foreach (array('international' => 'International Student', 'malaysian' => 'Malaysian Citizen') as $v => $l) {
         echo '<option value="' . esc_attr($v) . '" ' . selected($get('student_cat'), $v, false) . '>' . esc_html($l) . '</option>';
@@ -93,8 +93,9 @@ function dedaphub_render_fee_meta($post) {
     echo '</select></td></tr>';
     dedaphub_field_row('Registration Fee (one-time)', 'dh_reg_fee', $get('reg_fee'), 'number', '1800');
     echo '<tr><th><label for="dh_sst_applicable">6% SST Applicable?</label></th><td><input type="checkbox" id="dh_sst_applicable" name="dh_sst_applicable" value="1" ' . checked($get('sst_applicable'), '1', false) . ' /> Non-Malaysian private/IBC tuition (effective mid-2025)</td></tr>';
-    dedaphub_field_row('Academic Year', 'dh_academic_year', $get('academic_year') ?: '2025/2026', 'text', '2025/2026');
+    dedaphub_field_row('Academic Year', 'dh_academic_year', $get('academic_year'), 'text', '2025/2026');
     dedaphub_field_row('Official Source URL', 'dh_source_url', $get('source_url'), 'url', 'https://...');
+    dedaphub_field_row('Verified on', 'dh_verified_at', $get('verified_at'), 'date');
     dedaphub_field_row('Fee Notes', 'dh_fee_notes', $get('fee_notes'), 'textarea', 'Specify inclusions/exclusions or EMGS fees.');
     echo '</table>';
 }

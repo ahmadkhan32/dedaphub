@@ -1,23 +1,12 @@
-/**
- * DedaHub — Malaysia University Admission & Fee Portal
- * Curated, source-linked academic dataset for 15 Malaysian Universities:
- *   - 6 Public Universities (IPTA)
- *   - 6 Private Universities (IPTS)
- *   - 3 International Branch Campuses (IBC)
- *
- * CRITICAL DATA TRANSPARENCY NOTE:
- * Tuition fees are explicitly separated into `international` vs `malaysian` student categories,
- * with `fee_period`, `currency`, `sst_applicable` (6% SST on private/IBC non-Malaysian fees
- * effective mid-2025), official `source_url`, and honest `fee_status` ("estimated_range").
- * Always confirm the final offer-letter fee schedule directly with the university bursary.
- */
+import {admissions} from './admissions.js';
+import { publishedFees } from './fees.js';
 
 export const SITE_CONFIG = {
   brandName: 'DedaHub',
   brandFull: 'DedaHub Education Consultancy',
   tagline:
     'Trusted Malaysia University Admission & Fee Portal covering Public, Private, and International Branch Campuses from Foundation to PhD.',
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dedaphub.com',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://dedaphub.vercel.app',
   contactPhoneDisplay: process.env.NEXT_PUBLIC_CONTACT_PHONE || '+92 332 0809686',
   contactPhoneHref: 'tel:+923320809686',
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923320809686',
@@ -160,7 +149,7 @@ export const EMGS_FEES_OFFICIAL = {
   ]
 };
 
-export const UNIVERSITIES = [
+const CATALOGUE = [
   // ======================= PUBLIC UNIVERSITIES (IPTA) =======================
   {
     slug: 'universiti-malaya',
@@ -178,19 +167,6 @@ export const UNIVERSITIES = [
     highlights: ['Malaysia’s oldest & top-ranked public research university', 'Strong Medicine, Engineering, Law & CS faculties', 'Heavily subsidized local Malaysian fees'],
     description:
       'Universiti Malaya (UM) is Malaysia’s premier public research university located in Kuala Lumpur, offering comprehensive undergraduate and postgraduate programmes across science, engineering, medicine, business, law, and humanities.',
-    verificationStatus: 'estimated_range',
-    sourceNote: 'Cross-checked against published UM fee frameworks (2025/2026); verify final faculty schedule directly on study.um.edu.my.',
-    fees: [
-      { level: 'foundation', programme: 'Asasi / Foundation (Local Malaysian Track)', category: 'malaysian', min: 1500, max: 3500, currency: 'MYR', period: 'total_programme', regFee: 600, sst: false, notes: 'Mainly open to Malaysian SPM holders.' },
-      { level: 'bachelor', programme: 'Bachelor of Arts / Languages / Social Sciences', category: 'international', min: 60000, max: 76000, currency: 'MYR', period: 'total_programme', regFee: 2000, sst: false, notes: 'Full-cost international package range.' },
-      { level: 'bachelor', programme: 'Bachelor of Engineering / Built Environment', category: 'international', min: 90000, max: 132000, currency: 'MYR', period: 'total_programme', regFee: 2000, sst: false, notes: '4-year programme estimate.' },
-      { level: 'bachelor', programme: 'Bachelor of Medicine & Surgery (MBBS)', category: 'international', min: 673200, max: 673200, currency: 'MYR', period: 'total_programme', regFee: 2500, sst: false, notes: '5-year clinical programme total.' },
-      { level: 'bachelor', programme: 'Standard Undergraduate (Arts / Science / CS)', category: 'malaysian', min: 9000, max: 12000, currency: 'MYR', period: 'total_programme', regFee: 800, sst: false, notes: 'Heavily subsidized local citizen rate (Medicine ~RM 15k–17k+).' },
-      { level: 'masters', programme: "Master's (Coursework / Mixed-Mode)", category: 'international', min: 25000, max: 50000, currency: 'MYR', period: 'total_programme', regFee: 1500, sst: false, notes: 'MBA & clinical tracks range higher (RM 77,000+).' },
-      { level: 'masters', programme: "Master's (Coursework / Research)", category: 'malaysian', min: 8000, max: 22000, currency: 'MYR', period: 'total_programme', regFee: 700, sst: false, notes: 'Subsidized Malaysian rate varies by faculty.' },
-      { level: 'phd', programme: 'Doctor of Philosophy (PhD — Research)', category: 'international', min: 32000, max: 55000, currency: 'MYR', period: 'total_programme', regFee: 1500, sst: false, notes: 'Across 6 minimum semesters; excludes thesis/lab extras.' },
-      { level: 'phd', programme: 'Doctor of Philosophy (PhD — Research)', category: 'malaysian', min: 10000, max: 18000, currency: 'MYR', period: 'total_programme', regFee: 700, sst: false, notes: 'Estimated local research candidate total.' }
-    ],
     programmes: [
       { name: 'Bachelor of Computer Science (Artificial Intelligence)', level: 'bachelor', course: 'computer-science-it', durationMonths: 42 },
       { name: 'Bachelor of Civil Engineering', level: 'bachelor', course: 'engineering', durationMonths: 48 },
@@ -215,17 +191,6 @@ export const UNIVERSITIES = [
     highlights: ['Premier Malaysian research university (UKMi international channel)', 'Package-fee transparency per semester', 'Strong Medicine, Social Sciences & Engineering'],
     description:
       'Universiti Kebangsaan Malaysia (UKM) in Bangi is a flagship national research university serving both Malaysian and international students through its UKMi international admission unit.',
-    verificationStatus: 'estimated_range',
-    sourceNote: 'Based on published UKMi package-fee estimates (2025/2026); registration ~RM 2,520 one-time for international UG.',
-    fees: [
-      { level: 'bachelor', programme: 'Bachelor of Social Sciences / Humanities / Arts', category: 'international', min: 57400, max: 67500, currency: 'MYR', period: 'total_programme', regFee: 2520, sst: false, notes: 'UKMi semester-based package fee range.' },
-      { level: 'bachelor', programme: 'Bachelor of Psychology / Specialized Sciences', category: 'international', min: 73000, max: 78000, currency: 'MYR', period: 'total_programme', regFee: 2520, sst: false, notes: 'Plus administrative & lab fees where applicable.' },
-      { level: 'bachelor', programme: 'Standard Undergraduate (Subsidized)', category: 'malaysian', min: 6000, max: 10000, currency: 'MYR', period: 'total_programme', regFee: 750, sst: false, notes: 'Excludes professional Medicine/Dentistry tracks.' },
-      { level: 'masters', programme: "Master's (Coursework / Research)", category: 'international', min: 22000, max: 45000, currency: 'MYR', period: 'total_programme', regFee: 1500, sst: false, notes: 'Varies by institute and research mode.' },
-      { level: 'masters', programme: "Master's (Coursework / Research)", category: 'malaysian', min: 7500, max: 18000, currency: 'MYR', period: 'total_programme', regFee: 600, sst: false, notes: 'Local citizen schedule estimate.' },
-      { level: 'phd', programme: 'Doctor of Philosophy (PhD — Full-Time)', category: 'international', min: 25000, max: 35000, currency: 'MYR', period: 'total_programme', regFee: 1500, sst: false, notes: 'Standard minimum semesters; excludes thesis evaluation.' },
-      { level: 'phd', programme: 'Doctor of Philosophy (PhD — Full-Time)', category: 'malaysian', min: 9000, max: 16000, currency: 'MYR', period: 'total_programme', regFee: 600, sst: false, notes: 'Subsidized Malaysian research rate.' }
-    ],
     programmes: [
       { name: 'Bachelor of Software Engineering', level: 'bachelor', course: 'computer-science-it', durationMonths: 42 },
       { name: 'Bachelor of Social Sciences (Psychology)', level: 'bachelor', course: 'law-social-sciences', durationMonths: 36 },
@@ -249,16 +214,6 @@ export const UNIVERSITIES = [
     highlights: ['Leading research university in Agriculture, Engineering, CS & Vet Medicine', 'Sprawling green campus near Putrajaya & KL', 'Affordable public postgraduate tuition'],
     description:
       'Universiti Putra Malaysia (UPM) is a globally recognized research university in Serdang known for science, engineering, biotechnology, computer science, business, and agriculture.',
-    verificationStatus: 'estimated_range',
-    sourceNote: 'Based on publicly published UPM fee schedules (2025/2026); Medicine/Veterinary tracks exceed RM 500,000 for international.',
-    fees: [
-      { level: 'bachelor', programme: 'Standard Undergraduate (Arts / Business / Sciences)', category: 'international', min: 58000, max: 85000, currency: 'MYR', period: 'total_programme', regFee: 2000, sst: false, notes: 'Medicine/Veterinary ~RM 500,000+ total.' },
-      { level: 'bachelor', programme: 'Standard Undergraduate (Malaysian)', category: 'malaysian', min: 8000, max: 12000, currency: 'MYR', period: 'total_programme', regFee: 700, sst: false, notes: 'Approx. RM 2,000–3,000 per year subsidized.' },
-      { level: 'masters', programme: "Master's (Engineering / IT / Coursework)", category: 'international', min: 15000, max: 35000, currency: 'MYR', period: 'total_programme', regFee: 1400, sst: false, notes: 'Credit-hour/semester based structure.' },
-      { level: 'masters', programme: "Master's (Malaysian)", category: 'malaysian', min: 6500, max: 16000, currency: 'MYR', period: 'total_programme', regFee: 600, sst: false, notes: 'Estimated local postgraduate fee.' },
-      { level: 'phd', programme: 'Doctor of Philosophy (PhD — Research)', category: 'international', min: 22000, max: 40000, currency: 'MYR', period: 'total_programme', regFee: 1400, sst: false, notes: 'Depends on lab vs non-lab faculty.' },
-      { level: 'phd', programme: 'Doctor of Philosophy (PhD — Research)', category: 'malaysian', min: 8500, max: 15000, currency: 'MYR', period: 'total_programme', regFee: 600, sst: false, notes: 'Subsidized local PhD rate.' }
-    ],
     programmes: [
       { name: 'Bachelor of Computer Science', level: 'bachelor', course: 'computer-science-it', durationMonths: 48 },
       { name: 'Bachelor of Accounting', level: 'bachelor', course: 'accounting-finance', durationMonths: 48 },
@@ -282,16 +237,6 @@ export const UNIVERSITIES = [
     highlights: ['Malaysia’s APEX research university', 'Lower living cost in Penang vs Kuala Lumpur', 'International fees often quoted in USD'],
     description:
       'Universiti Sains Malaysia (USM) is Penang’s renowned APEX public research university with strong programmes in sciences, engineering, pharmacy, computing, and graduate management.',
-    verificationStatus: 'estimated_range',
-    sourceNote: 'USM publishes several international schedules directly in USD (2025/2026); verify current MYR/USD billing on admissions.usm.my.',
-    fees: [
-      { level: 'bachelor', programme: 'Undergraduate Humanities / Arts (per semester)', category: 'international', min: 1500, max: 2500, currency: 'USD', period: 'per_semester', regFee: 500, sst: false, notes: 'Sciences & Engineering higher; billed in USD.' },
-      { level: 'bachelor', programme: 'Standard Undergraduate (Malaysian)', category: 'malaysian', min: 8000, max: 16000, currency: 'MYR', period: 'total_programme', regFee: 700, sst: false, notes: 'Approx. RM 2,000–4,000/year subsidized.' },
-      { level: 'masters', programme: 'Master of Business Administration (MBA)', category: 'international', min: 28220, max: 42000, currency: 'MYR', period: 'total_programme', regFee: 1200, sst: false, notes: 'GSB schedule may quote USD equivalent (~USD 9,600+).' },
-      { level: 'masters', programme: 'Mixed-Mode / Coursework Master’s (Arts/Sciences)', category: 'international', min: 3900, max: 5500, currency: 'USD', period: 'total_programme', regFee: 400, sst: false, notes: 'Standard arts/science coursework range.' },
-      { level: 'phd', programme: 'Doctor of Philosophy (PhD — Research)', category: 'international', min: 5200, max: 8500, currency: 'USD', period: 'total_programme', regFee: 400, sst: false, notes: 'Estimated minimum 6-semester research fee.' },
-      { level: 'phd', programme: 'Doctor of Philosophy (PhD — Research)', category: 'malaysian', min: 9000, max: 16000, currency: 'MYR', period: 'total_programme', regFee: 600, sst: false, notes: 'Subsidized Malaysian candidate estimate.' }
-    ],
     programmes: [
       { name: 'Bachelor of Science (Computer Science)', level: 'bachelor', course: 'computer-science-it', durationMonths: 48 },
       { name: 'Bachelor of Pharmacy', level: 'bachelor', course: 'medicine-health-sciences', durationMonths: 48 },
@@ -315,17 +260,6 @@ export const UNIVERSITIES = [
     highlights: ['Malaysia’s premier public engineering & technology university', 'Dual campuses in Johor Bahru and central KL', 'Strong AI, Robotics & Engineering Management Master’s'],
     description:
       'Universiti Teknologi Malaysia (UTM) leads Malaysian public engineering, computing, architecture, and applied technology education with campuses in Johor Bahru and Kuala Lumpur.',
-    verificationStatus: 'estimated_range',
-    sourceNote: 'Derived from official UTM UG & PG fee summaries (2025/2026); confirm faculty-specific lab/registration add-ons on admission.utm.my.',
-    fees: [
-      { level: 'diploma', programme: 'Diploma in Engineering / IT (UTMSPACE)', category: 'malaysian', min: 14000, max: 22000, currency: 'MYR', period: 'total_programme', regFee: 800, sst: false, notes: 'Delivered via UTM / UTMSPACE.' },
-      { level: 'bachelor', programme: 'Bachelor of Engineering / Computing / Built Env.', category: 'international', min: 65000, max: 92000, currency: 'MYR', period: 'total_programme', regFee: 2000, sst: false, notes: 'Plus international student service fees.' },
-      { level: 'bachelor', programme: 'Bachelor of Engineering / Computing / Built Env.', category: 'malaysian', min: 8600, max: 11200, currency: 'MYR', period: 'total_programme', regFee: 750, sst: false, notes: 'Published subsidized Malaysian citizen range.' },
-      { level: 'masters', programme: "Master's (AI / Eng. Business Mgmt / AHIBS MBA)", category: 'international', min: 30000, max: 60000, currency: 'MYR', period: 'total_programme', regFee: 1500, sst: false, notes: 'Typically over 3 semesters for coursework.' },
-      { level: 'masters', programme: "Master's (Coursework / Research)", category: 'malaysian', min: 10000, max: 24000, currency: 'MYR', period: 'total_programme', regFee: 700, sst: false, notes: 'Malaysian citizen schedule estimate.' },
-      { level: 'phd', programme: 'Doctor of Philosophy (PhD — Engineering/CS)', category: 'international', min: 26000, max: 42000, currency: 'MYR', period: 'total_programme', regFee: 1500, sst: false, notes: 'Standard 6-semester research programme.' },
-      { level: 'phd', programme: 'Doctor of Philosophy (PhD — Research)', category: 'malaysian', min: 9500, max: 16500, currency: 'MYR', period: 'total_programme', regFee: 650, sst: false, notes: 'Local citizen research tuition estimate.' }
-    ],
     programmes: [
       { name: 'Diploma in Computer Science', level: 'diploma', course: 'computer-science-it', durationMonths: 36 },
       { name: 'Bachelor of Mechanical Engineering', level: 'bachelor', course: 'engineering', durationMonths: 48 },
@@ -349,16 +283,6 @@ export const UNIVERSITIES = [
     highlights: ['AACSB-accredited specialist management university', 'Very low cost of living in Sintok campus town', 'Accessible public tuition for business & accounting'],
     description:
       'Universiti Utara Malaysia (UUM) is Malaysia’s dedicated public management university offering business, accounting, Islamic finance, economics, IT, and law with affordable campus living.',
-    verificationStatus: 'estimated_range',
-    sourceNote: 'Estimated from published UUM international/local fee structures (2025/2026); verify exact offer schedule on uum.edu.my.',
-    fees: [
-      { level: 'bachelor', programme: 'Bachelor of Business / Accounting / Finance', category: 'international', min: 40000, max: 56000, currency: 'MYR', period: 'total_programme', regFee: 1500, sst: false, notes: 'Among Malaysia’s most affordable public degrees.' },
-      { level: 'bachelor', programme: 'Bachelor of Business / Accounting / Finance', category: 'malaysian', min: 6500, max: 9500, currency: 'MYR', period: 'total_programme', regFee: 650, sst: false, notes: 'Subsidized Malaysian rate.' },
-      { level: 'masters', programme: "Master's (Management / MBA / IT)", category: 'international', min: 20000, max: 35000, currency: 'MYR', period: 'total_programme', regFee: 1200, sst: false, notes: 'Sintok vs KL campus fees may differ.' },
-      { level: 'masters', programme: "Master's (Malaysian)", category: 'malaysian', min: 7000, max: 16000, currency: 'MYR', period: 'total_programme', regFee: 600, sst: false, notes: 'Local student estimate.' },
-      { level: 'phd', programme: 'Doctor of Philosophy (PhD — Management/IT)', category: 'international', min: 22000, max: 36000, currency: 'MYR', period: 'total_programme', regFee: 1200, sst: false, notes: 'Research-mode doctorate.' },
-      { level: 'phd', programme: 'Doctor of Philosophy (PhD)', category: 'malaysian', min: 8500, max: 14500, currency: 'MYR', period: 'total_programme', regFee: 600, sst: false, notes: 'Subsidized local rate.' }
-    ],
     programmes: [
       { name: 'Bachelor of Business Administration (BBA)', level: 'bachelor', course: 'business-management', durationMonths: 36 },
       { name: 'Bachelor of Islamic Finance & Banking', level: 'bachelor', course: 'accounting-finance', durationMonths: 36 },
@@ -384,20 +308,6 @@ export const UNIVERSITIES = [
     highlights: ['Premier IT, Cybersecurity, AI & Engineering hub', 'Dual-award degree options with De Montfort University (UK)', '130+ nationalities represented on campus'],
     description:
       'Asia Pacific University of Technology & Innovation (APU) in Bukit Jalil, Kuala Lumpur is one of Malaysia’s leading private universities for computing, digital technology, engineering, and business.',
-    verificationStatus: 'estimated_range',
-    sourceNote: 'Base tuition ranges before 6% SST for non-Malaysian students (effective mid-2025). Confirm final invoice on apu.edu.my.',
-    fees: [
-      { level: 'foundation', programme: 'Foundation in Computing / Business / Engineering', category: 'international', min: 21000, max: 26000, currency: 'MYR', period: 'total_programme', regFee: 1800, sst: true, notes: 'Base tuition; 6% SST applies to non-Malaysian students.' },
-      { level: 'foundation', programme: 'Foundation in Computing / Business / Engineering', category: 'malaysian', min: 21000, max: 25000, currency: 'MYR', period: 'total_programme', regFee: 1000, sst: false, notes: 'Merit scholarships frequently available.' },
-      { level: 'diploma', programme: 'Diploma in ICT / Business / Software Eng.', category: 'international', min: 45000, max: 56000, currency: 'MYR', period: 'total_programme', regFee: 1800, sst: true, notes: '2-year diploma estimate excluding 6% SST.' },
-      { level: 'diploma', programme: 'Diploma in ICT / Business / Software Eng.', category: 'malaysian', min: 45000, max: 55000, currency: 'MYR', period: 'total_programme', regFee: 1000, sst: false, notes: '2-year total range.' },
-      { level: 'bachelor', programme: "BSc (Hons) Computer Science / Cyber / AI", category: 'international', min: 9000, max: 12000, currency: 'USD', period: 'per_year', regFee: 1800, sst: true, notes: 'Approx. RM 38k–50k/yr; 6% SST applies.' },
-      { level: 'bachelor', programme: "BSc (Hons) Computer Science / Business / Eng.", category: 'malaysian', min: 60000, max: 85000, currency: 'MYR', period: 'total_programme', regFee: 1200, sst: false, notes: 'Total 3–4 year estimate before rebates.' },
-      { level: 'masters', programme: "Master's in Data Science / Cyber / MBA", category: 'international', min: 35000, max: 52000, currency: 'MYR', period: 'total_programme', regFee: 1800, sst: true, notes: 'Plus 6% SST and EMGS fees.' },
-      { level: 'masters', programme: "Master's in Data Science / Cyber / MBA", category: 'malaysian', min: 35000, max: 50000, currency: 'MYR', period: 'total_programme', regFee: 1000, sst: false, notes: 'Total coursework range.' },
-      { level: 'phd', programme: 'PhD in Computing / Technology / Management', category: 'international', min: 40000, max: 55000, currency: 'MYR', period: 'total_programme', regFee: 1800, sst: true, notes: 'Research doctorate; excludes 6% SST.' },
-      { level: 'phd', programme: 'PhD in Computing / Technology / Management', category: 'malaysian', min: 40000, max: 55000, currency: 'MYR', period: 'total_programme', regFee: 1000, sst: false, notes: '3-year full-time estimate.' }
-    ],
     programmes: [
       { name: 'Foundation in Computing & Technology', level: 'foundation', course: 'computer-science-it', durationMonths: 12 },
       { name: 'Diploma in Information & Communication Technology', level: 'diploma', course: 'computer-science-it', durationMonths: 24 },
@@ -422,20 +332,6 @@ export const UNIVERSITIES = [
     highlights: ['Top-ranked private university in Southeast Asia', 'Global leader in Hospitality, Business, Architecture & CS', 'Modern Lakeside Campus with on-site residence'],
     description:
       "Taylor's University is a flagship private university in Subang Jaya renowned for hospitality, business, design, computing, and dual-degree programmes with leading global partners.",
-    verificationStatus: 'estimated_range',
-    sourceNote: 'Base tuition ranges (2025/2026); 6% SST applies to non-Malaysian students. Medicine/Dentistry substantially higher.',
-    fees: [
-      { level: 'foundation', programme: 'Foundation in Business / Science / Computing', category: 'international', min: 8000, max: 10000, currency: 'USD', period: 'total_programme', regFee: 2000, sst: true, notes: 'Approx. RM 32k–42k; excludes 6% SST.' },
-      { level: 'foundation', programme: 'Foundation in Business / Science / Computing', category: 'malaysian', min: 25000, max: 32000, currency: 'MYR', period: 'total_programme', regFee: 1200, sst: false, notes: 'Merit bursaries available for SPM/IGCSE.' },
-      { level: 'diploma', programme: 'Diploma in Business / Hospitality / IT', category: 'international', min: 45000, max: 60000, currency: 'MYR', period: 'total_programme', regFee: 2000, sst: true, notes: 'Base range before 6% SST.' },
-      { level: 'diploma', programme: 'Diploma in Business / Hospitality / IT', category: 'malaysian', min: 40000, max: 55000, currency: 'MYR', period: 'total_programme', regFee: 1200, sst: false, notes: '2-year diploma estimate.' },
-      { level: 'bachelor', programme: "Bachelor's (Business / Hospitality / CS)", category: 'international', min: 12000, max: 15000, currency: 'USD', period: 'per_year', regFee: 2200, sst: true, notes: 'Per year estimate; Medicine/Dentistry much higher.' },
-      { level: 'bachelor', programme: "Bachelor's (Business / CS / Engineering)", category: 'malaysian', min: 60000, max: 80000, currency: 'MYR', period: 'per_year', regFee: 1500, sst: false, notes: 'Upper private-tier tuition range (varies by major).' },
-      { level: 'masters', programme: "Master's (MBA / Applied Computing / Ed.)", category: 'international', min: 35000, max: 75000, currency: 'MYR', period: 'total_programme', regFee: 2000, sst: true, notes: 'Coursework & research tracks; excludes 6% SST.' },
-      { level: 'masters', programme: "Master's (Taught / Research)", category: 'malaysian', min: 30000, max: 70000, currency: 'MYR', period: 'total_programme', regFee: 1200, sst: false, notes: 'Total programme range.' },
-      { level: 'phd', programme: 'PhD by Research (Business / CS / Hospitality)', category: 'international', min: 42000, max: 64000, currency: 'MYR', period: 'total_programme', regFee: 2000, sst: true, notes: '3-year minimum; 6% SST applies.' },
-      { level: 'phd', programme: 'PhD by Research', category: 'malaysian', min: 40000, max: 60000, currency: 'MYR', period: 'total_programme', regFee: 1200, sst: false, notes: 'Total 3-year research fee range.' }
-    ],
     programmes: [
       { name: 'Foundation in Science', level: 'foundation', course: 'medicine-health-sciences', durationMonths: 12 },
       { name: 'Diploma in Hotel Management', level: 'diploma', course: 'hospitality-tourism', durationMonths: 24 },
@@ -460,20 +356,6 @@ export const UNIVERSITIES = [
     highlights: ['Dual-degree partnership with Lancaster University (UK)', 'Jeffrey Cheah Foundation scholarship ecosystem', 'Safe, walkable Sunway City campus'],
     description:
       'Sunway University is a leading non-profit private university located in Bandar Sunway, Selangor, recognized for strong business, computing, accounting, psychology, and Lancaster University dual degrees.',
-    verificationStatus: 'estimated_range',
-    sourceNote: 'Base tuition ranges (2025/2026); 6% SST applies to non-Malaysian students. Verify exact offer sheet on sunwayuniversity.edu.my.',
-    fees: [
-      { level: 'foundation', programme: 'Foundation in Arts / Science & Technology', category: 'international', min: 28000, max: 34000, currency: 'MYR', period: 'total_programme', regFee: 1800, sst: true, notes: 'Excludes 6% SST and resource fees.' },
-      { level: 'foundation', programme: 'Foundation in Arts / Science & Technology', category: 'malaysian', min: 26000, max: 30000, currency: 'MYR', period: 'total_programme', regFee: 1000, sst: false, notes: 'Eligible for Jeffrey Cheah Entrance Scholarships.' },
-      { level: 'diploma', programme: 'Diploma in Business / IT / Hospitality', category: 'international', min: 40000, max: 52000, currency: 'MYR', period: 'total_programme', regFee: 1800, sst: true, notes: '2-year estimate before 6% SST.' },
-      { level: 'diploma', programme: 'Diploma in Business / IT / Hospitality', category: 'malaysian', min: 38000, max: 48000, currency: 'MYR', period: 'total_programme', regFee: 1000, sst: false, notes: '2-year local schedule.' },
-      { level: 'bachelor', programme: "BSc (Hons) Computer Science / Business / Finance", category: 'international', min: 9000, max: 14000, currency: 'USD', period: 'per_year', regFee: 2000, sst: true, notes: 'Dual-award UK validation fee may apply; +6% SST.' },
-      { level: 'bachelor', programme: "BSc (Hons) Degree (3-year)", category: 'malaysian', min: 55000, max: 75000, currency: 'MYR', period: 'per_year', regFee: 1200, sst: false, notes: 'Range varies across schools (check programme sheet).' },
-      { level: 'masters', programme: "Master's (Business / Data Science / Life Sciences)", category: 'international', min: 38000, max: 68000, currency: 'MYR', period: 'total_programme', regFee: 1800, sst: true, notes: 'Plus 6% SST for international students.' },
-      { level: 'masters', programme: "Master's (Coursework / Research)", category: 'malaysian', min: 35000, max: 65000, currency: 'MYR', period: 'total_programme', regFee: 1000, sst: false, notes: 'Estimated total.' },
-      { level: 'phd', programme: 'PhD (Computing / Business / Medical Sciences)', category: 'international', min: 45000, max: 65000, currency: 'MYR', period: 'total_programme', regFee: 1800, sst: true, notes: 'Excludes 6% SST.' },
-      { level: 'phd', programme: 'PhD by Research', category: 'malaysian', min: 45000, max: 65000, currency: 'MYR', period: 'total_programme', regFee: 1000, sst: false, notes: '3-year full-time estimate.' }
-    ],
     programmes: [
       { name: 'Foundation in Science and Technology', level: 'foundation', course: 'computer-science-it', durationMonths: 12 },
       { name: 'Diploma in Information Technology', level: 'diploma', course: 'computer-science-it', durationMonths: 24 },
@@ -498,20 +380,6 @@ export const UNIVERSITIES = [
     highlights: ['Strong Medicine, Pharmacy, Music, Business & Engineering', 'Multi-campus presence across West & East Malaysia', 'Industry co-op placement integrated every year'],
     description:
       'UCSI University is a multi-campus private university headquartered in Kuala Lumpur, widely recognized for medical, pharmacy, music, engineering, and business education with mandatory industry co-op training.',
-    verificationStatus: 'estimated_range',
-    sourceNote: 'Base tuition before 6% SST for non-Malaysian students. Refundable caution deposit typically RM 300–1,000.',
-    fees: [
-      { level: 'foundation', programme: 'Foundation in Science / Arts', category: 'international', min: 22000, max: 28000, currency: 'MYR', period: 'total_programme', regFee: 1500, sst: true, notes: 'Excludes 6% SST.' },
-      { level: 'foundation', programme: 'Foundation in Science / Arts', category: 'malaysian', min: 20000, max: 26000, currency: 'MYR', period: 'total_programme', regFee: 800, sst: false, notes: '1-year programme.' },
-      { level: 'diploma', programme: 'Diploma in Management / IT / Nursing / Logistics', category: 'international', min: 38000, max: 52000, currency: 'MYR', period: 'total_programme', regFee: 1500, sst: true, notes: 'Excludes 6% SST.' },
-      { level: 'diploma', programme: 'Diploma in Management / IT / Nursing / Logistics', category: 'malaysian', min: 35000, max: 48000, currency: 'MYR', period: 'total_programme', regFee: 800, sst: false, notes: '2–2.5 year range.' },
-      { level: 'bachelor', programme: 'Bachelor (Business / CS / Engineering / Health)', category: 'international', min: 6000, max: 13000, currency: 'USD', period: 'per_year', regFee: 2000, sst: true, notes: 'Medicine/Pharmacy significantly higher; +6% SST.' },
-      { level: 'bachelor', programme: 'Bachelor (Business / CS / Engineering)', category: 'malaysian', min: 50000, max: 75000, currency: 'MYR', period: 'total_programme', regFee: 1000, sst: false, notes: 'Total 3–4 year estimate.' },
-      { level: 'masters', programme: "Master's (MBA / Applied Sciences / Eng.)", category: 'international', min: 32000, max: 62000, currency: 'MYR', period: 'total_programme', regFee: 1500, sst: true, notes: 'Excludes 6% SST.' },
-      { level: 'masters', programme: "Master's (MBA / Applied Sciences / Eng.)", category: 'malaysian', min: 30000, max: 60000, currency: 'MYR', period: 'total_programme', regFee: 800, sst: false, notes: 'Total programme range.' },
-      { level: 'phd', programme: 'PhD (Pharmaceutical / Eng. / Business / CS)', category: 'international', min: 38000, max: 55000, currency: 'MYR', period: 'total_programme', regFee: 1500, sst: true, notes: 'Base research fee before 6% SST.' },
-      { level: 'phd', programme: 'PhD by Research', category: 'malaysian', min: 38000, max: 55000, currency: 'MYR', period: 'total_programme', regFee: 800, sst: false, notes: '3-year full-time estimate.' }
-    ],
     programmes: [
       { name: 'Foundation in Science', level: 'foundation', course: 'medicine-health-sciences', durationMonths: 12 },
       { name: 'Diploma in Logistics Management', level: 'diploma', course: 'business-management', durationMonths: 24 },
@@ -536,20 +404,6 @@ export const UNIVERSITIES = [
     highlights: ['Government-linked (Telekom Malaysia) university', 'Highly regarded for ICT, Animation, Film & Engineering', 'More affordable than top-tier KL private universities'],
     description:
       'Multimedia University (MMU), established by Telekom Malaysia, operates campuses in Cyberjaya and Melaka offering strong, competitively priced programmes in ICT, engineering, creative multimedia, law, and business.',
-    verificationStatus: 'estimated_range',
-    sourceNote: 'Base tuition before 6% SST for non-Malaysian students. Verify Cyberjaya vs Melaka campus fees on mmu.edu.my.',
-    fees: [
-      { level: 'foundation', programme: 'Foundation in IT / Engineering / Management', category: 'international', min: 19000, max: 24000, currency: 'MYR', period: 'total_programme', regFee: 1400, sst: true, notes: 'Excludes 6% SST.' },
-      { level: 'foundation', programme: 'Foundation in IT / Engineering / Management', category: 'malaysian', min: 17000, max: 22000, currency: 'MYR', period: 'total_programme', regFee: 800, sst: false, notes: '1-year programme.' },
-      { level: 'diploma', programme: 'Diploma in IT / Creative Multimedia / Accounting', category: 'international', min: 33000, max: 44000, currency: 'MYR', period: 'total_programme', regFee: 1400, sst: true, notes: '2-year estimate before 6% SST.' },
-      { level: 'diploma', programme: 'Diploma in IT / Creative Multimedia / Accounting', category: 'malaysian', min: 30000, max: 40000, currency: 'MYR', period: 'total_programme', regFee: 800, sst: false, notes: '2-year local schedule.' },
-      { level: 'bachelor', programme: 'Bachelor (IT / Engineering / Creative Media)', category: 'international', min: 5000, max: 7000, currency: 'USD', period: 'per_year', regFee: 1600, sst: true, notes: 'Approx. RM 22k–30k/yr before 6% SST.' },
-      { level: 'bachelor', programme: 'Bachelor (IT / Engineering / Business)', category: 'malaysian', min: 45000, max: 65000, currency: 'MYR', period: 'total_programme', regFee: 1000, sst: false, notes: 'Total 3–4 year estimate.' },
-      { level: 'masters', programme: "Master's (ICT / Engineering / MBA)", category: 'international', min: 28000, max: 46000, currency: 'MYR', period: 'total_programme', regFee: 1400, sst: true, notes: 'Excludes 6% SST.' },
-      { level: 'masters', programme: "Master's (ICT / Engineering / MBA)", category: 'malaysian', min: 25000, max: 45000, currency: 'MYR', period: 'total_programme', regFee: 800, sst: false, notes: 'Total programme range.' },
-      { level: 'phd', programme: 'PhD in Computing / Engineering / Management', category: 'international', min: 35000, max: 50000, currency: 'MYR', period: 'total_programme', regFee: 1400, sst: true, notes: 'Research doctorate before 6% SST.' },
-      { level: 'phd', programme: 'PhD by Research', category: 'malaysian', min: 35000, max: 50000, currency: 'MYR', period: 'total_programme', regFee: 800, sst: false, notes: '3-year full-time estimate.' }
-    ],
     programmes: [
       { name: 'Foundation in Information Technology', level: 'foundation', course: 'computer-science-it', durationMonths: 12 },
       { name: 'Diploma in Information Technology', level: 'diploma', course: 'computer-science-it', durationMonths: 24 },
@@ -574,20 +428,6 @@ export const UNIVERSITIES = [
     highlights: ['Five campus locations across Malaysia', 'Career-focused & UK partner dual-award pathways', 'Flexible mid-budget tuition options'],
     description:
       'SEGi University & Colleges is one of Malaysia’s largest private higher education groups offering accessible, industry-aligned diplomas, degrees, Master’s, and PhD programmes across five campuses.',
-    verificationStatus: 'estimated_range',
-    sourceNote: 'Base tuition ranges before 6% SST for non-Malaysian students. Verify campus-specific fees on segi.edu.my.',
-    fees: [
-      { level: 'foundation', programme: 'Foundation in Arts / Science / Commerce', category: 'international', min: 18000, max: 24000, currency: 'MYR', period: 'total_programme', regFee: 1400, sst: true, notes: 'Excludes 6% SST.' },
-      { level: 'foundation', programme: 'Foundation in Arts / Science / Commerce', category: 'malaysian', min: 16000, max: 22000, currency: 'MYR', period: 'total_programme', regFee: 700, sst: false, notes: '1-year programme.' },
-      { level: 'diploma', programme: 'Diploma in Business / Early Childhood / IT', category: 'international', min: 34000, max: 48000, currency: 'MYR', period: 'total_programme', regFee: 1400, sst: true, notes: 'Excludes 6% SST.' },
-      { level: 'diploma', programme: 'Diploma in Business / Early Childhood / IT', category: 'malaysian', min: 30000, max: 45000, currency: 'MYR', period: 'total_programme', regFee: 700, sst: false, notes: '2–2.5 year range.' },
-      { level: 'bachelor', programme: 'Bachelor (Business / IT / Education / Eng.)', category: 'international', min: 5000, max: 10000, currency: 'USD', period: 'per_year', regFee: 1600, sst: true, notes: 'Dentistry/Medicine much higher; +6% SST.' },
-      { level: 'bachelor', programme: 'Bachelor (Business / IT / Education)', category: 'malaysian', min: 45000, max: 70000, currency: 'MYR', period: 'total_programme', regFee: 900, sst: false, notes: 'Total 3–4 year estimate.' },
-      { level: 'masters', programme: "Master's (MBA / Education / IT)", category: 'international', min: 27000, max: 46000, currency: 'MYR', period: 'total_programme', regFee: 1400, sst: true, notes: 'Excludes 6% SST.' },
-      { level: 'masters', programme: "Master's (MBA / Education / IT)", category: 'malaysian', min: 25000, max: 45000, currency: 'MYR', period: 'total_programme', regFee: 800, sst: false, notes: 'Total programme range.' },
-      { level: 'phd', programme: 'PhD (Education / Management / IT)', category: 'international', min: 35000, max: 50000, currency: 'MYR', period: 'total_programme', regFee: 1400, sst: true, notes: 'Excludes 6% SST.' },
-      { level: 'phd', programme: 'PhD by Research', category: 'malaysian', min: 35000, max: 50000, currency: 'MYR', period: 'total_programme', regFee: 800, sst: false, notes: '3-year full-time estimate.' }
-    ],
     programmes: [
       { name: 'Foundation in Science', level: 'foundation', course: 'medicine-health-sciences', durationMonths: 12 },
       { name: 'Diploma in Early Childhood Education', level: 'diploma', course: 'education', durationMonths: 30 },
@@ -614,19 +454,6 @@ export const UNIVERSITIES = [
     highlights: ['Identical Australian Group of Eight degree at fraction of AU cost', 'Global transfer pathways to Monash Melbourne', 'Strong Medicine (MD), Engineering, IT & Business'],
     description:
       'Monash University Malaysia is the Malaysian campus of Australia’s prestigious Monash University, awarding the same globally recognized degree in Bandar Sunway at significantly lower tuition and living expenses than studying in Australia.',
-    verificationStatus: 'estimated_range',
-    sourceNote: 'Based on published Monash Malaysia ranges (2025/2026); 6% SST applies to non-Malaysian students. Verify exact cohort fees on monash.edu.my.',
-    fees: [
-      { level: 'foundation', programme: 'Monash University Foundation Year (MUFY)', category: 'international', min: 30000, max: 35000, currency: 'MYR', period: 'total_programme', regFee: 2500, sst: true, notes: 'Delivered via Sunway partner; +6% SST.' },
-      { level: 'foundation', programme: 'Monash University Foundation Year (MUFY)', category: 'malaysian', min: 28000, max: 33000, currency: 'MYR', period: 'total_programme', regFee: 1500, sst: false, notes: '12-month Australian pre-U pathway.' },
-      { level: 'bachelor', programme: 'Bachelor of Arts / Business / IT', category: 'international', min: 45000, max: 55000, currency: 'MYR', period: 'per_year', regFee: 2500, sst: true, notes: 'Annual base tuition; Engineering/Science RM 55k–65k/yr.' },
-      { level: 'bachelor', programme: 'Bachelor of Engineering / Science', category: 'international', min: 55000, max: 65000, currency: 'MYR', period: 'per_year', regFee: 2500, sst: true, notes: 'MD Medicine totals RM 500,000+ across 5 years.' },
-      { level: 'bachelor', programme: 'Bachelor of Business / IT / Eng. (Malaysian)', category: 'malaysian', min: 40000, max: 58000, currency: 'MYR', period: 'per_year', regFee: 1500, sst: false, notes: 'Local citizen schedule differs slightly by intake.' },
-      { level: 'masters', programme: "Master's (Coursework / Research)", category: 'international', min: 48000, max: 146000, currency: 'MYR', period: 'total_programme', regFee: 2500, sst: true, notes: 'Wide range across IT, Business & Clinical; +6% SST.' },
-      { level: 'masters', programme: "Master's (Coursework / Research)", category: 'malaysian', min: 42000, max: 120000, currency: 'MYR', period: 'total_programme', regFee: 1500, sst: false, notes: 'Verify exact credit-hour cohort rate.' },
-      { level: 'phd', programme: 'Doctor of Philosophy (PhD — Monash)', category: 'international', min: 46000, max: 56000, currency: 'MYR', period: 'per_year', regFee: 2500, sst: true, notes: 'Graduate research scholarships available; +6% SST.' },
-      { level: 'phd', programme: 'Doctor of Philosophy (PhD — Monash)', category: 'malaysian', min: 40000, max: 48000, currency: 'MYR', period: 'per_year', regFee: 1500, sst: false, notes: 'Per-year estimate.' }
-    ],
     programmes: [
       { name: 'Bachelor of Computer Science', level: 'bachelor', course: 'computer-science-it', durationMonths: 36 },
       { name: 'Bachelor of Engineering (Honours)', level: 'bachelor', course: 'engineering', durationMonths: 48 },
@@ -651,19 +478,6 @@ export const UNIVERSITIES = [
     highlights: ['First British university campus established in Malaysia', 'Russell Group UK degree & inter-campus exchange', 'Scenic residential campus in Semenyih'],
     description:
       'University of Nottingham Malaysia brings a Russell Group UK education to Semenyih, Selangor, with identical academic standards across Engineering, Business, Computer Science, Pharmacy, and Social Sciences.',
-    verificationStatus: 'estimated_range',
-    sourceNote: 'Based on published Nottingham Malaysia schedules (2025/2026); 6% SST applies to non-Malaysian students. Check fee calculator on nottingham.edu.my.',
-    fees: [
-      { level: 'foundation', programme: 'Foundation in Arts / Business / Science / Eng.', category: 'international', min: 40000, max: 45000, currency: 'MYR', period: 'total_programme', regFee: 2000, sst: true, notes: 'Base tuition before 6% SST.' },
-      { level: 'foundation', programme: 'Foundation in Arts / Business / Science / Eng.', category: 'malaysian', min: 32000, max: 39000, currency: 'MYR', period: 'total_programme', regFee: 1200, sst: false, notes: 'Local Malaysian rate estimate.' },
-      { level: 'bachelor', programme: 'Business, Economics & Arts/Social Sciences', category: 'international', min: 48000, max: 59000, currency: 'MYR', period: 'per_year', regFee: 2000, sst: true, notes: 'Annual international fee; +6% SST.' },
-      { level: 'bachelor', programme: 'Science, Psychology & Engineering', category: 'international', min: 52000, max: 63000, currency: 'MYR', period: 'per_year', regFee: 2000, sst: true, notes: 'Annual international fee; +6% SST.' },
-      { level: 'bachelor', programme: 'Undergraduate (Malaysian Citizens)', category: 'malaysian', min: 39000, max: 52000, currency: 'MYR', period: 'per_year', regFee: 1200, sst: false, notes: 'Annual Malaysian schedule range.' },
-      { level: 'masters', programme: "Master's Taught / MBA", category: 'international', min: 45000, max: 75000, currency: 'MYR', period: 'total_programme', regFee: 2000, sst: true, notes: 'Total programme range; +6% SST.' },
-      { level: 'masters', programme: "Master's Taught / MBA", category: 'malaysian', min: 38000, max: 66000, currency: 'MYR', period: 'total_programme', regFee: 1200, sst: false, notes: 'Local estimate.' },
-      { level: 'phd', programme: 'PhD (Engineering / Business / Biosciences)', category: 'international', min: 42000, max: 54000, currency: 'MYR', period: 'per_year', regFee: 2000, sst: true, notes: 'Excludes 6% SST.' },
-      { level: 'phd', programme: 'PhD by Research', category: 'malaysian', min: 34000, max: 44000, currency: 'MYR', period: 'per_year', regFee: 1200, sst: false, notes: 'Annual research fee.' }
-    ],
     programmes: [
       { name: 'Foundation in Engineering', level: 'foundation', course: 'engineering', durationMonths: 12 },
       { name: 'BSc (Hons) Computer Science', level: 'bachelor', course: 'computer-science-it', durationMonths: 36 },
@@ -688,19 +502,6 @@ export const UNIVERSITIES = [
     highlights: ['UK university green campus in Putrajaya', 'Leading Actuarial Science, Engineering & Psychology programmes', 'Go Global inter-campus transfer to Edinburgh or Dubai'],
     description:
       'Heriot-Watt University Malaysia operates a purpose-built lakeside campus in Putrajaya delivering British-accredited degrees in actuarial science, engineering, business, construction, and psychology.',
-    verificationStatus: 'estimated_range',
-    sourceNote: 'Based on published Heriot-Watt Malaysia fee guides (2025/2026); 6% SST applies to non-Malaysian students.',
-    fees: [
-      { level: 'foundation', programme: 'Foundation in Business / Science', category: 'international', min: 26000, max: 29000, currency: 'MYR', period: 'total_programme', regFee: 1800, sst: true, notes: 'Excludes 6% SST.' },
-      { level: 'foundation', programme: 'Foundation in Business / Science', category: 'malaysian', min: 25000, max: 28000, currency: 'MYR', period: 'total_programme', regFee: 1000, sst: false, notes: '12-month UK foundation pathway.' },
-      { level: 'bachelor', programme: 'Business / Psychology / Accounting', category: 'international', min: 40000, max: 46000, currency: 'MYR', period: 'per_year', regFee: 1800, sst: true, notes: 'Annual international fee; +6% SST.' },
-      { level: 'bachelor', programme: 'Engineering / Actuarial Maths / Science', category: 'international', min: 45000, max: 52000, currency: 'MYR', period: 'per_year', regFee: 1800, sst: true, notes: 'Annual international fee; +6% SST.' },
-      { level: 'bachelor', programme: 'Undergraduate (Malaysian Citizens)', category: 'malaysian', min: 34000, max: 46000, currency: 'MYR', period: 'per_year', regFee: 1000, sst: false, notes: 'Annual local rate range.' },
-      { level: 'masters', programme: "Master's / MBA (Energy, Business, CS)", category: 'international', min: 35000, max: 60000, currency: 'MYR', period: 'total_programme', regFee: 1800, sst: true, notes: 'Excludes 6% SST.' },
-      { level: 'masters', programme: "Master's / MBA", category: 'malaysian', min: 32000, max: 56000, currency: 'MYR', period: 'total_programme', regFee: 1000, sst: false, notes: 'Total programme estimate.' },
-      { level: 'phd', programme: 'PhD (Engineering / Actuarial / Management)', category: 'international', min: 36000, max: 48000, currency: 'MYR', period: 'per_year', regFee: 1800, sst: true, notes: 'Annual research tuition; +6% SST.' },
-      { level: 'phd', programme: 'PhD by Research', category: 'malaysian', min: 30000, max: 40000, currency: 'MYR', period: 'per_year', regFee: 1000, sst: false, notes: 'Annual local research fee.' }
-    ],
     programmes: [
       { name: 'Foundation in Science', level: 'foundation', course: 'engineering', durationMonths: 12 },
       { name: 'BSc (Hons) Actuarial Science', level: 'bachelor', course: 'accounting-finance', durationMonths: 36 },
@@ -710,6 +511,17 @@ export const UNIVERSITIES = [
     ]
   }
 ];
+
+export const UNIVERSITIES = CATALOGUE.map(university=>({
+  ...university,
+  programmes:university.programmes.map(p=>{
+    const guide=admissions[university.slug];
+    return p.name===guide?.programme ? {...p,entry:guide.detail,url:guide.url} : p;
+  }),
+  fees:publishedFees(university),
+  verificationStatus:'pending_verification',
+  sourceNote:'Refer to the programme and intake on each published schedule.'
+}));
 
 export const SCHOLARSHIPS = [
   {
@@ -783,7 +595,7 @@ export const SCHOLARSHIPS = [
 export const FAQS = [
   {
     q: 'Are tuition fees the same for Malaysian and international students?',
-    a: 'No. At public universities (IPTA) such as UM, UKM, UPM, USM, UTM, and UUM, Malaysian citizen tuition is heavily subsidized (often RM 6,000–RM 12,000 total for standard Bachelor’s degrees), whereas international students pay full-cost schedules. At private universities and branch campuses, base tuition differs by cohort and non-Malaysian students are also subject to 6% Service Tax (SST) effective mid-2025.'
+    a: 'Tuition depends on the programme, student category and intake. Compare the official schedule for your course and check whether additional taxes and charges apply.'
   },
   {
     q: 'What is EMGS and how much does the Malaysian student visa cost?',
@@ -803,7 +615,7 @@ export const FAQS = [
   },
   {
     q: 'How reliable are the fee figures displayed on DedaHub?',
-    a: 'Every fee row shows its student category (International vs Malaysian), billing period (total, per year, or per semester), currency (MYR or USD), SST applicability, official university source URL, and verification badge. Because university bursaries update schedules yearly, always confirm the final written offer letter before making payment.'
+    a: 'Each tuition figure links to the published schedule and shows its academic year and last check. Confirm the amount for your intake before making a payment.'
   }
 ];
 
@@ -920,15 +732,4 @@ export function formatFeeRange(fee) {
     return `${formatMoney(fee.min, fee.currency)}${suffix}`;
   }
   return `${formatMoney(fee.min, fee.currency)} – ${formatMoney(fee.max, fee.currency)}${suffix}`;
-}
-
-export function getStartingFeeForUni(uni, category = 'international') {
-  const list = uni.fees.filter((f) => f.category === category && f.currency === 'MYR' && f.level !== 'phd');
-  if (list.length) {
-    const cheapest = list.sort((a, b) => a.min - b.min)[0];
-    return `${formatMoney(cheapest.min, cheapest.currency)}+`;
-  }
-  const anyCat = uni.fees.filter((f) => f.category === category);
-  if (!anyCat.length) return 'Check university';
-  return `${formatMoney(anyCat[0].min, anyCat[0].currency)}+`;
 }

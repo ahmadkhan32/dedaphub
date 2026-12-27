@@ -3,7 +3,7 @@
  * Companion WordPress Plugin: DedaHub University Manager
  * Plugin Name: DedaHub University Manager
  * Description: Provides fee calculation helpers, CSV/JSON validation, and WP-CLI/Admin utilities for Malaysia public & private universities.
- * Version: 1.0.0
+ * Version: 2.0.0
  * Author: DedaHub
  */
 if (!defined('ABSPATH')) { exit; }
@@ -30,3 +30,8 @@ add_shortcode('dedaphub_fee_estimator', function ($atts) {
         number_format($calc['emgs_eval_total'], 2)
     );
 });
+
+require_once __DIR__ . '/includes/admin.php';
+require_once __DIR__ . '/includes/catalogue.php';
+require_once __DIR__ . '/includes/submissions.php';
+require_once __DIR__ . '/includes/import.php';

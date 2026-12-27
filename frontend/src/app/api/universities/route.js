@@ -1,9 +1,7 @@
-import { NextResponse } from 'next/server';
-import { UNIVERSITIES } from '@/data/portalData';
-
+import { portal } from '@/lib/wordpress';
 export async function GET(request) {
-  const { searchParams } = new URL(request.url);
-  const type = searchParams.get('type');
-  const data = type ? UNIVERSITIES.filter((u) => u.type === type) : UNIVERSITIES;
-  return NextResponse.json({ count: data.length, universities: data });
+  const { universities } = await portal();
+  const type = new URL(request.url).searchParams.get('type');
+  const data = universities.filter((u) => !type || u.type === type);
+  return Response.json({ count: data.length, universities: data });
 }

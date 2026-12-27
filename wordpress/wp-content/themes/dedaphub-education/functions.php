@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('DEDAPHUB_VERSION', '1.0.0');
+define('DEDAPHUB_VERSION', '2.0.0');
 define('DEDAPHUB_DIR', get_template_directory());
 define('DEDAPHUB_URI', get_template_directory_uri());
 

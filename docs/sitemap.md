@@ -90,8 +90,13 @@ Verified via `robots.txt`, Rank Math `sitemap_index.xml`, and public WordPress R
 | | `/universities/public` | Public Universities (IPTA — 6) |
 | | `/universities/private` | Private Universities (IPTS — 6) |
 | | `/universities/branch-campuses` | International Branch Campuses (3) |
-| | `/university/[slug]` | Dynamic University Detail (**15 pages**) |
-| | `/university/[slug]/fees` | Dynamic Fee Breakdown (**15 pages**) |
+| | `/universities/[slug]` | University profile, media, admissions, fees and enquiry |
+| | `/programmes` and `/programmes/[slug]` | Programme finder and course details |
+| | `/countries` | Country and dialing code directory |
+| | `/student-registration` and `/enquiry` | Student forms |
+| | `/media-credits` | Campus photo and video sources |
+| | `/university/[slug]` | Permanent redirect to university profile |
+| | `/university/[slug]/fees` | Permanent redirect to the university fee section |
 | Study Levels (Dropdown) | `/study-levels` | Overview |
 | | `/study-levels/foundation` | Foundation / Pre-University |
 | | `/study-levels/diploma` | Diploma Programmes |

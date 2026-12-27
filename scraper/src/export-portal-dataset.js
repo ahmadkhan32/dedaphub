@@ -57,12 +57,10 @@ async function main() {
         tuition_fee_max: f.max,
         currency: f.currency,
         fee_period: f.period,
-        registration_fee: f.regFee,
-        sst_applicable: f.sst,
-        sst_rate_percent: f.sst ? 6 : 0,
-        academic_year: '2025/2026',
-        source_url: u.officialFeeUrl,
-        fee_status: u.verificationStatus,
+        academic_year: f.academicYear,
+        source_url: f.sourceUrl,
+        fee_status: f.verificationStatus,
+        verified_at: f.verifiedAt,
         notes: f.notes
       });
     }
@@ -122,13 +120,6 @@ async function main() {
     );
   });
 
-  sql.push('\n-- Fee Sources');
-  UNIVERSITIES.forEach((u) => {
-    sql.push(
-      `insert into public.fee_sources (university_id, title, source_url, source_type, publication_year, notes) select id, ${esc(u.name + ' Official Fees Page')}, ${esc(u.officialFeeUrl)}, 'official_university', '2025/2026', ${esc(u.sourceNote)} from public.universities where slug = ${esc(u.slug)};`
-    );
-  });
-
   sql.push('\n-- Programmes & Fee Rows (separated by International vs Malaysian)');
   UNIVERSITIES.forEach((u) => {
     u.programmes.forEach((p) => {
@@ -139,11 +130,12 @@ async function main() {
     });
     u.fees.forEach((f) => {
       const fSlug = f.programme.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      if (!u.programmes.some(p=>p.name===f.programme&&p.level===f.level) ||
+          !f.verifiedAt || !f.sourceUrl || !f.academicYear || f.verificationStatus!=='verified_official') {
+        throw Error('Incomplete source for '+f.programme);
+      }
       sql.push(
-        `insert into public.programmes (university_id, study_level, name, slug, duration_months) select id, ${esc(f.level)}, ${esc(f.programme)}, ${esc(fSlug)}, ${f.level === 'foundation' ? 12 : f.level === 'diploma' ? 24 : f.level === 'bachelor' ? 36 : f.level === 'masters' ? 18 : 36} from public.universities where slug = ${esc(u.slug)} on conflict (university_id, slug) do nothing;`
-      );
-      sql.push(
-        `insert into public.programme_fees (programme_id, university_id, student_category, tuition_fee_min, tuition_fee_max, registration_fee, sst_applicable, sst_rate_percent, currency, fee_period, academic_year, source_url, fee_status, notes) select p.id, u.id, ${esc(f.category)}, ${f.min}, ${f.max}, ${f.regFee}, ${f.sst}, ${f.sst ? 6 : 0}, ${esc(f.currency)}, ${esc(f.period)}, '2025/2026', ${esc(u.officialFeeUrl)}, ${esc(u.verificationStatus)}, ${esc(f.notes)} from public.universities u join public.programmes p on p.university_id = u.id and p.slug = ${esc(fSlug)} where u.slug = ${esc(u.slug)};`
+        `insert into public.programme_fees (programme_id, university_id, student_category, tuition_fee_min, tuition_fee_max, currency, fee_period, academic_year, source_url, verified_at, fee_status, notes) select p.id, u.id, ${esc(f.category)}, ${f.min}, ${f.max}, ${esc(f.currency)}, ${esc(f.period)}, ${esc(f.academicYear)}, ${esc(f.sourceUrl)}, ${esc(f.verifiedAt+'T00:00:00+05:00')}, ${esc(f.verificationStatus)}, ${esc(f.notes)} from public.universities u join public.programmes p on p.university_id = u.id and p.slug = ${esc(fSlug)} where u.slug = ${esc(u.slug)} and not exists(select 1 from public.programme_fees f where f.programme_id=p.id and student_category=${esc(f.category)} and academic_year=${esc(f.academicYear)} and fee_status='verified_official');`
       );
     });
   });
@@ -152,13 +144,6 @@ async function main() {
   SCHOLARSHIPS.forEach((s) => {
     sql.push(
       `insert into public.scholarships (name, slug, student_eligibility, study_levels, coverage, criteria, deadline_text, source_url) values (${esc(s.name)}, ${esc(s.slug)}, ${esc(s.eligibility.toLowerCase())}, ${esc(JSON.stringify(s.levels))}::jsonb, ${esc(s.coverage)}, ${esc(s.criteria)}, ${esc(s.deadline)}, ${esc(s.sourceUrl)}) on conflict (slug) do nothing;`
-    );
-  });
-
-  sql.push('\n-- Testimonials');
-  TESTIMONIALS.forEach((t) => {
-    sql.push(
-      `insert into public.testimonials (student_name, origin_country, university_name, programme_name, quote) values (${esc(t.name)}, ${esc(t.origin)}, ${esc(t.university)}, ${esc(t.programme)}, ${esc(t.quote)});`
     );
   });
 

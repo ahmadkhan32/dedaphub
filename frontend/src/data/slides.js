@@ -1,0 +1,45 @@
+export const slides = [
+  [
+    'campus',
+    'Your future starts in Malaysia.',
+    'Explore Malaysian universities, compare programmes and get personal guidance on your application.',
+    'Explore Universities',
+    '/universities',
+  ],
+  [
+    'lecture',
+    'Find your field of study.',
+    'Compare study levels, course lengths and the universities that offer your subject.',
+    'Find Your Programme',
+    '/programmes',
+  ],
+  [
+    'library',
+    'Plan your tuition budget.',
+    'Check published fees by programme, academic year and student category.',
+    'Compare Tuition Fees',
+    '/fees',
+  ],
+  [
+    'city',
+    'Get to know Malaysia.',
+    'Explore living costs and plan your first weeks as an international student.',
+    'Study in Malaysia',
+    '/study-in-malaysia',
+  ],
+  [
+    'graduation',
+    'Take the next step.',
+    'Tell us about your education and where you want to study. We’ll help you plan your application.',
+    'Apply Now',
+    '/apply-now',
+  ],
+].map(([asset, heading, description, button, url]) => ({
+  heading,
+  description,
+  button,
+  url,
+  video: '/videos/' + asset + '.mp4',
+  poster: '/posters/' + asset + '-1440.webp',
+  mobile: '/posters/' + asset + '-720.webp',
+}));

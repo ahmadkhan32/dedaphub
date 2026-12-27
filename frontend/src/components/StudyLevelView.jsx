@@ -1,4 +1,6 @@
-import { STUDY_LEVELS, getAllFlattenedFees } from '@/data/portalData';
+import Link from 'next/link';
+import { portal } from '@/lib/wordpress';
+import { STUDY_LEVELS } from '@/data/portalData';
 import { buildMetadata } from '@/lib/seo';
 import FeeComparisonTable from '@/components/FeeComparisonTable';
 import AdmissionForm from '@/components/AdmissionForm';
@@ -8,13 +10,14 @@ export function generateStudyLevelMetadata(slug) {
   return buildMetadata({
     title: `${lvl.name} in Malaysia — Fees & Admission`,
     description: lvl.description,
-    path: `/study-levels/${slug}`
+    path: `/study-levels/${slug}`,
   });
 }
 
-export default function StudyLevelView({ slug }) {
+export default async function StudyLevelView({ slug }) {
   const lvl = STUDY_LEVELS.find((l) => l.slug === slug);
-  const feeRows = getAllFlattenedFees().filter((r) => r.level === slug);
+  const { programmes, fees } = await portal();
+  const feeRows = fees.filter((r) => r.level === slug);
 
   return (
     <div>
@@ -33,25 +36,31 @@ export default function StudyLevelView({ slug }) {
             <p className="text-sm font-bold text-[#222E68] mt-1">{lvl.typicalDuration}</p>
           </div>
           <div className="bg-white border border-[#DFE3EC] rounded-lg p-5">
-            <h2 className="text-xs font-bold uppercase text-[#B08A35]">Academic Entry</h2>
+            <h2 className="text-xs font-bold uppercase text-[#B08A35]">Typical academic entry</h2>
             <p className="text-sm text-[#22283A] mt-1">{lvl.entrySummary}</p>
           </div>
           <div className="bg-white border border-[#DFE3EC] rounded-lg p-5">
-            <h2 className="text-xs font-bold uppercase text-[#B08A35]">English Requirement</h2>
+            <h2 className="text-xs font-bold uppercase text-[#B08A35]">Indicative English level</h2>
             <p className="text-sm text-[#22283A] mt-1">{lvl.englishSummary}</p>
           </div>
         </div>
 
+        <section className="panel">
+          <p>These are typical pathways. Requirements vary by programme and qualification.</p>
+          <Link className="text-link mt-3" href={'/programmes?level=' + slug}>
+            Explore {programmes.filter((p) => p.level === slug).length} programmes →
+          </Link>
+        </section>
         <section>
-          <h2 className="text-2xl font-extrabold text-[#222E68] mb-4">
-            University-Wise {lvl.shortName} Fee Comparison
-          </h2>
+          <h2 className="text-2xl font-extrabold text-[#222E68] mb-4">Published {lvl.shortName} tuition</h2>
           <FeeComparisonTable rows={feeRows} showUniversityColumn={true} />
         </section>
 
         <section>
-          <h2 className="text-2xl font-extrabold text-[#222E68] mb-4">Apply for {lvl.shortName} in Malaysia</h2>
-          <AdmissionForm defaultType="application" />
+          <h2 className="text-2xl font-extrabold text-[#222E68] mb-4">
+            Apply for {lvl.shortName} in Malaysia
+          </h2>
+          <AdmissionForm defaultType="application" defaultLevel={slug} />
         </section>
       </div>
     </div>

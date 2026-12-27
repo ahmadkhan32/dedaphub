@@ -1,0 +1,1189 @@
+{
+  "universities": [
+    {
+      "slug": "universiti-malaya",
+      "name": "Universiti Malaya",
+      "shortName": "UM",
+      "type": "public",
+      "city": "Kuala Lumpur",
+      "state": "WP Kuala Lumpur",
+      "established": 1905,
+      "website": "https://www.um.edu.my/",
+      "officialFeeUrl": "https://study.um.edu.my/",
+      "campuses": [
+        "Main Campus, Lembah Pantai (Kuala Lumpur)"
+      ],
+      "intakes": [
+        "October (Main)",
+        "March (Postgraduate & selected UG)"
+      ],
+      "description": "Universiti Malaya (UM) is Malaysia’s premier public research university located in Kuala Lumpur, offering comprehensive undergraduate and postgraduate programmes across science, engineering, medicine, business, law, and humanities.",
+      "programmes": [
+        {
+          "name": "Bachelor of Computer Science (Artificial Intelligence)",
+          "level": "bachelor",
+          "course": "computer-science-it",
+          "durationMonths": 42
+        },
+        {
+          "name": "Bachelor of Civil Engineering",
+          "level": "bachelor",
+          "course": "engineering",
+          "durationMonths": 48,
+          "entry": "One entry route accepts an approved engineering diploma with a CGPA of at least 3.00. Other qualifications have different subject and grade conditions.",
+          "url": "https://study.um.edu.my/bachelor-of-civil-engineering"
+        },
+        {
+          "name": "Bachelor of Medicine & Bachelor of Surgery (MBBS)",
+          "level": "bachelor",
+          "course": "medicine-health-sciences",
+          "durationMonths": 60
+        },
+        {
+          "name": "Master of Business Administration (MBA)",
+          "level": "masters",
+          "course": "business-management",
+          "durationMonths": 18
+        },
+        {
+          "name": "PhD in Computer Science & Engineering",
+          "level": "phd",
+          "course": "computer-science-it",
+          "durationMonths": 36
+        }
+      ],
+      "fees": [
+        {
+          "notes": "",
+          "programme": "Bachelor of Civil Engineering",
+          "level": "bachelor",
+          "category": "international",
+          "min": 132100,
+          "max": 132100,
+          "currency": "MYR",
+          "period": "total_programme",
+          "academicYear": "2025/2026",
+          "sourceUrl": "https://study.um.edu.my/doc/tution-fee/Fee%20Structure%2C%20UG%2C%20International%20-%20Updated%2022%20Oct%202025.pdf",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        },
+        {
+          "notes": "",
+          "programme": "Bachelor of Computer Science (Artificial Intelligence)",
+          "level": "bachelor",
+          "category": "international",
+          "min": 89200,
+          "max": 89200,
+          "currency": "MYR",
+          "period": "total_programme",
+          "academicYear": "2025/2026",
+          "sourceUrl": "https://study.um.edu.my/doc/tution-fee/Fee%20Structure%2C%20UG%2C%20International%20-%20Updated%2022%20Oct%202025.pdf",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        },
+        {
+          "notes": "",
+          "programme": "Bachelor of Medicine & Bachelor of Surgery (MBBS)",
+          "level": "bachelor",
+          "category": "international",
+          "min": 673200,
+          "max": 673200,
+          "currency": "MYR",
+          "period": "total_programme",
+          "academicYear": "2025/2026",
+          "sourceUrl": "https://study.um.edu.my/doc/tution-fee/Fee%20Structure%2C%20UG%2C%20International%20-%20Updated%2022%20Oct%202025.pdf",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        }
+      ]
+    },
+    {
+      "slug": "universiti-kebangsaan-malaysia",
+      "name": "Universiti Kebangsaan Malaysia",
+      "shortName": "UKM",
+      "type": "public",
+      "city": "Bangi",
+      "state": "Selangor",
+      "established": 1970,
+      "website": "https://www.ukm.my/",
+      "officialFeeUrl": "https://www.ukm.my/portalukm/",
+      "campuses": [
+        "Bangi Main Campus (Selangor)",
+        "Cheras Medical Campus (Kuala Lumpur)"
+      ],
+      "intakes": [
+        "October (Main)",
+        "March (Selected PG)"
+      ],
+      "description": "Universiti Kebangsaan Malaysia (UKM) in Bangi is a flagship national research university serving both Malaysian and international students through its UKMi international admission unit.",
+      "programmes": [
+        {
+          "name": "Bachelor of Software Engineering",
+          "level": "bachelor",
+          "course": "computer-science-it",
+          "durationMonths": 42,
+          "entry": "Check the computing faculty’s entry table for your qualification. The Malaysian school route includes Malay, history and MUET conditions.",
+          "url": "https://ftsm.ukm.my/v5/file/prasiswazah/undergraduate-ftsmukm.pdf#page=2"
+        },
+        {
+          "name": "Bachelor of Social Sciences (Psychology)",
+          "level": "bachelor",
+          "course": "law-social-sciences",
+          "durationMonths": 36
+        },
+        {
+          "name": "Master of Science (Information Technology)",
+          "level": "masters",
+          "course": "computer-science-it",
+          "durationMonths": 18
+        },
+        {
+          "name": "PhD in Economics & Management",
+          "level": "phd",
+          "course": "business-management",
+          "durationMonths": 36
+        }
+      ],
+      "fees": []
+    },
+    {
+      "slug": "universiti-putra-malaysia",
+      "name": "Universiti Putra Malaysia",
+      "shortName": "UPM",
+      "type": "public",
+      "city": "Serdang",
+      "state": "Selangor",
+      "established": 1931,
+      "website": "https://www.upm.edu.my/",
+      "officialFeeUrl": "https://intl.upm.edu.my/",
+      "campuses": [
+        "Serdang Main Campus (Selangor)",
+        "Bintulu Campus (Sarawak)"
+      ],
+      "intakes": [
+        "October (Main)",
+        "March (Postgraduate)"
+      ],
+      "description": "Universiti Putra Malaysia (UPM) is a globally recognized research university in Serdang known for science, engineering, biotechnology, computer science, business, and agriculture.",
+      "programmes": [
+        {
+          "name": "Bachelor of Computer Science",
+          "level": "bachelor",
+          "course": "computer-science-it",
+          "durationMonths": 48,
+          "entry": "The international school certificate route lists a 3.00/4.00 CGPA or 80% average and at least a B in mathematics. Check the faculty’s separate diploma route.",
+          "url": "https://fsktm.upm.edu.my/upload/dokumen/20260128092450Brochure_Undergraduate_Programme_%281%29.pdf#page=1"
+        },
+        {
+          "name": "Bachelor of Accounting",
+          "level": "bachelor",
+          "course": "accounting-finance",
+          "durationMonths": 48
+        },
+        {
+          "name": "Master of Engineering (Civil / Electrical)",
+          "level": "masters",
+          "course": "engineering",
+          "durationMonths": 18
+        },
+        {
+          "name": "PhD in Biotechnology & Life Sciences",
+          "level": "phd",
+          "course": "medicine-health-sciences",
+          "durationMonths": 36
+        }
+      ],
+      "fees": []
+    },
+    {
+      "slug": "universiti-sains-malaysia",
+      "name": "Universiti Sains Malaysia",
+      "shortName": "USM",
+      "type": "public",
+      "city": "George Town",
+      "state": "Penang",
+      "established": 1969,
+      "website": "https://www.usm.my/",
+      "officialFeeUrl": "https://admissions.usm.my/",
+      "campuses": [
+        "Main Campus (Penang)",
+        "Engineering Campus (Nibong Tebal)",
+        "Health Campus (Kelantan)"
+      ],
+      "intakes": [
+        "October (Main)",
+        "March (Postgraduate)"
+      ],
+      "description": "Universiti Sains Malaysia (USM) is Penang’s renowned APEX public research university with strong programmes in sciences, engineering, pharmacy, computing, and graduate management.",
+      "programmes": [
+        {
+          "name": "Bachelor of Science (Computer Science)",
+          "level": "bachelor",
+          "course": "computer-science-it",
+          "durationMonths": 48
+        },
+        {
+          "name": "Bachelor of Pharmacy",
+          "level": "bachelor",
+          "course": "medicine-health-sciences",
+          "durationMonths": 48,
+          "entry": "For the Malaysian STPM route, the listed CGPA threshold is 3.50. Check chemistry and the other subject grades for your qualification.",
+          "url": "https://admission.usm.my/index.php/keperluan-ug/sample-keperluan-61?highlight=WyJwaGFybWFjeSJd"
+        },
+        {
+          "name": "Master of Business Administration (MBA)",
+          "level": "masters",
+          "course": "business-management",
+          "durationMonths": 18
+        },
+        {
+          "name": "PhD in Pharmaceutical Sciences",
+          "level": "phd",
+          "course": "medicine-health-sciences",
+          "durationMonths": 36
+        }
+      ],
+      "fees": []
+    },
+    {
+      "slug": "universiti-teknologi-malaysia",
+      "name": "Universiti Teknologi Malaysia",
+      "shortName": "UTM",
+      "type": "public",
+      "city": "Johor Bahru",
+      "state": "Johor",
+      "established": 1972,
+      "website": "https://www.utm.my/",
+      "officialFeeUrl": "https://admission.utm.my/",
+      "campuses": [
+        "Skudai Main Campus (Johor Bahru)",
+        "Kuala Lumpur Campus (Jalan Sultan Yahya Petra)"
+      ],
+      "intakes": [
+        "October (Main)",
+        "March (Postgraduate & selected UG)"
+      ],
+      "description": "Universiti Teknologi Malaysia (UTM) leads Malaysian public engineering, computing, architecture, and applied technology education with campuses in Johor Bahru and Kuala Lumpur.",
+      "programmes": [
+        {
+          "name": "Diploma in Computer Science",
+          "level": "diploma",
+          "course": "computer-science-it",
+          "durationMonths": 36
+        },
+        {
+          "name": "Bachelor of Mechanical Engineering",
+          "level": "bachelor",
+          "course": "engineering",
+          "durationMonths": 48,
+          "entry": "International applicants should use the engineering column for their country or qualification, then check the English proficiency requirement.",
+          "url": "https://admission.utm.my/entry-requirements-ug-international/"
+        },
+        {
+          "name": "Master of Artificial Intelligence",
+          "level": "masters",
+          "course": "computer-science-it",
+          "durationMonths": 18
+        },
+        {
+          "name": "PhD in Electrical Engineering",
+          "level": "phd",
+          "course": "engineering",
+          "durationMonths": 36
+        }
+      ],
+      "fees": []
+    },
+    {
+      "slug": "universiti-utara-malaysia",
+      "name": "Universiti Utara Malaysia",
+      "shortName": "UUM",
+      "type": "public",
+      "city": "Sintok",
+      "state": "Kedah",
+      "established": 1984,
+      "website": "https://www.uum.edu.my/",
+      "officialFeeUrl": "https://www.uum.edu.my/admissions",
+      "campuses": [
+        "Sintok Main Campus (Kedah)",
+        "UUM Kuala Lumpur Campus"
+      ],
+      "intakes": [
+        "October (Main)",
+        "March (Postgraduate)"
+      ],
+      "description": "Universiti Utara Malaysia (UUM) is Malaysia’s dedicated public management university offering business, accounting, Islamic finance, economics, IT, and law with affordable campus living.",
+      "programmes": [
+        {
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "bachelor",
+          "course": "business-management",
+          "durationMonths": 36,
+          "entry": "The international school certificate route checks years of schooling and when the certificate was earned. Check the English requirement for your chosen degree.",
+          "url": "https://www.uum.edu.my/admissions/application-guidelines/undergraduate-international"
+        },
+        {
+          "name": "Bachelor of Islamic Finance & Banking",
+          "level": "bachelor",
+          "course": "accounting-finance",
+          "durationMonths": 36
+        },
+        {
+          "name": "Master of Science (Management)",
+          "level": "masters",
+          "course": "business-management",
+          "durationMonths": 18
+        },
+        {
+          "name": "PhD in Accounting & Finance",
+          "level": "phd",
+          "course": "accounting-finance",
+          "durationMonths": 36
+        }
+      ],
+      "fees": []
+    },
+    {
+      "slug": "asia-pacific-university",
+      "name": "Asia Pacific University (APU)",
+      "shortName": "APU",
+      "type": "private",
+      "city": "Kuala Lumpur",
+      "state": "WP Kuala Lumpur",
+      "established": 1993,
+      "website": "https://www.apu.edu.my/",
+      "officialFeeUrl": "https://www.apu.edu.my/study-apu/tuition-fees",
+      "campuses": [
+        "Technology Park Malaysia Campus, Bukit Jalil (KL)"
+      ],
+      "intakes": [
+        "January / February",
+        "May / June",
+        "September / October"
+      ],
+      "description": "Asia Pacific University of Technology & Innovation (APU) in Bukit Jalil, Kuala Lumpur is one of Malaysia’s leading private universities for computing, digital technology, engineering, and business.",
+      "programmes": [
+        {
+          "name": "Foundation in Computing & Technology",
+          "level": "foundation",
+          "course": "computer-science-it",
+          "durationMonths": 12
+        },
+        {
+          "name": "Diploma in Information & Communication Technology",
+          "level": "diploma",
+          "course": "computer-science-it",
+          "durationMonths": 24
+        },
+        {
+          "name": "BSc (Hons) in Computer Science (Cyber Security)",
+          "level": "bachelor",
+          "course": "computer-science-it",
+          "durationMonths": 36,
+          "entry": "Check whether your qualification includes the mathematics and science or ICT background required for computing. Review the listed intake before applying.",
+          "url": "https://www.apu.edu.my/course/bsc-hons-in-computer-science-cyber-security"
+        },
+        {
+          "name": "MSc in Data Science and Business Analytics",
+          "level": "masters",
+          "course": "computer-science-it",
+          "durationMonths": 16
+        },
+        {
+          "name": "PhD in Computing",
+          "level": "phd",
+          "course": "computer-science-it",
+          "durationMonths": 36
+        }
+      ],
+      "fees": [
+        {
+          "notes": "Full payment option including the library fee. Service tax is excluded.",
+          "programme": "Foundation in Computing & Technology",
+          "level": "foundation",
+          "category": "international",
+          "min": 28400,
+          "max": 28400,
+          "currency": "MYR",
+          "period": "total_programme",
+          "academicYear": "2026",
+          "sourceUrl": "https://publicwebsite-media.apu.edu.my/assets/2026-02/e2026Jan-APU%20Fee%20Guide_Int%20UG_3.8.pdf?VersionId=mHI74oCK26ON7iYLokGJrTjiaUy94J1F#page=1",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        },
+        {
+          "notes": "Full payment option including the library fee. Service tax is excluded.",
+          "programme": "Diploma in Information & Communication Technology",
+          "level": "diploma",
+          "category": "international",
+          "min": 54200,
+          "max": 54200,
+          "currency": "MYR",
+          "period": "total_programme",
+          "academicYear": "2026",
+          "sourceUrl": "https://publicwebsite-media.apu.edu.my/assets/2026-02/e2026Jan-APU%20Fee%20Guide_Int%20UG_3.8.pdf?VersionId=mHI74oCK26ON7iYLokGJrTjiaUy94J1F#page=1",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        }
+      ]
+    },
+    {
+      "slug": "taylors-university",
+      "name": "Taylor's University",
+      "shortName": "Taylor's",
+      "type": "private",
+      "city": "Subang Jaya",
+      "state": "Selangor",
+      "established": 1969,
+      "website": "https://university.taylors.edu.my/",
+      "officialFeeUrl": "https://university.taylors.edu.my/en/study/scholarships-and-financial-aid/fees.html",
+      "campuses": [
+        "Taylor’s Lakeside Campus, Subang Jaya (Selangor)"
+      ],
+      "intakes": [
+        "February",
+        "April (Selected)",
+        "September"
+      ],
+      "description": "Taylor's University is a flagship private university in Subang Jaya renowned for hospitality, business, design, computing, and dual-degree programmes with leading global partners.",
+      "programmes": [
+        {
+          "name": "Foundation in Science",
+          "level": "foundation",
+          "course": "medicine-health-sciences",
+          "durationMonths": 12
+        },
+        {
+          "name": "Diploma in Hotel Management",
+          "level": "diploma",
+          "course": "hospitality-tourism",
+          "durationMonths": 24
+        },
+        {
+          "name": "Bachelor of International Hospitality Management",
+          "level": "bachelor",
+          "course": "hospitality-tourism",
+          "durationMonths": 36,
+          "entry": "For pre-university or foundation entry, check the five-credit SPM or O-Level condition. Taylor’s lists a separate route for UEC.",
+          "url": "https://university.taylors.edu.my/en/study/explore-all-programmes/hospitality-tourism-and-events/undergraduate/bachelor-of-international-hospitality-management.html"
+        },
+        {
+          "name": "Master of Business Administration (MBA)",
+          "level": "masters",
+          "course": "business-management",
+          "durationMonths": 12
+        },
+        {
+          "name": "PhD in Hospitality and Tourism",
+          "level": "phd",
+          "course": "hospitality-tourism",
+          "durationMonths": 36
+        }
+      ],
+      "fees": []
+    },
+    {
+      "slug": "sunway-university",
+      "name": "Sunway University",
+      "shortName": "Sunway",
+      "type": "private",
+      "city": "Bandar Sunway",
+      "state": "Selangor",
+      "established": 1987,
+      "website": "https://sunwayuniversity.edu.my/",
+      "officialFeeUrl": "https://sunwayuniversity.edu.my/fees-and-scholarships",
+      "campuses": [
+        "Sunway City Integrated Campus (Selangor)"
+      ],
+      "intakes": [
+        "January / March",
+        "August / September"
+      ],
+      "description": "Sunway University is a leading non-profit private university located in Bandar Sunway, Selangor, recognized for strong business, computing, accounting, psychology, and Lancaster University dual degrees.",
+      "programmes": [
+        {
+          "name": "Foundation in Science and Technology",
+          "level": "foundation",
+          "course": "computer-science-it",
+          "durationMonths": 12
+        },
+        {
+          "name": "Diploma in Information Technology",
+          "level": "diploma",
+          "course": "computer-science-it",
+          "durationMonths": 24
+        },
+        {
+          "name": "BSc (Hons) in Accounting & Finance",
+          "level": "bachelor",
+          "course": "accounting-finance",
+          "durationMonths": 36,
+          "entry": "Check the mathematics and English conditions alongside the grades for your qualification. Previous study may count towards credit transfer.",
+          "url": "https://sunwayuniversity.edu.my/faculty-of-business-and-law/courses/bachelor-of-science-hons-accounting-and-finance"
+        },
+        {
+          "name": "MSc in Computer Science",
+          "level": "masters",
+          "course": "computer-science-it",
+          "durationMonths": 18
+        },
+        {
+          "name": "PhD in Business",
+          "level": "phd",
+          "course": "business-management",
+          "durationMonths": 36
+        }
+      ],
+      "fees": []
+    },
+    {
+      "slug": "ucsi-university",
+      "name": "UCSI University",
+      "shortName": "UCSI",
+      "type": "private",
+      "city": "Kuala Lumpur",
+      "state": "WP Kuala Lumpur",
+      "established": 1986,
+      "website": "https://www.ucsiuniversity.edu.my/",
+      "officialFeeUrl": "https://www.ucsiuniversity.edu.my/programmes",
+      "campuses": [
+        "Kuala Lumpur Campus (Cheras)",
+        "Kuching Campus (Sarawak)",
+        "Springhill Campus (Negeri Sembilan)"
+      ],
+      "intakes": [
+        "January",
+        "May",
+        "September"
+      ],
+      "description": "UCSI University is a multi-campus private university headquartered in Kuala Lumpur, widely recognized for medical, pharmacy, music, engineering, and business education with mandatory industry co-op training.",
+      "programmes": [
+        {
+          "name": "Foundation in Science",
+          "level": "foundation",
+          "course": "medicine-health-sciences",
+          "durationMonths": 12
+        },
+        {
+          "name": "Diploma in Logistics Management",
+          "level": "diploma",
+          "course": "business-management",
+          "durationMonths": 24
+        },
+        {
+          "name": "Bachelor of Pharmacy (Hons)",
+          "level": "bachelor",
+          "course": "medicine-health-sciences",
+          "durationMonths": 48,
+          "entry": "The STPM route includes biology, at least a B in chemistry, and physics or mathematics. Confirm the required combination of grades.",
+          "url": "https://www.ucsiuniversity.edu.my/programmes/bachelor-pharmacy-honours"
+        },
+        {
+          "name": "Master of Business Administration (MBA)",
+          "level": "masters",
+          "course": "business-management",
+          "durationMonths": 12
+        },
+        {
+          "name": "PhD in Engineering",
+          "level": "phd",
+          "course": "engineering",
+          "durationMonths": 36
+        }
+      ],
+      "fees": []
+    },
+    {
+      "slug": "multimedia-university",
+      "name": "Multimedia University (MMU)",
+      "shortName": "MMU",
+      "type": "private",
+      "city": "Cyberjaya",
+      "state": "Selangor",
+      "established": 1996,
+      "website": "https://www.mmu.edu.my/",
+      "officialFeeUrl": "https://www.mmu.edu.my/admission/tuition-fees/",
+      "campuses": [
+        "Cyberjaya Campus (Selangor)",
+        "Melaka Campus"
+      ],
+      "intakes": [
+        "March",
+        "July",
+        "October"
+      ],
+      "description": "Multimedia University (MMU), established by Telekom Malaysia, operates campuses in Cyberjaya and Melaka offering strong, competitively priced programmes in ICT, engineering, creative multimedia, law, and business.",
+      "programmes": [
+        {
+          "name": "Foundation in Information Technology",
+          "level": "foundation",
+          "course": "computer-science-it",
+          "durationMonths": 12
+        },
+        {
+          "name": "Diploma in Information Technology",
+          "level": "diploma",
+          "course": "computer-science-it",
+          "durationMonths": 24
+        },
+        {
+          "name": "Bachelor of Computer Science (Hons)",
+          "level": "bachelor",
+          "course": "computer-science-it",
+          "durationMonths": 36,
+          "entry": "The STPM arts route starts with at least two subjects graded C. Check the additional mathematics conditions before applying.",
+          "url": "https://www.mmu.edu.my/cyberjaya/undergraduate/information-technology/bachelor-of-computer-science-hons/"
+        },
+        {
+          "name": "Master of Computing (Data Science)",
+          "level": "masters",
+          "course": "computer-science-it",
+          "durationMonths": 18
+        },
+        {
+          "name": "PhD in Engineering",
+          "level": "phd",
+          "course": "engineering",
+          "durationMonths": 36
+        }
+      ],
+      "fees": []
+    },
+    {
+      "slug": "segi-university",
+      "name": "SEGi University",
+      "shortName": "SEGi",
+      "type": "private",
+      "city": "Kota Damansara",
+      "state": "Selangor",
+      "established": 1977,
+      "website": "https://www.segi.edu.my/",
+      "officialFeeUrl": "https://www.segi.edu.my/admissions/",
+      "campuses": [
+        "Kota Damansara Flagship Campus",
+        "Subang Jaya",
+        "Kuala Lumpur",
+        "Penang",
+        "Sarawak"
+      ],
+      "intakes": [
+        "January",
+        "May",
+        "September"
+      ],
+      "description": "SEGi University & Colleges is one of Malaysia’s largest private higher education groups offering accessible, industry-aligned diplomas, degrees, Master’s, and PhD programmes across five campuses.",
+      "programmes": [
+        {
+          "name": "Foundation in Science",
+          "level": "foundation",
+          "course": "medicine-health-sciences",
+          "durationMonths": 12
+        },
+        {
+          "name": "Diploma in Early Childhood Education",
+          "level": "diploma",
+          "course": "education",
+          "durationMonths": 30,
+          "entry": "One route accepts a relevant certificate with a CGPA of at least 2.00. Confirm your study mode and campus with SEGi.",
+          "url": "https://space.segi.edu.my/content/diploma-in-early-childhood-education"
+        },
+        {
+          "name": "Bachelor of Business Management (Hons)",
+          "level": "bachelor",
+          "course": "business-management",
+          "durationMonths": 36
+        },
+        {
+          "name": "Master of Education",
+          "level": "masters",
+          "course": "education",
+          "durationMonths": 18
+        },
+        {
+          "name": "PhD in Management",
+          "level": "phd",
+          "course": "business-management",
+          "durationMonths": 36
+        }
+      ],
+      "fees": []
+    },
+    {
+      "slug": "monash-university-malaysia",
+      "name": "Monash University Malaysia",
+      "shortName": "Monash MY",
+      "type": "branch_campus",
+      "city": "Bandar Sunway",
+      "state": "Selangor",
+      "established": 1998,
+      "website": "https://www.monash.edu.my/",
+      "officialFeeUrl": "https://www.monash.edu.my/student-services/financial-matters/tuition-fees",
+      "campuses": [
+        "Monash Malaysia Campus, Bandar Sunway (Selangor)"
+      ],
+      "intakes": [
+        "February",
+        "July",
+        "October (Selected)"
+      ],
+      "description": "Monash University Malaysia is the Malaysian campus of Australia’s prestigious Monash University, awarding the same globally recognized degree in Bandar Sunway at significantly lower tuition and living expenses than studying in Australia.",
+      "programmes": [
+        {
+          "name": "Bachelor of Computer Science",
+          "level": "bachelor",
+          "course": "computer-science-it",
+          "durationMonths": 36,
+          "entry": "You need advanced mathematics comparable to higher mathematics in Australian Year 12. Check how your qualification is assessed.",
+          "url": "https://www.monash.edu.my/study/undergraduate/information-technology/bachelor-computer-science"
+        },
+        {
+          "name": "Bachelor of Engineering (Honours)",
+          "level": "bachelor",
+          "course": "engineering",
+          "durationMonths": 48
+        },
+        {
+          "name": "Bachelor of Medical Science & Doctor of Medicine (MD)",
+          "level": "bachelor",
+          "course": "medicine-health-sciences",
+          "durationMonths": 60
+        },
+        {
+          "name": "Master of Business Information Systems",
+          "level": "masters",
+          "course": "computer-science-it",
+          "durationMonths": 24
+        },
+        {
+          "name": "PhD in Engineering / Science / Business",
+          "level": "phd",
+          "course": "engineering",
+          "durationMonths": 36
+        }
+      ],
+      "fees": [
+        {
+          "notes": "",
+          "programme": "Bachelor of Computer Science",
+          "level": "bachelor",
+          "category": "international",
+          "min": 57600,
+          "max": 57600,
+          "currency": "MYR",
+          "period": "per_year",
+          "academicYear": "2027",
+          "sourceUrl": "https://www.monash.edu.my/study/undergraduate/fees",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        },
+        {
+          "notes": "",
+          "programme": "Bachelor of Computer Science",
+          "level": "bachelor",
+          "category": "malaysian",
+          "min": 48480,
+          "max": 48480,
+          "currency": "MYR",
+          "period": "per_year",
+          "academicYear": "2027",
+          "sourceUrl": "https://www.monash.edu.my/study/undergraduate/fees",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        },
+        {
+          "notes": "",
+          "programme": "Bachelor of Engineering (Honours)",
+          "level": "bachelor",
+          "category": "international",
+          "min": 68160,
+          "max": 68160,
+          "currency": "MYR",
+          "period": "per_year",
+          "academicYear": "2027",
+          "sourceUrl": "https://www.monash.edu.my/study/undergraduate/fees",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        },
+        {
+          "notes": "",
+          "programme": "Bachelor of Engineering (Honours)",
+          "level": "bachelor",
+          "category": "malaysian",
+          "min": 56160,
+          "max": 56160,
+          "currency": "MYR",
+          "period": "per_year",
+          "academicYear": "2027",
+          "sourceUrl": "https://www.monash.edu.my/study/undergraduate/fees",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        },
+        {
+          "notes": "",
+          "programme": "Bachelor of Medical Science & Doctor of Medicine (MD)",
+          "level": "bachelor",
+          "category": "international",
+          "min": 148320,
+          "max": 148320,
+          "currency": "MYR",
+          "period": "per_year",
+          "academicYear": "2027",
+          "sourceUrl": "https://www.monash.edu.my/study/undergraduate/fees",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        },
+        {
+          "notes": "",
+          "programme": "Bachelor of Medical Science & Doctor of Medicine (MD)",
+          "level": "bachelor",
+          "category": "malaysian",
+          "min": 120960,
+          "max": 120960,
+          "currency": "MYR",
+          "period": "per_year",
+          "academicYear": "2027",
+          "sourceUrl": "https://www.monash.edu.my/study/undergraduate/fees",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        }
+      ]
+    },
+    {
+      "slug": "university-of-nottingham-malaysia",
+      "name": "University of Nottingham Malaysia",
+      "shortName": "Nottingham MY",
+      "type": "branch_campus",
+      "city": "Semenyih",
+      "state": "Selangor",
+      "established": 2000,
+      "website": "https://www.nottingham.edu.my/",
+      "officialFeeUrl": "https://www.nottingham.edu.my/Study/Fees-and-Scholarships/index.aspx",
+      "campuses": [
+        "Semenyih Garden Campus (Selangor)",
+        "Kuala Lumpur Teaching Centre"
+      ],
+      "intakes": [
+        "April / September (Foundation)",
+        "September (UG/PG)"
+      ],
+      "description": "University of Nottingham Malaysia brings a Russell Group UK education to Semenyih, Selangor, with identical academic standards across Engineering, Business, Computer Science, Pharmacy, and Social Sciences.",
+      "programmes": [
+        {
+          "name": "Foundation in Engineering",
+          "level": "foundation",
+          "course": "engineering",
+          "durationMonths": 12
+        },
+        {
+          "name": "BSc (Hons) Computer Science",
+          "level": "bachelor",
+          "course": "computer-science-it",
+          "durationMonths": 36,
+          "entry": "For 2027 entry, the A Level route requires BBC with at least a B in mathematics. General Studies and Critical Thinking do not count.",
+          "url": "https://www.nottingham.edu.my/ugstudy/course/computer-science-bsc-hons"
+        },
+        {
+          "name": "BEng (Hons) Chemical Engineering",
+          "level": "bachelor",
+          "course": "engineering",
+          "durationMonths": 36
+        },
+        {
+          "name": "MSc in Finance and Investment",
+          "level": "masters",
+          "course": "accounting-finance",
+          "durationMonths": 12
+        },
+        {
+          "name": "PhD in International Relations",
+          "level": "phd",
+          "course": "law-social-sciences",
+          "durationMonths": 36
+        }
+      ],
+      "fees": []
+    },
+    {
+      "slug": "heriot-watt-university-malaysia",
+      "name": "Heriot-Watt University Malaysia",
+      "shortName": "Heriot-Watt MY",
+      "type": "branch_campus",
+      "city": "Putrajaya",
+      "state": "WP Putrajaya",
+      "established": 2012,
+      "website": "https://www.hw.ac.uk/malaysia/",
+      "officialFeeUrl": "https://www.hw.ac.uk/malaysia/study/fees-funding.htm",
+      "campuses": [
+        "Putrajaya Lakeside Green Campus"
+      ],
+      "intakes": [
+        "January",
+        "April (Foundation)",
+        "September"
+      ],
+      "description": "Heriot-Watt University Malaysia operates a purpose-built lakeside campus in Putrajaya delivering British-accredited degrees in actuarial science, engineering, business, construction, and psychology.",
+      "programmes": [
+        {
+          "name": "Foundation in Science",
+          "level": "foundation",
+          "course": "engineering",
+          "durationMonths": 12
+        },
+        {
+          "name": "BSc (Hons) Actuarial Science",
+          "level": "bachelor",
+          "course": "accounting-finance",
+          "durationMonths": 36
+        },
+        {
+          "name": "BSc (Hons) Psychology",
+          "level": "bachelor",
+          "course": "medicine-health-sciences",
+          "durationMonths": 36,
+          "entry": "Check the grade C requirement in school mathematics and science. A higher qualification in these subjects may qualify for a waiver.",
+          "url": "https://www.hw.ac.uk/malaysia/study/undergraduate/psychology"
+        },
+        {
+          "name": "MSc in Renewable Energy Engineering",
+          "level": "masters",
+          "course": "engineering",
+          "durationMonths": 12
+        },
+        {
+          "name": "PhD in Built Environment & Engineering",
+          "level": "phd",
+          "course": "engineering",
+          "durationMonths": 36
+        }
+      ],
+      "fees": [
+        {
+          "notes": "",
+          "programme": "Foundation in Science",
+          "level": "foundation",
+          "category": "international",
+          "min": 39718.2,
+          "max": 39718.2,
+          "currency": "MYR",
+          "period": "total_programme",
+          "academicYear": "2026/2027",
+          "sourceUrl": "https://www.hw.ac.uk/malaysia/study/fees-and-funding/tuition-fees",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        },
+        {
+          "notes": "",
+          "programme": "Foundation in Science",
+          "level": "foundation",
+          "category": "malaysian",
+          "min": 29370,
+          "max": 29370,
+          "currency": "MYR",
+          "period": "total_programme",
+          "academicYear": "2026/2027",
+          "sourceUrl": "https://www.hw.ac.uk/malaysia/study/fees-and-funding/tuition-fees",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        },
+        {
+          "notes": "",
+          "programme": "BSc (Hons) Actuarial Science",
+          "level": "bachelor",
+          "category": "international",
+          "min": 55035.2,
+          "max": 55035.2,
+          "currency": "MYR",
+          "period": "per_year",
+          "academicYear": "2026/2027",
+          "sourceUrl": "https://www.hw.ac.uk/malaysia/study/fees-and-funding/tuition-fees",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        },
+        {
+          "notes": "",
+          "programme": "BSc (Hons) Actuarial Science",
+          "level": "bachelor",
+          "category": "malaysian",
+          "min": 45240,
+          "max": 45240,
+          "currency": "MYR",
+          "period": "per_year",
+          "academicYear": "2026/2027",
+          "sourceUrl": "https://www.hw.ac.uk/malaysia/study/fees-and-funding/tuition-fees",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        },
+        {
+          "notes": "",
+          "programme": "BSc (Hons) Psychology",
+          "level": "bachelor",
+          "category": "international",
+          "min": 51007.2,
+          "max": 51007.2,
+          "currency": "MYR",
+          "period": "per_year",
+          "academicYear": "2026/2027",
+          "sourceUrl": "https://www.hw.ac.uk/malaysia/study/fees-and-funding/tuition-fees",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        },
+        {
+          "notes": "",
+          "programme": "BSc (Hons) Psychology",
+          "level": "bachelor",
+          "category": "malaysian",
+          "min": 39300,
+          "max": 39300,
+          "currency": "MYR",
+          "period": "per_year",
+          "academicYear": "2026/2027",
+          "sourceUrl": "https://www.hw.ac.uk/malaysia/study/fees-and-funding/tuition-fees",
+          "verifiedAt": "2026-12-28",
+          "verificationStatus": "verified_official"
+        }
+      ]
+    }
+  ],
+  "slides": [
+    {
+      "heading": "Your future starts in Malaysia.",
+      "description": "Explore Malaysian universities, compare programmes and get personal guidance on your application.",
+      "button": "Explore Universities",
+      "url": "/universities",
+      "video": "/videos/campus.mp4",
+      "poster": "/posters/campus-1440.webp",
+      "mobile": "/posters/campus-720.webp"
+    },
+    {
+      "heading": "Find your field of study.",
+      "description": "Compare study levels, course lengths and the universities that offer your subject.",
+      "button": "Find Your Programme",
+      "url": "/programmes",
+      "video": "/videos/lecture.mp4",
+      "poster": "/posters/lecture-1440.webp",
+      "mobile": "/posters/lecture-720.webp"
+    },
+    {
+      "heading": "Plan your tuition budget.",
+      "description": "Check published fees by programme, academic year and student category.",
+      "button": "Compare Tuition Fees",
+      "url": "/fees",
+      "video": "/videos/library.mp4",
+      "poster": "/posters/library-1440.webp",
+      "mobile": "/posters/library-720.webp"
+    },
+    {
+      "heading": "Get to know Malaysia.",
+      "description": "Explore living costs and plan your first weeks as an international student.",
+      "button": "Study in Malaysia",
+      "url": "/study-in-malaysia",
+      "video": "/videos/city.mp4",
+      "poster": "/posters/city-1440.webp",
+      "mobile": "/posters/city-720.webp"
+    },
+    {
+      "heading": "Take the next step.",
+      "description": "Tell us about your education and where you want to study. We’ll help you plan your application.",
+      "button": "Apply Now",
+      "url": "/apply-now",
+      "video": "/videos/graduation.mp4",
+      "poster": "/posters/graduation-1440.webp",
+      "mobile": "/posters/graduation-720.webp"
+    }
+  ],
+  "scholarships": [
+    {
+      "slug": "malaysia-international-scholarship",
+      "name": "Malaysia International Scholarship (MIS)",
+      "university": "Selected Malaysian Public & Private Universities",
+      "eligibility": "International",
+      "levels": [
+        "masters",
+        "phd"
+      ],
+      "coverage": "Tuition fee waiver + monthly living allowance (subject to MOHE annual call)",
+      "criteria": "Strong academic standing (CGPA 3.0+), IELTS 6.0+ or equivalent, eligible nationality, and research/study plan.",
+      "deadline": "Annual MOHE intake window (typically May–June)",
+      "sourceUrl": "https://biasiswa.mohe.gov.my/"
+    },
+    {
+      "slug": "um-bright-scholarship",
+      "name": "UM Bright Scholarship / Postgraduate Research Grant",
+      "university": "Universiti Malaya (UM)",
+      "eligibility": "Both",
+      "levels": [
+        "phd"
+      ],
+      "coverage": "Partial to full tuition fee support & potential stipend for high-impact research",
+      "criteria": "Outstanding academic record and strong peer-reviewed publication potential in UM focus areas.",
+      "deadline": "Rolling per research semester",
+      "sourceUrl": "https://study.um.edu.my/",
+      "universitySlug": "universiti-malaya"
+    },
+    {
+      "slug": "apu-merit-scholarship",
+      "name": "APU International Merit Scholarship",
+      "university": "Asia Pacific University (APU)",
+      "eligibility": "International",
+      "levels": [
+        "foundation",
+        "diploma",
+        "bachelor",
+        "masters"
+      ],
+      "coverage": "10%–30% tuition fee waiver (higher tiers subject to quota & grades)",
+      "criteria": "High school or Bachelor’s academic distinction plus timely offer acceptance.",
+      "deadline": "Open across Jan / May / Sep intakes",
+      "sourceUrl": "https://www.apu.edu.my/",
+      "universitySlug": "asia-pacific-university"
+    },
+    {
+      "slug": "sunway-jeffrey-cheah",
+      "name": "Jeffrey Cheah Foundation Entrance Scholarship",
+      "university": "Sunway University",
+      "eligibility": "Both",
+      "levels": [
+        "foundation",
+        "diploma",
+        "bachelor"
+      ],
+      "coverage": "Tiered tuition fee rebates based on SPM / IGCSE / A-Level / STPM grades",
+      "criteria": "Minimum distinction count specified per academic intake brochure.",
+      "deadline": "Prior to intake commencement",
+      "sourceUrl": "https://sunwayuniversity.edu.my/fees-and-scholarships",
+      "universitySlug": "sunway-university"
+    },
+    {
+      "slug": "taylors-excellence-award",
+      "name": "Taylor's World Class / Excellence Scholarship",
+      "university": "Taylor's University",
+      "eligibility": "Both",
+      "levels": [
+        "foundation",
+        "bachelor",
+        "masters"
+      ],
+      "coverage": "Up to 100% tuition fee award for exceptional scholars; partial merit awards available",
+      "criteria": "Academic excellence, leadership record, and interview where shortlisted.",
+      "deadline": "Before Feb / Sep intake cutoffs",
+      "sourceUrl": "https://university.taylors.edu.my/",
+      "universitySlug": "taylors-university"
+    },
+    {
+      "slug": "monash-high-achiever",
+      "name": "Monash Malaysia High Achiever Award",
+      "university": "Monash University Malaysia",
+      "eligibility": "Both",
+      "levels": [
+        "bachelor",
+        "masters",
+        "phd"
+      ],
+      "coverage": "RM 5,000 per semester up to significant fee waivers / graduate research stipends",
+      "criteria": "Meets Monash academic merit threshold; PhD stipends competitive.",
+      "deadline": "Check intake scholarship deadlines",
+      "sourceUrl": "https://www.monash.edu.my/",
+      "universitySlug": "monash-university-malaysia"
+    }
+  ]
+}
