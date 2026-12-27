@@ -1,9 +1,9 @@
 'use client';
 import { useState } from 'react';
-import { countryMatches } from '@/lib/countries';
+import { searchCountries } from '@/lib/countries';
 export default function CountryDirectory({ rows }) {
   const [query, setQuery] = useState('');
-  const matches = rows.filter((c) => countryMatches(c, query));
+  const matches = searchCountries(rows, query);
   return (
     <div className="stack">
       <input

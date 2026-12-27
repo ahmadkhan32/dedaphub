@@ -1,17 +1,43 @@
 import { parsePhoneNumberFromString } from 'libphonenumber-js/min';
 
-export function countryMatches(country, query) {
-  const normalize = (text) =>
-    text
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase();
-  const alias =
-    { US: 'usa america', GB: 'uk britain', AE: 'uae', KR: 'south korea', CI: 'ivory coast' }[country.iso] ||
-    '';
-  return normalize([country.name, country.iso, country.dial, alias].join(' ')).includes(
-    normalize(query.trim()),
-  );
+const normalize = (text) =>
+  text
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+const aliases = {
+  US: ['usa', 'america'],
+  GB: ['uk', 'britain', 'great britain'],
+  AE: ['uae'],
+  KR: ['south korea'],
+  CI: ['ivory coast'],
+  TR: ['turkey'],
+  CD: ['drc'],
+  CZ: ['czech republic'],
+  NZ: ['aotearoa'],
+  SA: ['ksa'],
+};
+function rank(country, q) {
+  const name = normalize(country.name),
+    iso = country.iso.toLowerCase(),
+    aka = aliases[country.iso] || [];
+  if (iso === q || name === q || aka.includes(q)) return 0;
+  if (country.dial && /^\+?[0-9 ]+$/.test(q)) {
+    const prefix = '+' + q.replace(/\D/g, '');
+    if (country.dial === prefix) return 1;
+    return country.dial.startsWith(prefix) ? 2 : -1;
+  }
+  if (name.startsWith(q) || iso.startsWith(q) || aka.some((alias) => alias.startsWith(q))) return 2;
+  return name.includes(q) || aka.some((alias) => alias.includes(q)) ? 3 : -1;
+}
+export const countryMatches = (country, query) => rank(country, normalize(query)) >= 0;
+export function searchCountries(rows, query) {
+  const q = normalize(query);
+  if (!q) return rows;
+  const groups = [[], [], [], []];
+  for (const country of rows) groups[rank(country, q)]?.push(country);
+  return groups.flat();
 }
 
 export function validateSubmission(raw, countries) {

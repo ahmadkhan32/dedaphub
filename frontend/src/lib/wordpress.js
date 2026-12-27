@@ -2,7 +2,7 @@ import { cache } from 'react';
 import { UNIVERSITIES, SCHOLARSHIPS, SITE_CONFIG } from '@/data/portalData';
 import countries from '@/data/countries.json';
 import { slides } from '@/data/slides';
-import { catalogue, allowedUrl } from './catalogue';
+import { catalogue, allowedUrl, uniqueAwards, uniqueSlides } from './catalogue';
 
 export const wpBase = process.env.WORDPRESS_API_URL?.replace(/\/+$/, '');
 export const canSave = Boolean(
@@ -46,7 +46,13 @@ function settings(opts = {}) {
 // A configured CMS owns its full publication list. Never resurrect a deleted record.
 export const portal = cache(async () => {
   if (!wpBase)
-    return { ...catalogue(local), settings: settings(), countries, slides, scholarships: SCHOLARSHIPS };
+    return {
+      ...catalogue(local),
+      settings: settings(),
+      countries,
+      slides: uniqueSlides(slides),
+      scholarships: uniqueAwards(SCHOLARSHIPS),
+    };
   const res = await fetch(wpBase + '/portal', {
     next: { revalidate: 120 },
     signal: AbortSignal.timeout(8000),
@@ -54,18 +60,18 @@ export const portal = cache(async () => {
   if (!res.ok) throw Error('WordPress catalogue unavailable');
   const cms = await res.json();
   const published = cms.universities.map((u) => {
-    const media = local.find((known) => known.slug === u.slug);
+    const media = local.find((known) => known.slug === (u.starterSlug || u.slug));
     return { ...u, poster: u.poster || media?.poster, logo: u.logo || media?.logo };
   });
   const overrides = new Map(cms.countries.map((c) => [c.iso, c]));
   return {
     ...catalogue(published),
     settings: settings(cms.settings),
-    scholarships: cms.scholarships,
+    scholarships: uniqueAwards(cms.scholarships),
     countries: countries
       .map((c) => overrides.get(c.iso) || c)
       .sort((a, b) => a.name.localeCompare(b.name, 'en')),
-    slides: cms.slides.map((s) => ({
+    slides: uniqueSlides(cms.slides).map((s) => ({
       ...s,
       poster: allowedUrl(s.poster, true) || slides[0].poster,
       mobile: allowedUrl(s.mobile, true),

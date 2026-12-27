@@ -18,7 +18,15 @@ export default async function StudentPage({ title, description, kind, slug }) {
           Chat on WhatsApp
         </a>
       </div>
-      <AdmissionForm defaultUniversity={universities.find((u) => u.slug === slug)?.name} defaultType={kind} />
+      <AdmissionForm
+        defaultUniversity={
+          slug
+            ? (universities.find((u) => u.slug === slug) || universities.find((u) => u.starterSlug === slug))
+                ?.name
+            : ''
+        }
+        defaultType={kind}
+      />
     </section>
   );
 }

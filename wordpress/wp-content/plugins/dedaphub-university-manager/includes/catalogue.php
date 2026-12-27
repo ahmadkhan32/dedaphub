@@ -56,6 +56,7 @@ function dh_catalogue() {
         $universities[$id]=[
             'id'=>$id,'slug'=>$post->post_name,'name'=>$post->post_title,'shortName'=>dh_meta($id,'short_name'),
             'description'=>wp_strip_all_tags($post->post_content),'city'=>dh_meta($id,'city'),'state'=>dh_meta($id,'state'),
+            'starterSlug'=>dh_meta($id,'starter_key'),'established'=>dh_meta($id,'established'),
             'country'=>dh_meta($id,'country')?:'Malaysia','type'=>str_replace('-','_',dh_term($id,'university_type')),
             'logo'=>dh_url(dh_meta($id,'logo')),'video'=>dh_url(dh_meta($id,'video')),
             'poster'=>dh_url(dh_meta($id,'poster')?:get_the_post_thumbnail_url($id,'large')?:''),

@@ -72,3 +72,77 @@ test('tuition is programme scoped with explicit sources, dates and years', () =>
   assert.equal(allowedUrl('//not-local.example', true), '');
   assert.equal(allowedUrl('javascript:bad', true), '');
 });
+
+import { searchCountries } from '../src/lib/countries.js';
+import { feeGroups, uniqueAwards, uniqueSlides } from '../src/lib/catalogue.js';
+test('search prioritizes an exact country code, alias or prefix', () => {
+  for (const [q, iso] of [
+    ['IN', 'IN'],
+    ['UK', 'GB'],
+    [' 92 ', 'PK'],
+    ['UAE', 'AE'],
+    ['+353', 'IE'],
+    ['USA', 'US'],
+    ['PK', 'PK'],
+    ['Ivory coast', 'CI'],
+  ])
+    assert.equal(searchCountries(countries, q)[0].iso, iso);
+  assert.deepEqual(
+    searchCountries(countries, '+1').map((c) => c.iso),
+    countries.filter((c) => c.dial === '+1').map((c) => c.iso),
+  );
+  assert.equal(searchCountries(countries, '').length, 252);
+});
+test('re-imports share programme and institution identities without losing distinct prices', () => {
+  const { programmes, universities, fees } = catalogue([...UNIVERSITIES, ...structuredClone(UNIVERSITIES)]);
+  assert.deepEqual(
+    [universities.length, programmes.length, fees.length, feeGroups(fees).length],
+    [15, 70, 17, 11],
+  );
+  assert.equal(feeGroups(fees).filter((g) => g.amounts.length === 2).length, 6);
+  const [u] = UNIVERSITIES;
+  const original = u.fees[0],
+    p = u.programmes.find((p) => p.name === original.programme);
+  const copy = {
+    ...u,
+    slug: u.slug + '-2',
+    name: ' ' + u.name.toLowerCase(),
+    id: 29,
+    programmes: [{ ...p, id: 79 }],
+    fees: [{ ...original, universityId: 29, programmeId: 79 }],
+  };
+  const merged = catalogue([{ ...u, id: 23, programmes: [{ ...p, id: 22 }], fees: [] }, copy]);
+  assert.equal(merged.universities.length, 1);
+  assert.equal(merged.fees[0].programmeId, 22);
+  assert.equal(merged.fees[0].universityId, 23);
+  assert.equal(merged.fees[0].programmeSlug, merged.programmes[0].slug);
+  const distinct = catalogue([
+    { ...u, programmes: [p, { ...p, level: 'masters' }] },
+    { ...copy, name: 'Another institution', fees: [] },
+  ]);
+  assert.equal(distinct.universities.length, 2);
+  assert.equal(new Set(distinct.programmes.map((p) => p.slug)).size, 3);
+  assert.equal(distinct.fees.length, 1);
+});
+test('fee revisions are scoped by year, student category, currency and period', () => {
+  const [u] = UNIVERSITIES;
+  const f = u.fees[0];
+  const quote = (...rows) => catalogue([{ ...u, fees: rows }]).fees;
+  assert.equal(quote(f, { ...f, min: f.min - 1 }).length, 0);
+  assert.deepEqual(quote({ ...f, verifiedAt: '2024-01-01', min: f.min - 1 }, f), quote(f));
+  assert.equal(
+    quote(
+      f,
+      { ...f, category: 'malaysian' },
+      { ...f, academicYear: '2023' },
+      { ...f, period: 'per_year' },
+      { ...f, currency: 'USD' },
+    ).length,
+    5,
+  );
+  assert.equal(quote({ ...f, universityId: 20 }).length, 0);
+  const award = { name: 'Scholarship', university: 'One' };
+  const slide = { heading: 'First', poster: 'poster.jpg', video: 'campus.mp4' };
+  assert.equal(uniqueAwards([award, award, { ...award, university: 'Two' }]).length, 2);
+  assert.equal(uniqueSlides([slide, slide, { ...slide, video: 'graduation.mp4' }]).length, 2);
+});

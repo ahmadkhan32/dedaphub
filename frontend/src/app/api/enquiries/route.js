@@ -16,6 +16,12 @@ export async function POST(request) {
     return fail('Check the form and try again.');
   }
   if (raw?.website) return fail('Invalid submission.');
+  const requestId = raw?.request_id ?? crypto.randomUUID();
+  if (
+    typeof requestId !== 'string' ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(requestId)
+  )
+    return fail('Invalid form reference.');
   try {
     const { countries } = await portal();
     const { data, error } = validateSubmission(raw, countries);
@@ -28,15 +34,17 @@ export async function POST(request) {
         cache: 'no-store',
         headers: { 'Content-Type': 'application/json', 'X-DedaHub-Token': token },
         signal: AbortSignal.timeout(10000),
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, request_id: requestId }),
       });
       const saved = result.ok && (await result.json());
       if (saved?.ok && saved.id) return Response.json({ ok: true, storage: 'wordpress' }, { status: 201 });
     } else {
       const db = getSupabaseServiceClient();
       if (db) {
-        const result = await db.from('enquiries').insert(data).select('id').single();
-        if (!result.error && result.data?.id)
+        const result = await db
+          .from('enquiries')
+          .upsert({ ...data, id: requestId }, { onConflict: 'id', ignoreDuplicates: true });
+        if (!result.error && result.status >= 200 && result.status < 300)
           return Response.json({ ok: true, storage: 'supabase' }, { status: 201 });
       }
     }

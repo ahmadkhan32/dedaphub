@@ -1,7 +1,7 @@
 'use client';
 import { useState, useId, useRef } from 'react';
 import { ChevronDown, Check, Search } from 'lucide-react';
-import { countryMatches } from '@/lib/countries';
+import { searchCountries } from '@/lib/countries';
 
 export default function CountrySelect({ countries, country, onSelect }) {
   const id = useId(),
@@ -9,7 +9,7 @@ export default function CountrySelect({ countries, country, onSelect }) {
   const [open, setOpen] = useState(false),
     [query, setQuery] = useState(''),
     [index, setIndex] = useState(0);
-  const matches = countries.filter((c) => countryMatches(c, query));
+  const matches = searchCountries(countries, query);
   function close() {
     setOpen(false);
     setQuery('');
@@ -31,9 +31,14 @@ export default function CountrySelect({ countries, country, onSelect }) {
       if (matches[index]) choose(matches[index]);
       return;
     }
-    if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+    if (!matches.length || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
-    const next = Math.max(0, Math.min(matches.length - 1, index + (event.key === 'ArrowDown' ? 1 : -1)));
+    const next =
+      event.key === 'Home'
+        ? 0
+        : event.key === 'End'
+          ? matches.length - 1
+          : Math.max(0, Math.min(matches.length - 1, index + (event.key === 'ArrowDown' ? 1 : -1)));
     setIndex(next);
     document.getElementById(id + next)?.scrollIntoView({ block: 'nearest' });
   }
@@ -76,6 +81,7 @@ export default function CountrySelect({ countries, country, onSelect }) {
               aria-activedescendant={matches.length ? id + index : undefined}
               onChange={(e) => {
                 setQuery(e.target.value);
+                document.getElementById(id)?.scrollTo(0, 0);
                 setIndex(0);
               }}
               onKeyDown={navigate}

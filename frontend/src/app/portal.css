@@ -73,7 +73,8 @@ select {
   object-position: left;
 }
 .nav {
-  gap: clamp(14px, 2vw, 32px);
+  gap: clamp(14px, 1.7vw, 30px);
+  white-space: nowrap;
   font-size: 15px;
   font-weight: 650;
 }
@@ -98,6 +99,7 @@ select {
   text-underline-offset: 8px;
 }
 .nav-menu {
+  white-space: normal;
   position: absolute;
   top: 100%;
   left: -16px;
@@ -313,7 +315,7 @@ video.playing {
 .panel,
 .university-card,
 .program-row,
-.fee-item,
+.fee-group,
 .levels a {
   background: white;
   border: 1px solid var(--line);
@@ -395,7 +397,7 @@ video.playing {
 .text-link:hover,
 .bottom a:hover,
 .panel p a,
-.fee-item a {
+.fee-group .source {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -455,7 +457,7 @@ video.playing {
 .university-body h3,
 .panel h3,
 .program-row h3,
-.fee-item h3 {
+.fee-group h3 {
   font-weight: 730;
   font-size: 21px;
   line-height: 1.27;
@@ -465,7 +467,7 @@ video.playing {
 .university-body span,
 .note,
 .program-row p,
-.fee-item p,
+.fee-group p,
 .panel p {
   color: var(--muted);
   font-size: 14px;
@@ -576,7 +578,7 @@ video.playing {
   color: var(--muted);
 }
 .panel,
-.fee-item,
+.fee-group,
 .program-row {
   padding: clamp(18px, 2.2vw, 32px);
   min-width: 0;
@@ -761,15 +763,15 @@ video.playing {
   align-items: end;
   margin-bottom: 26px;
 }
-.fee-item h3 {
+.fee-group h3 {
   font-size: 18px;
   margin-top: 3px;
 }
-.fee-item strong {
+.fee-group strong {
   font-size: 21px;
   color: var(--ink);
 }
-.fee-item a {
+.fee-group .source {
   display: inline-block;
   color: var(--ink);
   font-weight: 700;
@@ -778,10 +780,10 @@ video.playing {
 }
 .fee-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 425px), 1fr));
   gap: 15px;
 }
-@media (max-width: 1100px) {
+@media (max-width: 1300px) {
   .wrap {
     width: 92%;
   }
@@ -804,7 +806,7 @@ video.playing {
     font-size: 13px;
   }
 }
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .header-row {
     height: 72px;
     gap: 14px;
@@ -850,6 +852,8 @@ video.playing {
     border: 0;
     box-shadow: none;
   }
+}
+@media (max-width: 1040px) {
   .form-layout,
   .detail {
     grid-template-columns: 1fr;
@@ -1103,5 +1107,225 @@ video.playing {
   }
   .stage {
     min-height: 570px;
+  }
+}
+.fee-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.fee-group a:hover {
+  text-decoration: underline;
+}
+.fee-group h3 {
+  margin-block: 10px 20px;
+  font-size: 20px;
+}
+.rates {
+  margin-top: auto;
+  margin-bottom: 14px;
+  width: 100%;
+}
+.fee-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  justify-content: space-between;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+}
+.fee-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.fee-item strong {
+  font-size: 19px;
+}
+@media (min-width: 840px) {
+  .fee-filters:has(label:nth-child(3)) {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+  .detail .fee-filters:has(label:nth-child(3)) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .detail .fee-filters:has(label:nth-child(3)) label:first-child {
+    grid-column: 1/-1;
+  }
+}
+.university-types {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px 44px;
+  margin-top: 28px;
+}
+.university-types a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+}
+.university-types b,
+.timeline b {
+  border-radius: 50%;
+  background: var(--dh-navy-soft);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+}
+.university-types a:hover b,
+.timeline a:hover b {
+  background: var(--gold);
+}
+.switcher {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: inline-flex;
+  padding: 4px;
+  color: var(--ink);
+}
+.switcher button {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 8px;
+}
+.switcher [aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+.levels small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 5px;
+}
+.levels svg {
+  flex-shrink: 0;
+}
+@media (min-width: 1041px) {
+  .levels.subjects {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.timeline {
+  border-bottom: 1px solid var(--line);
+}
+.timeline ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+}
+.timeline li {
+  position: relative;
+}
+.timeline li:not(:last-child):after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  height: 1px;
+  left: 49px;
+  right: -7px;
+  background: var(--line);
+}
+.timeline a {
+  display: block;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.4;
+  max-width: 150px;
+}
+.timeline b {
+  background: var(--ink);
+  color: white;
+  width: 38px;
+  height: 38px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.timeline a:hover b {
+  color: var(--ink);
+}
+.block-space h2.step-heading {
+  font-size: 22px;
+  margin: 18px 0 10px;
+}
+.home-questions {
+  margin-top: 38px;
+}
+.university-facts {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+  margin-bottom: 4px;
+  border-block: 1px solid var(--line);
+}
+.university-facts > div {
+  flex: 1;
+}
+.university-facts dt {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.university-facts dd {
+  font-weight: 740;
+  color: var(--ink);
+  font-size: 24px;
+}
+@media (max-width: 900px) {
+  .timeline ol {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .timeline li:nth-child(3):after {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .timeline ol {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .timeline a {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    max-width: none;
+  }
+  .timeline b {
+    margin: 0;
+    width: 32px;
+    height: 32px;
+  }
+  .timeline li:not(:last-child):after {
+    display: block;
+    left: 16px;
+    top: 32px;
+    height: 14px;
+    width: 1px;
+  }
+  .university-types {
+    display: grid;
+    justify-content: stretch;
+    gap: 12px;
+  }
+  .university-types svg {
+    margin-left: auto;
+  }
+  .switcher {
+    margin-top: 12px;
+  }
+  .university-facts > div {
+    flex-basis: 40%;
+  }
+  .levels.subjects {
+    grid-template-columns: 1fr;
   }
 }

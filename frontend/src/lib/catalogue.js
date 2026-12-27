@@ -47,27 +47,118 @@ export function verified(f, u) {
     )
   );
 }
-export function catalogue(records) {
-  const universities = records.map((u) => {
-    const programmes = u.programmes.map((p) => ({
-      ...p,
-      url: allowedUrl(p.url),
-      slug: u.slug + '-' + (p.slug?.endsWith('-' + u.slug) ? slugify(p.name) : p.slug || slugify(p.name)),
-    }));
-    const fees = u.fees
-      .filter((f) => verified(f, u))
-      .map((f) => ({ ...f, universityName: u.name, universitySlug: u.slug }));
-    return {
-      ...u,
-      programmes,
-      fees,
-      website: allowedUrl(u.website),
-      officialFeeUrl: allowedUrl(u.officialFeeUrl) || allowedUrl(u.website),
-      video: allowedUrl(u.video, true),
-      logo: allowedUrl(u.logo, true),
-      poster: allowedUrl(u.poster, true) || '/posters/city-1440.webp',
-    };
+
+const normal = (value) =>
+  String(value ?? '')
+    .normalize('NFKC')
+    .replace(/[’‘]/g, "'")
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+const keyOf = (...parts) => JSON.stringify(parts);
+function distinct(rows, key) {
+  const seen = new Set();
+  return rows.filter((row) => {
+    const id = key(row);
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
   });
+}
+export const uniqueAwards = (rows) =>
+  distinct(rows, (s) =>
+    keyOf(
+      normal(s.name),
+      normal(s.university),
+      s.eligibility,
+      s.criteria,
+      s.coverage,
+      s.deadline,
+      s.sourceUrl,
+    ),
+  );
+export const uniqueSlides = (rows) =>
+  distinct(rows, (s) =>
+    keyOf(normal(s.heading), normal(s.description), s.video, s.poster, s.mobile, s.button, s.url),
+  );
+
+// Consolidate only within an institution. Preserve study levels and tracks with different
+// subjects or duration, even when the display titles are identical.
+function institution(group, routes) {
+  const [u] = group;
+  const programmes = new Map();
+  const prices = new Map();
+  for (const record of group) {
+    const byRecord = new Map();
+    for (const p of record.programmes) {
+      const key = keyOf(normal(p.name), p.level, p.course, p.durationMonths);
+      if (!programmes.has(key)) {
+        const suffix = p.slug?.endsWith('-' + record.slug) ? slugify(p.name) : p.slug || slugify(p.name);
+        const base = u.slug + '-' + (suffix || p.id);
+        let slug = base;
+        if (routes.has(slug)) slug = base + '-' + p.level;
+        for (let n = 2; routes.has(slug); n++) slug = base + '-' + p.level + '-' + n;
+        routes.add(slug);
+        programmes.set(key, { ...p, ...(u.id ? { universityId: u.id } : {}), url: allowedUrl(p.url), slug });
+      }
+      byRecord.set(p, programmes.get(key));
+    }
+    for (const f of record.fees) {
+      // Check ownership and the source against the original parent before redirecting a duplicate.
+      if (!verified(f, record) || (f.universityId && f.universityId !== record.id)) continue;
+      const matches = record.programmes.filter(
+        (p) => p.name === f.programme && p.level === f.level && (!f.programmeId || p.id === f.programmeId),
+      );
+      const targets = new Set(matches.map((p) => byRecord.get(p)));
+      if (targets.size !== 1) continue;
+      const [p] = targets;
+      const key = keyOf(p.slug, f.category, f.academicYear, f.period, f.currency);
+      const existing = prices.get(key);
+      if (existing && existing.verifiedAt > f.verifiedAt) continue;
+      // Two contradictory amounts checked on the same date require editorial review.
+      if (existing && existing.verifiedAt === f.verifiedAt) {
+        if (existing.min !== f.min || existing.max !== f.max) existing.conflict = true;
+        continue;
+      }
+      prices.set(key, {
+        ...f,
+        universityId: u.id,
+        programmeId: p.id,
+        programme: p.name,
+        programmeSlug: p.slug,
+        universityName: u.name,
+        universitySlug: u.slug,
+      });
+    }
+  }
+  const list = (field) => group.flatMap((item) => item[field] || []);
+  return {
+    ...u,
+    programmes: [...programmes.values()],
+    fees: [...prices.values()].filter((f) => !f.conflict),
+    intakes: distinct(list('intakes'), normal),
+    campuses: distinct(list('campuses'), normal),
+    scholarships: uniqueAwards(list('scholarships')),
+    admissions: distinct(list('admissions'), (a) => keyOf(normal(a.title), normal(a.detail), a.url)),
+    website: allowedUrl(u.website),
+    officialFeeUrl: allowedUrl(u.officialFeeUrl) || allowedUrl(u.website),
+    video: allowedUrl(u.video, true),
+    logo: allowedUrl(u.logo, true),
+    poster: allowedUrl(u.poster, true) || '/posters/city-1440.webp',
+  };
+}
+
+export function catalogue(records) {
+  const groups = new Map(),
+    routes = new Set();
+  for (const u of records) {
+    const host = allowedUrl(u.website) && new URL(u.website).hostname.replace(/^www\./, '');
+    const key =
+      host && u.city ? keyOf(normal(u.name), normal(u.country || 'Malaysia'), normal(u.city), host) : u.slug;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(u);
+  }
+  const universities = Array.from(groups.values(), (group) => institution(group, routes));
   return {
     universities,
     fees: universities.flatMap((u) => u.fees),
@@ -81,4 +172,24 @@ export function catalogue(records) {
       })),
     ),
   };
+}
+
+// Keep the published source and date alongside both category amounts when they match.
+export function feeGroups(rows) {
+  const result = new Map();
+  for (const f of rows) {
+    const key = keyOf(
+      f.universitySlug,
+      f.programmeSlug,
+      f.academicYear,
+      f.period,
+      f.currency,
+      f.sourceUrl,
+      f.verifiedAt,
+      f.notes,
+    );
+    if (!result.has(key)) result.set(key, { key, fee: f, amounts: [] });
+    result.get(key).amounts.push(f);
+  }
+  return [...result.values()];
 }

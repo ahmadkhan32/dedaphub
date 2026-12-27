@@ -1,20 +1,33 @@
 import Link from 'next/link';
 import { ArrowRight, Search, GraduationCap, Landmark, BookOpen, ChevronDown } from 'lucide-react';
 import { portal } from '@/lib/wordpress';
-import { STUDY_LEVELS } from '@/data/portalData';
+import FaqAccordion from '@/components/FaqAccordion';
+import Pathways from '@/components/Pathways';
+import { steps } from '@/data/steps';
+import { STUDY_LEVELS, COURSES, FAQS } from '@/data/portalData';
 import HeroVideoSlider from '@/components/HeroVideoSlider';
 import UniversityCard from '@/components/UniversityCard';
 import AdmissionForm from '@/components/AdmissionForm';
 
 export default async function Home() {
-  const { universities, slides, settings } = await portal();
+  const { universities, programmes, slides, settings } = await portal();
   const selected = ['taylors-university', 'universiti-malaya', 'university-of-nottingham-malaysia'];
   const featured = [
     ...new Set([
-      ...selected.map((s) => universities.find((u) => u.slug === s)).filter(Boolean),
+      ...selected.map((s) => universities.find((u) => (u.starterSlug || u.slug) === s)).filter(Boolean),
       ...universities,
     ]),
   ].slice(0, 3);
+  const levels = STUDY_LEVELS.map((l) => ({
+    href: '/study-levels/' + l.slug,
+    name: l.shortName,
+    count: programmes.filter((p) => p.level === l.slug).length,
+  }));
+  const subjects = COURSES.map((c) => ({
+    href: '/courses/' + c.slug,
+    name: c.name,
+    count: programmes.filter((p) => p.course === c.slug).length,
+  })).filter((c) => c.count);
   return (
     <>
       {slides.length ? (
@@ -69,35 +82,62 @@ export default async function Home() {
           </button>
         </form>
       </div>
-      <section className="wrap block-space">
-        <div className="section-title">
-          <div>
-            <div className="eyebrow">University directory</div>
-            <h2>Featured universities</h2>
+      {featured.length > 0 && (
+        <section className="wrap block-space">
+          <div className="section-title">
+            <div>
+              <div className="eyebrow">University directory</div>
+              <h2>Featured universities</h2>
+            </div>
+            <Link className="text-link" href="/universities">
+              View all {universities.length} universities <ArrowRight size={18} />
+            </Link>
           </div>
-          <Link className="text-link" href="/universities">
-            View all universities <ArrowRight size={18} />
-          </Link>
-        </div>
-        <div className="cards">
-          {featured.map((u) => (
-            <UniversityCard key={u.slug} university={u} />
-          ))}
-        </div>
-      </section>
-      <section className="pathways">
-        <div className="wrap block-space">
-          <div className="eyebrow">Academic pathways</div>
-          <h2>Choose your study level</h2>
-          <div className="levels">
-            {STUDY_LEVELS.map((l) => (
-              <Link key={l.slug} href={'/study-levels/' + l.slug}>
-                {l.shortName}
-                <ArrowRight size={18} />
-              </Link>
+          <div className="cards">
+            {featured.map((u) => (
+              <UniversityCard key={u.slug} university={u} />
             ))}
           </div>
+          <div className="university-types">
+            {[
+              ['public', 'Public universities', 'public'],
+              ['private', 'Private universities', 'private'],
+              ['branch_campus', 'Branch campuses', 'branch-campuses'],
+            ].map(([key, label, route]) => {
+              const count = universities.filter((u) => u.type === key).length;
+              return (
+                count > 0 && (
+                  <Link key={key} href={'/universities/' + route}>
+                    <b>{count}</b> {label}
+                    <ArrowRight size={16} />
+                  </Link>
+                )
+              );
+            })}
+          </div>
+        </section>
+      )}
+      <Pathways levels={levels} subjects={subjects} />
+      <section className="wrap block-space timeline">
+        <div className="section-title">
+          <div>
+            <div className="eyebrow">Application process</div>
+            <h2>How to apply</h2>
+          </div>
+          <Link className="text-link" href="/application-process">
+            Read the guide <ArrowRight size={18} />
+          </Link>
         </div>
+        <ol>
+          {steps.map(([title], i) => (
+            <li key={title}>
+              <Link href={'/application-process#step-' + (i + 1)}>
+                <b>0{i + 1}</b>
+                {title}
+              </Link>
+            </li>
+          ))}
+        </ol>
       </section>
       <section className="wrap form-layout block-space">
         <div>
@@ -110,6 +150,12 @@ export default async function Home() {
           <a className="text-link" href={settings.whatsapp}>
             Chat on WhatsApp <ArrowRight size={17} />
           </a>
+          <div className="home-questions">
+            <FaqAccordion items={FAQS.slice(0, 3)} />
+            <Link href="/faq" className="text-link mt-4">
+              More answers <ArrowRight size={16} />
+            </Link>
+          </div>
         </div>
         <AdmissionForm />
       </section>

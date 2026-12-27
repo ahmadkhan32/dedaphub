@@ -11,7 +11,7 @@ export function usePlayback() {
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const network = navigator.connection;
-    let inView = true;
+    let inView = false;
     function update() {
       setVisible(inView && !document.hidden);
       setStill(motion.matches);

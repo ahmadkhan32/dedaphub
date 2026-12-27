@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useId, useRef } from 'react';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { validateSubmission } from '@/lib/countries';
 import CountrySelect from './CountrySelect';
@@ -22,6 +22,14 @@ export default function ContactForm({
   defaultCourse = '',
   defaultLevel = '',
 }) {
+  const [university, setUniversity] = useState(defaultUniversity),
+    [level, setLevel] = useState(defaultLevel),
+    [course, setCourse] = useState(defaultCourse);
+  const attempt = useRef(null),
+    pending = useRef(false),
+    suggestions = useId();
+  const programmes = options.find((u) => u.name === university)?.programmes || [];
+  const courses = [...new Set(programmes.filter((p) => !level || p.level === level).map((p) => p.name))];
   const [country, setCountry] = useState(() => countries.find((c) => c.iso === 'PK') || countries[0]);
   const [error, setError] = useState(''),
     [sending, setSending] = useState(false),
@@ -29,6 +37,7 @@ export default function ContactForm({
     [draft, setDraft] = useState('');
   async function submit(e) {
     e.preventDefault();
+    if (pending.current) return;
     const formData = new FormData(e.currentTarget);
     if (formData.get('website')) return;
     const { data, error } = validateSubmission(
@@ -38,19 +47,28 @@ export default function ContactForm({
     setError(error || '');
     if (error) return;
     if (canSave) {
+      pending.current = true;
       setSending(true);
       try {
+        const body = JSON.stringify(data);
+        if (attempt.current?.body !== body) attempt.current = { body, id: crypto.randomUUID() };
         const res = await fetch('/api/enquiries', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
+          body: JSON.stringify({ ...data, request_id: attempt.current.id }),
         });
         if (res.ok && (await res.json()).ok) {
+          attempt.current = null;
+          setDraft('');
+          setUniversity(defaultUniversity);
+          setLevel(defaultLevel);
+          setCourse(defaultCourse);
           setSent(true);
           return;
         }
       } catch {
       } finally {
+        pending.current = false;
         setSending(false);
       }
       setError('We could not confirm receipt. You can use the WhatsApp draft below.');
@@ -65,7 +83,7 @@ export default function ContactForm({
         data.preferred_university_name,
         data.preferred_course,
         levelName(data.preferred_level),
-        data.student_category + ' student',
+        defaultType !== 'contact' && data.student_category + ' student',
         data.preferred_intake,
         data.message,
       ]
@@ -86,6 +104,8 @@ export default function ContactForm({
     );
   return (
     <form
+      method="post"
+      aria-busy={sending}
       className="panel student-form"
       onChange={() => {
         setDraft('');
@@ -115,7 +135,20 @@ export default function ContactForm({
         <>
           <label>
             Study level
-            <select name="preferred_level" defaultValue={defaultLevel}>
+            <select
+              name="preferred_level"
+              value={level}
+              onChange={(e) => {
+                const next = e.target.value;
+                if (
+                  next &&
+                  programmes.some((p) => p.name === course) &&
+                  !programmes.some((p) => p.name === course && p.level === next)
+                )
+                  setCourse('');
+                setLevel(next);
+              }}
+            >
               <option value="">Undecided</option>
               {['foundation', 'diploma', 'bachelor', 'masters', 'phd'].map((key) => (
                 <option key={key} value={key}>
@@ -133,9 +166,16 @@ export default function ContactForm({
           </label>
           <label className="span">
             Preferred university
-            <select name="preferred_university_name" defaultValue={defaultUniversity}>
+            <select
+              name="preferred_university_name"
+              value={university}
+              onChange={(e) => {
+                if (programmes.some((p) => p.name === course)) setCourse('');
+                setUniversity(e.target.value);
+              }}
+            >
               <option value="">Help me choose</option>
-              {options.map((name) => (
+              {options.map(({ name }) => (
                 <option key={name}>{name}</option>
               ))}
             </select>
@@ -144,10 +184,24 @@ export default function ContactForm({
             Programme
             <input
               name="preferred_course"
-              defaultValue={defaultCourse}
+              value={course}
+              list={courses.length ? suggestions : undefined}
+              onChange={(e) => {
+                const value = e.target.value;
+                setCourse(value);
+                const selected = programmes.filter((p) => p.name === value);
+                if (selected.length === 1) setLevel(selected[0].level);
+              }}
               maxLength={200}
-              placeholder="Subject or degree"
+              placeholder={courses.length ? 'Choose or type a course' : 'Subject or degree'}
             />
+            {courses.length > 0 && (
+              <datalist id={suggestions}>
+                {courses.map((name) => (
+                  <option key={name} value={name} />
+                ))}
+              </datalist>
+            )}
           </label>
           <label>
             Target intake
@@ -189,6 +243,11 @@ export default function ContactForm({
             <strong>Review your draft</strong> · Nothing sent yet
           </p>
           <pre>{draft}</pre>
+          {canSave && (
+            <button type="submit" disabled={sending} className="btn-outline-navy mr-2 mb-2">
+              {sending ? 'Sending…' : 'Retry submission'}
+            </button>
+          )}
           <a
             className="btn-primary"
             href={whatsapp + '?text=' + encodeURIComponent(draft)}

@@ -89,7 +89,7 @@ function dedaphub_render_import_page() {
     <div class="wrap">
       <h1>Import Universities (JSON / CSV) with Duplicate Checking</h1>
       <?php echo $notice; ?>
-      <p>Upload <code>scraper/output/universities.json</code> or <code>universities.csv</code>. Existing universities matching the same slug are skipped to avoid duplicates.</p>
+      <p>Upload <code>scraper/output/universities.json</code> or <code>universities.csv</code>. Existing universities matching the original slug or the same name and city are skipped to avoid duplicates.</p>
       <form method="post" enctype="multipart/form-data">
         <?php wp_nonce_field('dh_import_data', 'dh_import_nonce'); ?>
         <input type="file" name="dh_import_file" accept=".json,.csv" required />
@@ -125,7 +125,10 @@ function dedaphub_handle_university_import($file) {
         $slug = sanitize_title($row['slug'] ?? $name);
         if (!$name || !$slug) continue;
 
-        $existing = get_page_by_path($slug, OBJECT, 'university');
+        $city = sanitize_text_field($row['city'] ?? '');
+        $existing = function_exists('dh_existing_starter')
+            ? dh_existing_starter('university', $slug, $name, ['city'=>$city])
+            : get_page_by_path($slug, OBJECT, ['university']);
         if ($existing) {
             $skipped++;
             continue;
@@ -138,7 +141,8 @@ function dedaphub_handle_university_import($file) {
             'post_status'  => 'publish',
         ));
         if (!is_wp_error($post_id)) {
-            update_post_meta($post_id, '_dh_city', sanitize_text_field($row['city'] ?? ''));
+            add_post_meta($post_id, '_dh_starter_key', $slug, true);
+            update_post_meta($post_id, '_dh_city', $city);
             update_post_meta($post_id, '_dh_state', sanitize_text_field($row['state'] ?? ''));
             update_post_meta($post_id, '_dh_website', esc_url_raw($row['website'] ?? ''));
             update_post_meta($post_id, '_dh_official_fee_url', esc_url_raw($row['official_fee_url'] ?? ''));

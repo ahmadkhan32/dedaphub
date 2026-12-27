@@ -598,20 +598,20 @@ export const FAQS = [
     a: 'Tuition depends on the programme, student category and intake. Compare the official schedule for your course and check whether additional taxes and charges apply.'
   },
   {
-    q: 'What is EMGS and how much does the Malaysian student visa cost?',
-    a: 'Education Malaysia Global Services (EMGS) processes every international student pass under the Ministry of Higher Education. For programmes longer than 6 months, official base processing is RM 1,000 for public universities (IPTA) and RM 1,600 for private institutions (IPTS), plus RM 150 eVAL — each subject to 8% Service Tax — along with medical screening (RM 250–350), insurance (RM 450–950+/yr), Student Pass sticker (RM 60), i-Kad (RM 50), and Single-Entry Visa (RM 20–50).'
+    q: 'What should I include in my enquiry?',
+    a: 'Tell us about your most recent qualification, a subject that interests you and when you would like to start. Leave out passports, transcripts and other sensitive documents.'
   },
   {
-    q: 'Can I apply to Malaysian universities from Foundation up to PhD through DedaHub?',
-    a: 'Yes. DedaHub guides applicants across Foundation, Diploma, Bachelor’s (BS/Honours), Master’s, and PhD programmes at both public and private Malaysian institutions. Contact us on WhatsApp at +92 332 0809686 for free shortlisting and university-specific fee breakdowns.'
+    q: 'Can I ask about more than one university?',
+    a: 'Yes. Choose “Help me choose” in the university field and list the campuses you are considering in your message.'
   },
   {
     q: 'Do I need IELTS to study in Malaysia?',
-    a: 'English requirements depend on the university and study level. Most Bachelor’s and Master’s programmes require IELTS 5.5–6.5 (or TOEFL/PTE/MUET). Some private universities allow institutional English placement tests or Intensive English Programme (IEP) pathways, while public research universities and international branch campuses generally strictly enforce official test scores.'
+    a: 'Check the English requirements for your chosen programme. Ask the admissions office which tests it accepts and whether your previous studies qualify you for an exemption.'
   },
   {
-    q: 'What is the Malaysia Digital Arrival Card (MDAC)?',
-    a: 'MDAC is a mandatory online pre-arrival immigration declaration completed via the official Malaysian Immigration portal (imigresen-online.imi.gov.my/mdac/main) within 3 days before entering Malaysia.'
+    q: 'Where can I check student pass costs?',
+    a: 'Ask the international office for an itemised quote for your nationality and course length. Check which costs, such as insurance and medical screening, are billed separately.'
   },
   {
     q: 'How reliable are the fee figures displayed on DedaHub?',

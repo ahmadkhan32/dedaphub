@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { portal } from '@/lib/wordpress';
 import { typeName } from '@/lib/catalogue';
@@ -15,10 +15,16 @@ export async function generateMetadata({ params }) {
 }
 export default async function University({ params }) {
   const { slug } = await params;
-  const u = (await portal()).universities.find((u) => u.slug === slug);
-  if (!u) notFound();
+  const { universities } = await portal();
+  const u = universities.find((u) => u.slug === slug);
+  if (!u) {
+    const renamed = universities.find((u) => u.starterSlug === slug);
+    if (renamed) permanentRedirect('/universities/' + encodeURIComponent(renamed.slug));
+    notFound();
+  }
+  const mediaSlug = u.starterSlug || slug;
   const area =
-    ['asia-pacific-university', 'heriot-watt-university-malaysia'].includes(slug) &&
+    ['asia-pacific-university', 'heriot-watt-university-malaysia'].includes(mediaSlug) &&
     u.poster.startsWith('/images/campuses/');
   return (
     <>
@@ -29,7 +35,7 @@ export default async function University({ params }) {
             <img
               className={
                 'identity ' +
-                (['sunway-university', 'universiti-sains-malaysia'].includes(slug) ? 'reverse' : '')
+                (['sunway-university', 'universiti-sains-malaysia'].includes(mediaSlug) ? 'reverse' : '')
               }
               src={u.logo}
               alt={u.name + ' logo'}
@@ -44,10 +50,13 @@ export default async function University({ params }) {
             <a className="btn-outline-white" href="#enquiry">
               Enquire
             </a>
+            <a className="third-link" href="#fees">
+              Tuition fees ↓
+            </a>
           </div>
           {area && (
             <small className="block mt-5">
-              Location view · {slug.startsWith('asia-') ? 'Bukit Jalil' : 'Putrajaya'}
+              Location view · {mediaSlug.startsWith('asia-') ? 'Bukit Jalil' : 'Putrajaya'}
             </small>
           )}
         </div>
@@ -55,6 +64,28 @@ export default async function University({ params }) {
       <section className="wrap block-space detail">
         <div className="stack">
           <h2>University overview</h2>
+          <dl className="university-facts">
+            {u.established && (
+              <div>
+                <dt>Established</dt>
+                <dd>{u.established}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Programmes</dt>
+              <dd>{u.programmes.length}</dd>
+            </div>
+            <div>
+              <dt>Study levels</dt>
+              <dd>{new Set(u.programmes.map((p) => p.level)).size}</dd>
+            </div>
+            {u.campuses.length > 0 && (
+              <div>
+                <dt>Campuses</dt>
+                <dd>{u.campuses.length}</dd>
+              </div>
+            )}
+          </dl>
           <p>{u.description}</p>
           {u.campuses.length > 0 && (
             <p>
@@ -75,11 +106,13 @@ export default async function University({ params }) {
             Tuition fees
           </h2>
           <FeeComparisonTable rows={u.fees} showUniversityColumn={false} />
-          {u.officialFeeUrl && (
-            <a href={u.officialFeeUrl} className="text-link">
-              Check current fees ↗
-            </a>
-          )}
+          {u.officialFeeUrl &&
+            !u.fees.some((f) => f.sourceUrl === u.officialFeeUrl) &&
+            u.officialFeeUrl !== u.website && (
+              <a href={u.officialFeeUrl} className="text-link">
+                Check current fees ↗
+              </a>
+            )}
         </div>
         <aside className="stack">
           <div className="panel stack">

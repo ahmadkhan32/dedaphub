@@ -30,10 +30,29 @@ function dh_store_submission($req) {
         $field=['preferred_university_name'=>'preferred_uni','student_category'=>'student_cat'][$key]??$key;
         $meta['_dh_'.$field]=sanitize_text_field($values[$key]??'');
     }
-    $id=wp_insert_post(wp_slash([
-        'post_type'=>$type==='application'?'dh_application':'dh_enquiry',
-        'post_title'=>$name.' — '.$type,'post_status'=>'private','meta_input'=>$meta
-    ]),true);
+    $request_id=$values['request_id']??wp_generate_uuid4();
+    if (!is_string($request_id) || !wp_is_uuid($request_id,4)) {
+        return new WP_Error('invalid_id','Invalid form reference.',['status'=>400]);
+    }
+    // Keep one private record when a browser retries a submission after a lost response.
+    $lock='dh_saving_'.$request_id;
+    if (!add_option($lock,time(),'',false)) {
+        return new WP_Error('saving','Please retry shortly.',['status'=>409]);
+    }
+    try {
+        $saved=get_posts([
+            'post_type'=>['dh_application','dh_enquiry'],'post_status'=>['private','draft','pending','publish','trash'],
+            'meta_key'=>'_dh_request_id','meta_value'=>$request_id,'numberposts'=>1,'fields'=>'ids'
+        ]);
+        if ($saved) return new WP_REST_Response(['ok'=>true,'id'=>$saved[0]],200);
+        $meta['_dh_request_id']=$request_id;
+        $id=wp_insert_post(wp_slash([
+            'post_type'=>$type==='application'?'dh_application':'dh_enquiry',
+            'post_title'=>$name.' — '.$type,'post_status'=>'private','meta_input'=>$meta
+        ]),true);
+    } finally {
+        delete_option($lock);
+    }
     if (!$id||is_wp_error($id)) return new WP_Error('save_failed','Could not save submission.',['status'=>500]);
     return new WP_REST_Response(['ok'=>true,'id'=>$id],201);
 }

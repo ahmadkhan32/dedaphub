@@ -6,7 +6,7 @@ The live Next.js app uses the existing Vercel project with `frontend/` as its ro
 
 1. Install WordPress with PHP 8.1 or newer and enable HTTPS and pretty permalinks. Back up the database before upgrading an existing installation.
 2. Copy `wordpress/wp-content/themes/dedaphub-education` and `wordpress/wp-content/plugins/dedaphub-university-manager` to their corresponding WordPress directories. Activate the theme and plugin together. The existing theme registers the academic content types. The manager adds the slides, countries, media fields, starter import and API.
-3. On a fresh install, open **DedaHub Settings → Starter catalogue → Import and publish starter catalogue**. The import publishes entries with missing slugs and preserves matching posts. If the CMS already has its own records, review them before importing. The optional CSV importer handles university profiles only.
+3. On a fresh install, open **DedaHub Settings → Starter catalogue → Import and publish starter catalogue**. The importer records a stable starter key so rerunning it preserves renamed posts and items still in the trash. It also checks earlier records by slug or matching title and parent. A permanently deleted starter entry can be created again during an explicit import. If the CMS already has its own records, review them before importing. The optional CSV importer handles university profiles only.
 4. Open `https://YOUR-CMS-HOST/wp-json/dedaphub/v1/portal` and confirm the public catalogue. Choose a long random secret with a password manager. Define `DEDAPHUB_API_TOKEN` in the host’s private wp-config.php before the WordPress bootstrap. Keep the value out of the repository and chat.
 5. In the DedaHub Vercel project, set **WORDPRESS_API_URL** to `https://YOUR-CMS-HOST/wp-json/dedaphub/v1` and **WORDPRESS_API_TOKEN** to the same secret. Set them for production, then redeploy. Never give a secret a NEXT_PUBLIC prefix. Keep the canonical site URL set to the domain serving the portal.
 6. Check the catalogue, make one test submission with nonpersonal data, verify its private entry in WordPress, then trash the test. For public intake, configure request limits on the hosting provider and a staff process for retention and deletion.
@@ -26,6 +26,12 @@ When configured, WordPress owns the complete list of published records. An empty
 | Countries | Edit the name or international prefix for an ISO code. Reset restores its original value. Antarctica, Bouvet Island and Heard and McDonald Islands use a full international number when supplied. |
 | DedaHub Settings | Update the logo, colors, telephone, WhatsApp number and social accounts. |
 | Applications and Enquiries | Administrators can inspect, edit, change status and delete private entries. Applications are routed to Applications. Contact, registration and counselling requests go to Enquiries. Registration records student interest. It does not create a login. |
+
+## Prevent duplicate listings and requests
+
+- Use the existing editor to update a record. The frontend consolidates repeated institution records when their name, city, country and official website host match. It keeps programmes scoped to that institution, study level, subject and duration. The first matching institution supplies the profile and route. These checks leave the source posts intact.
+- Each fee belongs to one programme, student category, year, currency and billing period. The newest verified figure wins. If two different amounts have the same latest verification date, the frontend withholds that price until you correct the conflicting records. International and Malaysian rates share a card when they have the same source, date, period and notes.
+- The four student forms lock during submission. Retrying the same unchanged form after a failed acknowledgement reuses its reference. WordPress checks this reference before inserting a private post. Supabase uses the existing UUID primary key and ignores repeat inserts. A new form or a reload starts a new request.
 
 ## Optional PostgreSQL storage
 

@@ -6,7 +6,14 @@ export default async function AdmissionForm(props) {
   return (
     <ContactForm
       countries={countries}
-      options={universities.map((u) => u.name)}
+      options={
+        props.defaultType === 'contact'
+          ? []
+          : universities.map(({ name, programmes }) => ({
+              name,
+              programmes: programmes.map(({ name, level }) => ({ name, level })),
+            }))
+      }
       whatsapp={settings.whatsapp}
       canSave={canSave}
       {...props}

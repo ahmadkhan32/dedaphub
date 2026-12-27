@@ -50,16 +50,14 @@ export default async function Programme({ params }) {
           <h2>Tuition fees</h2>
           <FeeComparisonTable
             showUniversityColumn={false}
-            rows={u.fees.filter(
-              (f) =>
-                f.programme === p.name && f.level === p.level && (!f.programmeId || f.programmeId === p.id),
-            )}
+            rows={u.fees.filter((f) => f.programmeSlug === p.slug)}
           />
-          {u.officialFeeUrl && (
-            <a className="text-link" href={u.officialFeeUrl}>
-              Check the university schedule ↗
-            </a>
-          )}
+          {u.officialFeeUrl &&
+            !u.fees.some((f) => f.programmeSlug === p.slug && f.sourceUrl === u.officialFeeUrl) && (
+              <a className="text-link" href={u.officialFeeUrl}>
+                Check the university schedule ↗
+              </a>
+            )}
         </div>
         <div id="apply" className="stack">
           <h2>Apply now</h2>

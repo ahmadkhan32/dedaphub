@@ -41,7 +41,7 @@ export default async function sitemap() {
     ...BLOG_POSTS.map((p) => `/blog/${p.slug}`),
   ];
 
-  return [...staticRoutes, ...dynamicRoutes].map((route) => ({
+  return [...new Set([...staticRoutes, ...dynamicRoutes])].map((route) => ({
     url: `${base}${route}`,
     lastModified: new Date(),
   }));

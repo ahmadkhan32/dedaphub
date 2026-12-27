@@ -27,11 +27,12 @@ export default function HeroVideoSlider({ slides }) {
       return () => clearTimeout(timer);
     }
   }, [index, rotate, count]);
+  const destination = new URL(slide.url, 'https://dedaphub.vercel.app').pathname.replace(/\/+$/, '');
   const [secondary, third] = [
     ['Find Your Programme', '/programmes'],
     ['Apply Now', '/apply-now'],
     ['Explore Universities', '/universities'],
-  ].filter(([, path]) => slide.url !== path);
+  ].filter(([, path]) => destination !== path);
   const heading = slide.heading.split(' ');
   const end = heading.splice(index === 0 ? -2 : -1).join(' ');
   return (

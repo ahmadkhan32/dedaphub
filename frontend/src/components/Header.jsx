@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ChevronDown, ArrowUpRight } from 'lucide-react';
+import { STUDY_LEVELS } from '@/data/portalData';
 import TransparentLogo from './TransparentLogo';
 
 const links = [
@@ -22,7 +23,8 @@ const links = [
     '/programmes',
     [
       ['Find a programme', '/programmes'],
-      ['Study levels', '/study-levels'],
+      ['Compare study levels', '/study-levels'],
+      ...STUDY_LEVELS.map((l) => [l.shortName, '/study-levels/' + l.slug]),
       ['Fields of study', '/courses'],
     ],
   ],
@@ -43,6 +45,17 @@ const links = [
     [
       ['Tuition fees', '/fees'],
       ['Scholarships', '/scholarships'],
+    ],
+  ],
+  [
+    'Resources',
+    '/blog',
+    [
+      ['Study in Malaysia', '/study-in-malaysia'],
+      ['Student guides', '/blog'],
+      ['FAQs', '/faq'],
+      ['About DedaHub', '/about'],
+      ['Student enquiry', '/enquiry'],
     ],
   ],
   ['Contact', '/contact'],

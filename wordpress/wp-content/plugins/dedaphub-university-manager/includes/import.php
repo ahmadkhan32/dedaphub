@@ -1,12 +1,42 @@
 <?php
 defined('ABSPATH') || exit;
 
-// Only explicit administrator action imports starter content. Existing posts are not overwritten.
-function dh_insert_starter($type,$slug,$title,$meta=[],$body='',$order=0) {
-    $slug=sanitize_title($slug);
-    $existing=get_page_by_path($slug,OBJECT,$type);
+// Match the current and previous importer formats without changing editorial fields.
+function dh_existing_starter($type,$slug,$title,$meta,$level='') {
+    $statuses=['publish','draft','pending','future','private','trash'];
+    $query=['post_type'=>$type,'post_status'=>$statuses,'numberposts'=>-1,'orderby'=>'ID','order'=>'ASC'];
+    $known=get_posts($query+['meta_key'=>'_dh_starter_key','meta_value'=>$slug]);
+    if ($known) return $known[0]->ID;
+    $existing=get_page_by_path($slug,OBJECT,[$type]);
     if ($existing) return $existing->ID;
-    $fields=[];
+
+    // Older installations can have a custom slug. Never match a programme by name alone.
+    if ($type==='tuition_fee') {
+        $conditions=[];
+        foreach (['university_id','programme_id','student_cat','academic_year','currency','fee_period'] as $key) {
+            $conditions[]=['key'=>'_dh_'.$key,'value'=>$meta[$key]];
+        }
+        $fees=get_posts($query+['meta_query'=>$conditions]);
+        return $fees ? $fees[0]->ID : 0;
+    }
+    foreach (get_posts($query+['title'=>$title]) as $post) {
+        $id=$post->ID;
+        if ($type==='university' && strcasecmp(trim(dh_meta($id,'city')),trim($meta['city']))!==0) continue;
+        if (isset($meta['university_id']) && (int)dh_meta($id,'university_id')!==$meta['university_id']) continue;
+        if ($type==='programme' && dh_term($id,'study_level')!==$level) continue;
+        if ($type==='dh_slide' && (dh_meta($id,'video')!==$meta['video'] || dh_meta($id,'poster')!==$meta['poster'])) continue;
+        return $id;
+    }
+    return 0;
+}
+function dh_insert_starter($type,$slug,$title,$meta=[],$body='',$order=0,$level='') {
+    $slug=sanitize_title($slug);
+    $existing=dh_existing_starter($type,$slug,$title,$meta,$level);
+    if ($existing) {
+        add_post_meta($existing,'_dh_starter_key',$slug,true);
+        return $existing;
+    }
+    $fields=['_dh_starter_key'=>$slug];
     foreach ($meta as $key=>$value) $fields['_dh_'.$key]=$value;
     $id=wp_insert_post(wp_slash([
         'post_type'=>$type,'post_name'=>$slug,'post_status'=>'publish','post_title'=>$title,
@@ -37,15 +67,15 @@ function dh_seed_catalogue() {
         $programmes=[];
         foreach ($u['programmes'] as $p) {
             $key=sanitize_title($p['name']);
-            $id=dh_insert_starter('programme',$key.'-'.$slug,$p['name'],['university_id'=>$uid,'duration_months'=>$p['durationMonths'],'entry_req'=>$p['entry']??'','source_url'=>$p['url']??'']);
-            $programmes[$p['name']]=$id;
+            $id=dh_insert_starter('programme',$key.'-'.$slug,$p['name'],['university_id'=>$uid,'duration_months'=>$p['durationMonths'],'entry_req'=>$p['entry']??'','source_url'=>$p['url']??''],'',0,$p['level']);
+            $programmes[$p['level']][$p['name']]=$id;
             if (!dh_term($id,'study_level')) wp_set_object_terms($id,$p['level'],'study_level');
             if (!dh_term($id,'faculty_area')) wp_set_object_terms($id,$p['course'],'faculty_area');
         }
         foreach ($u['fees'] as $f) {
             $key=$slug.'-'.$f['programme'].'-'.$f['category'].'-'.$f['academicYear'];
             dh_insert_starter('tuition_fee',$key,$u['shortName'].' · '.$f['programme'].' · '.$f['category'],[
-                'university_id'=>$uid,'programme_id'=>$programmes[$f['programme']],'student_cat'=>$f['category'],
+                'university_id'=>$uid,'programme_id'=>$programmes[$f['level']][$f['programme']],'student_cat'=>$f['category'],
                 'fee_min'=>$f['min'],'fee_max'=>$f['max'],'currency'=>$f['currency'],'fee_period'=>$f['period'],
                 'academic_year'=>$f['academicYear'],'source_url'=>$f['sourceUrl'],'verified_at'=>$f['verifiedAt'],'verified'=>'1','fee_notes'=>$f['notes']??''
             ]);
@@ -72,7 +102,7 @@ add_action('admin_menu',function () {
             dh_seed_catalogue();
             echo '<div class="notice notice-success"><p>Import complete. Review the published entries.</p></div>';
         }
-        echo '<p>Publish the bundled Malaysian directory, linked programmes, sourced fees, scholarships and five slides. Existing matching slugs are kept. Run this on a fresh site before connecting the portal.</p>';
+        echo '<p>Publish the bundled Malaysian directory, linked programmes, sourced fees, scholarships and five slides. Reimports preserve matching records, including renamed starter entries. Run this on a fresh site before connecting the portal.</p>';
         echo '<form method="post">';
         wp_nonce_field('dh_starter');
         submit_button('Import and publish starter catalogue','primary','dh_import_starter');
