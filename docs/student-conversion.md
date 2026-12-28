@@ -1,0 +1,10 @@
+# Student conversion and launch checklist
+The public portal is a discovery-first service: shortlist by qualification pathway, field, level and category; compare programmes; plan costs; request a consultation. An assessment is not an admission decision. Unverified fees are not filled with fabricated amounts. The multilingual assistant is curated, not generative AI.
+
+## Production configuration
+- Install both WordPress archives on PHP 8+ hosting, import the starter catalogue and create missing pages in Appearance > Dedap Hub Portal Setup. Existing pages are preserved.
+- Set WORDPRESS_API_URL to the HTTPS WordPress REST namespace /wp-json/dedaphub/v1 and WORDPRESS_API_TOKEN to the matching DEDAPHUB_API_TOKEN in wp-config.php. Alternatively configure Supabase from the existing database schema, with server-only service-role credentials. Verify an actual enquiry reaches the private records before advertising. The frontend otherwise offers a WhatsApp draft and does not claim a submission was saved.
+- Native WordPress forms store private requests; the reference checks only status. Admin can assign a counsellor, add private notes and set follow-up dates. Access counsellor records only from administrator accounts. Never cache private forms/tracking pages.
+- Set NEXT_PUBLIC_GA_MEASUREMENT_ID and GOOGLE_SITE_VERIFICATION if available. Disable GA enhanced measurement link/form tracking so only explicit events are sent; verify consent and analytics in DebugView. No form contents should be sent to analytics. Submit /sitemap.xml in Search Console.
+- Review all fee schedules, intake dates, consultant credentials, genuine testimonials, contact details and privacy/retention policies. Do not promise admission, scholarships or visa approval.
+- Direct search campaigns to programme or country-specific pages, not the homepage. Publish useful Pakistan student guides and campus explainers. Measure qualified lead rate, consultations, applications and confirmed enrolments; use real numbers before scaling.

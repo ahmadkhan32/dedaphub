@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('DEDAPHUB_VERSION', '2.0.0');
+define('DEDAPHUB_VERSION', '3.0.0');
 define('DEDAPHUB_DIR', get_template_directory());
 define('DEDAPHUB_URI', get_template_directory_uri());
 
@@ -71,3 +71,4 @@ require_once DEDAPHUB_DIR . '/inc/post-types.php';
 require_once DEDAPHUB_DIR . '/inc/custom-fields.php';
 require_once DEDAPHUB_DIR . '/inc/admin-settings.php';
 require_once DEDAPHUB_DIR . '/inc/rest-api.php';
+require_once DEDAPHUB_DIR . '/inc/student-portal.php';

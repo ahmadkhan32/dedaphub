@@ -56,3 +56,20 @@ function dh_store_submission($req) {
     if (!$id||is_wp_error($id)) return new WP_Error('save_failed','Could not save submission.',['status'=>500]);
     return new WP_REST_Response(['ok'=>true,'id'=>$id],201);
 }
+
+function dh_private_application_status($reference) {
+    if (!is_string($reference) || !wp_is_uuid($reference,4)) return new WP_Error('invalid_reference','Enter your private reference.',['status'=>400]);
+    $records=get_posts(['post_type'=>['dh_enquiry','dh_application'],'post_status'=>'private',
+        'meta_key'=>'_dh_request_id','meta_value'=>$reference,'numberposts'=>1,'fields'=>'ids']);
+    if (!$records) return new WP_Error('not_found','No matching private reference.',['status'=>404]);
+    $status=get_post_meta($records[0],'_dh_status',true);
+    if (!in_array($status,['new','contacted','shortlisting','applied','visa_stage','closed'],true)) return new WP_Error('status_unavailable','Contact your counsellor.',['status'=>404]);
+    return new WP_REST_Response(['status'=>$status],200,['Cache-Control'=>'no-store']);
+}
+add_action('rest_api_init',function(){
+    register_rest_route('dedaphub/v1','/application-status',[
+        'methods'=>'POST','permission_callback'=>function($req){
+            return defined('DEDAPHUB_API_TOKEN')&&DEDAPHUB_API_TOKEN!==''&&hash_equals(DEDAPHUB_API_TOKEN,(string)$req->get_header('X-DedaHub-Token'));
+        },'callback'=>function($req){return dh_private_application_status($req->get_param('reference'));}
+    ]);
+});

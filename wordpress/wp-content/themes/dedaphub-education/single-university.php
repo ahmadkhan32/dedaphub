@@ -6,10 +6,10 @@ while (have_posts()): the_post();
   $website  = get_post_meta($uni_id, '_dh_website', true);
   $fee_url  = get_post_meta($uni_id, '_dh_official_fee_url', true);
   $note     = get_post_meta($uni_id, '_dh_source_note', true);
-  $fees = [];
+  $fees = []; $university = null;
   if (function_exists('dh_catalogue')) {
       foreach (dh_catalogue()['universities'] as $school) {
-          if ($school['id']===$uni_id) $fees=$school['fees'];
+          if ($school['id']===$uni_id) { $fees=$school['fees']; $university=$school; }
       }
   }
 ?>
@@ -32,6 +32,7 @@ while (have_posts()): the_post();
       <?php endif; ?>
     </div>
 
+    <?php if($university): ?><h2>Available programmes</h2><div class="dh-grid dh-grid-3"><?php foreach($university["programmes"] as $p): ?><article class="dh-card"><h3><a href="<?php echo esc_url(get_permalink($p["id"])); ?>"><?php echo esc_html($p["name"]); ?></a></h3><p><?php echo esc_html($p["entry"]?: "Confirm academic requirements."); ?></p></article><?php endforeach; ?></div><h2>Intakes</h2><p><?php echo esc_html(implode(" · ",$university["intakes"])?: "Confirm intake availability."); ?></p><h2>Scholarships</h2><?php foreach($university["scholarships"] as $a): ?><p><a href="<?php echo esc_url($a["sourceUrl"]); ?>"><?php echo esc_html($a["name"]); ?></a> — <?php echo esc_html($a["eligibility"]); ?></p><?php endforeach; endif; ?>
     <h2>Tuition Fee Structure (International vs Malaysian)</h2>
     <?php if ($note): ?><p style="color:#5A6275;font-size:14px;"><?php echo esc_html($note); ?></p><?php endif; ?>
     <div class="dh-table-wrap">
@@ -62,6 +63,7 @@ while (have_posts()): the_post();
         </tbody>
       </table>
     </div>
+    <?php dh_theme_tool_links(); ?>
   </div>
 </section>
 <?php endwhile; get_footer(); ?>

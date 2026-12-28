@@ -97,6 +97,7 @@ export default async function University({ params }) {
               Official university website ↗
             </a>
           )}
+          <div className="tool-links"><Link href="/eligibility">Check eligibility</Link><Link href="/compare">Compare programmes</Link><Link href="/study-cost">Calculate study costs</Link></div>
           <h2 className="mt-5">Programmes</h2>
           {u.programmes.map((p) => (
             <ProgrammeCard key={p.slug} programme={p} />

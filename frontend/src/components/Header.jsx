@@ -41,6 +41,9 @@ const links = [
     'Admissions',
     '/admission-requirements',
     [
+      ['Check eligibility','/eligibility'],
+      ['Consultation','/consultation'],
+      ['Track application','/track-application'],
       ['Entry requirements', '/admission-requirements'],
       ['Application process', '/application-process'],
       ['Student registration', '/student-registration'],
@@ -52,6 +55,8 @@ const links = [
     'Fees & Aid',
     '/fees',
     [
+      ['Study cost calculator','/study-cost'],
+      ['Compare programmes','/compare'],
       ['Tuition fees', '/fees'],
       ['Scholarships', '/scholarships'],
     ],
@@ -60,6 +65,8 @@ const links = [
     'Resources',
     '/blog',
     [
+      ['Student guidance','/student-guide'],
+      ['Study from Pakistan','/study-in-malaysia-from-pakistan'],
       ['Study in Malaysia', '/study-in-malaysia'],
       ['Student guides', '/blog'],
       ['FAQs', '/faq'],

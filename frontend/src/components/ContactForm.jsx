@@ -33,7 +33,7 @@ export default function ContactForm({
   const [country, setCountry] = useState(() => countries.find((c) => c.iso === 'PK') || countries[0]);
   const [error, setError] = useState(''),
     [sending, setSending] = useState(false),
-    [sent, setSent] = useState(false),
+    [sent, setSent] = useState(''),
     [draft, setDraft] = useState('');
   async function submit(e) {
     e.preventDefault();
@@ -58,12 +58,14 @@ export default function ContactForm({
           body: JSON.stringify({ ...data, request_id: attempt.current.id }),
         });
         if (res.ok && (await res.json()).ok) {
+          const receipt=attempt.current.id;
           attempt.current = null;
           setDraft('');
           setUniversity(defaultUniversity);
           setLevel(defaultLevel);
           setCourse(defaultCourse);
-          setSent(true);
+          setSent(receipt);
+          window.dispatchEvent(new Event('dedap:lead'));
           return;
         }
       } catch {
@@ -97,7 +99,9 @@ export default function ContactForm({
         <CheckCircle2 />
         <h3>{titles[defaultType]} received</h3>
         <p>Thank you. Your details have been saved.</p>
-        <button type="button" className="text-link" onClick={() => setSent(false)}>
+        <p>Private tracking reference (keep this safe): <strong>{sent}</strong></p>
+        <a className="text-link" href="/track-application">Track your application</a>
+        <button type="button" className="text-link" onClick={() => setSent('')}>
           Start another form
         </button>
       </div>

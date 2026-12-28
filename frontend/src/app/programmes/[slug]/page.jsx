@@ -47,6 +47,7 @@ export default async function Programme({ params }) {
           {u.intakes.length > 0 && (
             <p>University intake guide · {u.intakes.join(' · ')}. Confirm availability for this course.</p>
           )}
+          <div className="tool-links"><Link href={'/study-cost?programme='+encodeURIComponent(p.slug)}>Calculate study costs</Link><Link href="/eligibility">Check study options</Link><Link href="/compare">Compare programmes</Link></div>
           <h2>Tuition fees</h2>
           <FeeComparisonTable
             showUniversityColumn={false}

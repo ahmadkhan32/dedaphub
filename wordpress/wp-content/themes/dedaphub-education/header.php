@@ -13,7 +13,7 @@ $email = dedaphub_get_setting('contact_email', 'info@dedaphub.com');
 $fb    = dedaphub_get_setting('facebook_url', '');
 $ig    = dedaphub_get_setting('instagram_url', '');
 $gh    = dedaphub_get_setting('github_url', 'https://github.com/ahmadkhan32/dedaphub');
-$logo  = dedaphub_get_setting('logo_url', DEDAPHUB_URI . '/assets/images/dedaphub.webp');
+$logo  = dedaphub_get_setting('logo_url', DEDAPHUB_URI . '/assets/images/dedaphub-light.webp');
 ?>
 <div class="dh-topbar">
   <div class="dh-container dh-topbar-inner">
@@ -69,7 +69,7 @@ $logo  = dedaphub_get_setting('logo_url', DEDAPHUB_URI . '/assets/images/dedaphu
               </ul>
             </li>
             <li><a href="<?php echo esc_url(home_url('/fees/')); ?>">Fees &amp; Scholarships</a></li>
-            <li><a href="<?php echo esc_url(home_url('/about/')); ?>">About</a></li>
+            <li class="menu-item-has-children"><a href="<?php echo esc_url(home_url('/eligibility/')); ?>">Student Tools ▾</a><ul class="sub-menu"><?php foreach(["eligibility"=>"Eligibility","study-cost"=>"Study Costs","compare"=>"Compare","student-guide"=>"Student Guidance","track-application"=>"Track Application"] as $slug=>$label) echo "<li>".dh_theme_link($slug,$label)."</li>"; ?></ul></li>
             <li><a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a></li>
           </ul>
           <?php
@@ -77,7 +77,7 @@ $logo  = dedaphub_get_setting('logo_url', DEDAPHUB_URI . '/assets/images/dedaphu
       ?>
     </nav>
 
-    <a class="dh-btn dh-btn-gold" href="https://wa.me/<?php echo esc_attr($wa); ?>" target="_blank" rel="noopener noreferrer">
+    <a class="dh-btn dh-btn-gold" href="<?php echo esc_url(home_url('/apply-now/')); ?>">
       Apply Now
     </a>
   </div>

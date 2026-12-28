@@ -4,7 +4,7 @@ Theme URI: https://www.dedaphub.com/
 Author: DedaHub Development Team
 Author URI: https://github.com/ahmadkhan32/dedaphub
 Description: Original Malaysia University Admission & Fee Portal WordPress theme using exact DedaHub logo colors (Navy #222E68, Gold #CCA847, Off-White #F9F9F7), zero gradients, full Admin Dashboard CRUD for universities, campuses, programmes, study levels, tuition fees (International vs Malaysian), intakes, scholarships, applications, enquiries, testimonials, CSV/JSON import, and scraping logs.
-Version: 2.0.0
+Version: 3.0.0
 Requires at least: 6.4
 Requires PHP: 8.0
 License: GPL-2.0-or-later
@@ -126,3 +126,20 @@ img { max-width: 100%; height: auto; display: block; }
   .dh-nav li { width: 100%; }
   .dh-nav .sub-menu { position: static; border: 0; border-left: 3px solid var(--dh-gold); margin-left: 12px; min-width: 0; display: flex; }
 }
+
+/* Student portal */
+:root{--ink:var(--dh-navy);--muted:#5a6275;--line:var(--dh-border)}
+.dh-header{background:var(--dh-navy);color:#fff}
+.dh-brand{flex:0 0 auto}.dh-brand img{height:92px;width:auto;object-fit:contain}
+.dh-nav>ul>li>a,.dh-nav>div>ul>li>a{color:#fff}
+.dh-nav>ul{gap:16px}.dh-nav .sub-menu li{width:100%}
+.dh-header-inner>.dh-btn{white-space:nowrap}
+.dh-grid-3,.dh-grid-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.dh-card{min-width:0;overflow-wrap:anywhere}.dh-record{margin:20px 0}
+.dh-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.tool-form textarea{width:100%;border:1px solid #cbd2de;border-radius:8px;padding:10px;font:inherit;font-size:16px}
+.dh-country-list{columns:3;column-gap:24px}.dh-country-list li{break-inside:avoid}
+.dh-footer{padding-bottom:90px}.dh-section{padding:clamp(24px,5vw,64px) 0}
+.dh-nav .sub-menu{max-width:calc(100vw - 32px)}
+@media(max-width:1180px){.dh-mobile-toggle{display:inline-flex}.dh-nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;padding:16px 20px;max-height:65vh;overflow:auto}.dh-nav.is-open{display:block}.dh-nav ul{flex-direction:column;align-items:stretch;gap:4px}.dh-nav>ul>li>a,.dh-nav>div>ul>li>a{color:var(--dh-navy)}.dh-nav .sub-menu{position:static;display:flex;border:0;border-left:3px solid var(--dh-gold);margin-left:12px;min-width:0}}
+@media(max-width:640px){.dh-container{padding:0 14px}.dh-header-inner{gap:8px}.dh-brand img{height:66px;max-width:105px}.dh-btn{padding:10px 12px}.dh-topbar-inner{font-size:12px}.dh-country-list{columns:1}.dh-card{padding:16px}.dh-footer-bottom{overflow-wrap:anywhere}}

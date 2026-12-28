@@ -28,7 +28,7 @@ $logo  = dedaphub_get_setting('logo_url', DEDAPHUB_URI . '/assets/images/dedaphu
     <div>
       <h3>Consultancy</h3>
       <ul style="list-style:none;padding:0;margin:0;line-height:2;">
-        <li><a href="<?php echo esc_url(home_url('/about/')); ?>">About Us</a></li>
+        <li><?php echo dh_theme_link("eligibility","Free assessment"); ?></li><li><?php echo dh_theme_link("study-cost","Study cost planner"); ?></li><li><?php echo dh_theme_link("compare","Compare programmes"); ?></li>
         <li><a href="<?php echo esc_url(home_url('/fees/')); ?>">Fee Comparison</a></li>
         <li><a href="<?php echo esc_url(home_url('/scholarships/')); ?>">Scholarships</a></li>
         <li><a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact &amp; Free Counselling</a></li>
@@ -48,7 +48,7 @@ $logo  = dedaphub_get_setting('logo_url', DEDAPHUB_URI . '/assets/images/dedaphu
   </div>
   <div class="dh-container dh-footer-bottom">
     <span>&copy; <?php echo esc_html(gmdate('Y')); ?> DedaHub Education Consultancy (www.dedaphub.com). All rights reserved.</span>
-    <span>Manage content via WordPress Admin Dashboard CRUD.</span>
+    <span><?php echo dh_theme_link("privacy-policy","Privacy Policy")." · ".dh_theme_link("terms","Terms")." · ".dh_theme_link("about","About us"); ?></span>
   </div>
 </footer>
 

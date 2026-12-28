@@ -21,6 +21,7 @@ export default function PrivacyPolicyPage() {
           If you use the WhatsApp option, opening the draft shares the text with WhatsApp. Review it before
           opening the link and send it only when you are ready. Leave out sensitive information.
         </p>
+        <p>Optional website analytics, when configured and accepted, measure page visits, study tool usage and enquiry conversions without including form contents. You can change your analytics choice in the footer.</p>
         <p>
           We do not sell student contact records to third parties. To request data updates or deletion,
           contact us at <strong>{SITE_CONFIG.contactPhoneDisplay}</strong> or{' '}

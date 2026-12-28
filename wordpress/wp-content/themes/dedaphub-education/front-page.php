@@ -4,7 +4,7 @@ $unis = get_posts(array('post_type' => 'university', 'posts_per_page' => 6, 'pos
 <section class="dh-hero">
   <div class="dh-container">
     <span class="dh-badge dh-badge-gold" style="margin-bottom:14px;">Study in Malaysia — Public &amp; Private</span>
-    <h1>Malaysia Awaits — Transparent Admissions &amp; University-Wise Fees</h1>
+    <h1>Find the right university in Malaysia</h1>
     <p>Compare Foundation, Diploma, Bachelor's (BS), Master's, and PhD programmes across Malaysian public research universities, private institutions, and international branch campuses.</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
       <a class="dh-btn dh-btn-gold" href="<?php echo esc_url(home_url('/universities/')); ?>">Explore Universities</a>
@@ -13,6 +13,7 @@ $unis = get_posts(array('post_type' => 'university', 'posts_per_page' => 6, 'pos
   </div>
 </section>
 
+<section class="dh-section"><div class="dh-container"><?php dh_theme_tool_links(); ?></div></section>
 <section class="dh-section">
   <div class="dh-container">
     <h2>Featured Malaysian Universities</h2>
@@ -38,4 +39,5 @@ $unis = get_posts(array('post_type' => 'university', 'posts_per_page' => 6, 'pos
     <?php endif; ?>
   </div>
 </section>
+<section class="dh-section dh-section-alt"><div class="dh-container"><h2>Request student guidance</h2><?php dh_theme_form("counselling"); ?></div></section>
 <?php get_footer(); ?>

@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import { buildMetadata } from '@/lib/seo';
+import { ClipboardCheck, Calculator, Scale, MessageCircle } from 'lucide-react';
+export const metadata=buildMetadata({title:'Study in Malaysia – Universities, fees and admissions',description:'Find Malaysian university programmes, compare tuition and plan your study budget with Dedap Hub Education Consultancy.',path:'/'});
 import { ArrowRight, Search, GraduationCap, Landmark, BookOpen, ChevronDown, Award } from 'lucide-react';
 import { pathwayPreview } from '@/lib/catalogue';
 import { portal } from '@/lib/wordpress';
@@ -105,6 +108,13 @@ export default async function Home() {
           </nav>
         )}
       </div>
+      <section className="wrap tool-entry">
+        <h2>How can we help you?</h2>
+        <div className="tool-entry-grid">
+          {[[ClipboardCheck,'Check my eligibility','Find suitable study options','/eligibility'],[Calculator,'Calculate study costs','Plan tuition and living expenses','/study-cost'],[Scale,'Compare programmes','See fees and entry requirements','/compare'],[MessageCircle,'Get student guidance','English, Urdu and Roman Urdu','/student-guide']].map(([Icon,title,desc,href])=><Link href={href} key={href} data-track="student_tool"><Icon size={28}/><strong>{title}</strong><small>{desc}</small></Link>)}
+        </div>
+        <div className="tool-links mt-5"><Link href="/study-in-malaysia-from-pakistan">Study in Malaysia from Pakistan</Link><Link href="/consultation">Request a consultation</Link><Link href="/track-application">Track your application</Link></div>
+      </section>
       {featured.length > 0 && (
         <section className="wrap block-space">
           <div className="section-title">

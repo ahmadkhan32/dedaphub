@@ -6,6 +6,7 @@ export default async function sitemap() {
   const base = SITE_CONFIG.siteUrl.replace(/\/$/, '');
   const staticRoutes = [
     '/',
+    '/eligibility','/study-cost','/compare','/student-guide','/consultation','/study-in-malaysia-from-pakistan',
     '/universities',
     '/universities/public',
     '/universities/private',
