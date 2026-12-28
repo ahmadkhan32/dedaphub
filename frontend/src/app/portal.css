@@ -28,10 +28,15 @@ select {
 }
 .site-header {
   position: relative;
-  background: white;
+  --service-height: 42px;
+  --nav-height: 84px;
+  --crest-width: 164px;
+  --overhang: 24px;
+  background: var(--ink);
   z-index: 9;
-  color: var(--ink);
-  box-shadow: 0 1px 0 #222e6810;
+  isolation: isolate;
+  color: white;
+  box-shadow: 0 1px 0 #ffffff21;
 }
 .header-row,
 .nav,
@@ -57,8 +62,86 @@ select {
   justify-content: space-between;
 }
 .header-row {
-  height: 84px;
-  gap: 22px;
+  display: grid;
+  grid-template-columns: var(--crest-width) minmax(0, 1fr) auto;
+  grid-template-rows: var(--service-height) var(--nav-height);
+  column-gap: clamp(26px, 3.2vw, 52px);
+}
+.site-header:before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--service-height);
+  background: var(--dark);
+  z-index: -1;
+}
+.service-row {
+  grid-column: 2/-1;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  color: #f2f3fb;
+  font-size: 13px;
+  font-weight: 520;
+}
+.service-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--service-height);
+  gap: 8px;
+}
+.service-row svg {
+  color: #e4c978;
+}
+.service-row a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.service-row .enquiry-link {
+  margin-left: auto;
+}
+.service-row .short-label {
+  display: none;
+}
+.service-row .register-link:before {
+  content: '';
+  height: 14px;
+  margin-right: 18px;
+  width: 1px;
+  background: #ffffff4f;
+}
+.site-header .wordmark {
+  align-self: start;
+  grid-row: 1/3;
+  grid-column: 1;
+  width: 100%;
+  position: relative;
+  height: calc(var(--service-height) + var(--nav-height) + var(--overhang));
+  background: #f9f9f7;
+  border-bottom: 4px solid var(--gold);
+  border-radius: 0 0 13px 13px;
+  box-shadow: 0 5px 14px #08123526;
+  padding: 4px 8px 7px;
+}
+.site-header .wordmark img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-position: center;
+}
+.site-header .original-logo img {
+  /* The artwork occupies the middle 46% of the source. Only empty side margins fall outside the frame. */
+  object-fit: cover;
+}
+.site-header .btn-primary {
+  background: var(--gold);
+  color: var(--dark);
+  border-color: var(--gold);
+  white-space: nowrap;
+}
+.site-header .btn-primary:hover {
+  background: #e7cb7b;
+  border-color: #e7cb7b;
 }
 .wordmark {
   display: block;
@@ -73,7 +156,8 @@ select {
   object-position: left;
 }
 .nav {
-  gap: clamp(14px, 1.7vw, 30px);
+  justify-content: space-between;
+  gap: 12px;
   white-space: nowrap;
   font-size: 15px;
   font-weight: 650;
@@ -89,7 +173,14 @@ select {
   place-items: center;
 }
 .nav-item button {
-  padding: 10px 1px 10px 4px;
+  color: #d3d9ed;
+  padding: 12px 2px 12px 5px;
+}
+.nav-item button svg {
+  transition: transform 0.2s;
+}
+.nav-item button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
 }
 .nav a:hover,
 .nav a[aria-current] {
@@ -100,6 +191,7 @@ select {
 }
 .nav-menu {
   white-space: normal;
+  color: var(--ink);
   position: absolute;
   top: 100%;
   left: -16px;
@@ -788,8 +880,15 @@ video.playing {
     width: 92%;
   }
   .nav {
-    gap: 13px;
+    gap: 10px;
     font-size: 14px;
+  }
+  .site-header {
+    --crest-width: 148px;
+    --nav-height: 78px;
+  }
+  .header-row {
+    column-gap: 28px;
   }
   .wordmark {
     width: 150px;
@@ -807,9 +906,23 @@ video.playing {
   }
 }
 @media (max-width: 1120px) {
+  .site-header {
+    --crest-width: 134px;
+    --nav-height: 70px;
+    --overhang: 15px;
+  }
   .header-row {
-    height: 72px;
-    gap: 14px;
+    grid-template-columns: var(--crest-width) 1fr auto;
+    column-gap: 22px;
+  }
+  .service-row {
+    gap: 17px;
+  }
+  .service-row .register-link:before {
+    margin-right: 9px;
+  }
+  .site-header .wordmark {
+    z-index: 1;
   }
   .header-row .btn-primary {
     margin-left: auto;
@@ -824,9 +937,11 @@ video.playing {
     top: 100%;
     left: 0;
     right: 0;
-    max-height: 80vh;
+    max-height: calc(100dvh - var(--service-height) - var(--nav-height));
     overflow: auto;
-    padding: 15px 5%;
+    overscroll-behavior: contain;
+    color: var(--ink);
+    padding: calc(var(--overhang) + 9px) 5% 24px;
     background: white;
     box-shadow: 0 16px 24px #16224822;
   }
@@ -844,13 +959,24 @@ video.playing {
     border-top: 1px solid var(--line);
   }
   .nav-item button {
-    padding: 12px;
+    color: var(--ink);
+    padding: 14px;
   }
   .nav-menu {
     position: static;
     flex-basis: 100%;
     border: 0;
     box-shadow: none;
+  }
+}
+@media (max-width: 910px) {
+  .service-row .email-link {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .service-row .register-link {
+    display: none;
   }
 }
 @media (max-width: 1040px) {
@@ -888,9 +1014,30 @@ video.playing {
   .wrap {
     width: 90%;
   }
+  .site-header {
+    --service-height: 36px;
+    --nav-height: 62px;
+    --crest-width: 112px;
+    --overhang: 16px;
+  }
+  .site-header .wordmark {
+    padding: 2px 5px 5px;
+    border-bottom-width: 3px;
+    border-radius: 0 0 10px 10px;
+  }
   .header-row {
-    gap: 8px;
-    height: 67px;
+    column-gap: 16px;
+  }
+  .service-row {
+    font-size: 12px;
+    gap: 12px;
+    justify-content: flex-end;
+  }
+  .service-row a {
+    gap: 5px;
+  }
+  .service-row .enquiry-link {
+    margin-left: 12px;
   }
   .wordmark {
     width: 133px;
@@ -1045,7 +1192,24 @@ video.playing {
     padding: 48px 0 70px;
   }
 }
+@media (max-width: 520px) {
+  .service-row a span:not(.short-label) {
+    display: none;
+  }
+  .service-row .short-label {
+    display: inline;
+  }
+}
 @media (max-width: 385px) {
+  .header-row {
+    column-gap: 10px;
+  }
+  .site-header {
+    --crest-width: 102px;
+  }
+  .service-row .enquiry-link {
+    margin-left: 2px;
+  }
   .intro .actions {
     display: grid;
   }
@@ -1327,5 +1491,236 @@ video.playing {
   }
   .levels.subjects {
     grid-template-columns: 1fr;
+  }
+}
+
+.directory-overview {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+}
+.directory-overview a {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  color: var(--ink);
+}
+.directory-overview a + a {
+  border-left: 1px solid var(--line);
+}
+.directory-overview span {
+  font-size: 14px;
+  font-weight: 580;
+  color: var(--muted);
+}
+.directory-overview strong {
+  display: block;
+  font-size: 28px;
+  font-weight: 740;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.directory-overview svg {
+  color: var(--dh-gold-dark);
+}
+.directory-overview a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.university-body {
+  position: relative;
+}
+.university-body .campus-logo {
+  position: absolute;
+  top: -49px;
+  right: 14px;
+  width: 106px;
+  height: 58px;
+  border-radius: 9px;
+  box-shadow: 0 2px 8px #151d4414;
+  background: white;
+  object-fit: contain;
+  padding: 10px;
+}
+.campus-intakes {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 17px;
+}
+.campus-intakes svg {
+  flex: none;
+  margin-top: 3px;
+}
+.campus-intakes span {
+  display: block;
+}
+.campus-intakes b {
+  display: block;
+  font-weight: 690;
+  color: var(--ink);
+}
+.funding {
+  background: var(--ink);
+  color: white;
+}
+.funding-layout {
+  display: grid;
+  grid-template-columns: 0.93fr 1.07fr;
+  gap: 8%;
+  align-items: center;
+}
+.funding .eyebrow {
+  color: #e8d193;
+}
+.funding h2 {
+  color: white;
+  text-wrap: balance;
+  font-size: clamp(40px, 4vw, 58px);
+  max-width: 430px;
+}
+.funding-intro p {
+  line-height: 1.75;
+  color: #e7e9f5;
+  max-width: 465px;
+  margin: 21px 0 26px;
+}
+.tuition-finder {
+  width: 100%;
+  color: var(--ink);
+  padding: clamp(20px, 2.4vw, 35px);
+  border: none;
+}
+.tuition-finder label {
+  display: block;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+.tuition-finder select {
+  display: block;
+  margin-top: 6px;
+  border: 1px solid #c8ccda;
+  border-radius: 7px;
+  background: white;
+  color: var(--dh-text);
+  line-height: 1.5;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 11px;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.tuition-result {
+  width: 100%;
+  margin-top: 7px;
+}
+.tuition-heading {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.tuition-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.tuition-result .fee-item {
+  padding: 12px 0;
+}
+.tuition-result .fee-item strong {
+  font-size: 22px;
+  letter-spacing: -0.015em;
+}
+@media (max-width: 1040px) {
+  .funding-layout {
+    gap: 4%;
+  }
+  .funding .actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .funding .third-link {
+    margin: 0;
+    padding: 6px 0;
+  }
+}
+@media (max-width: 820px) {
+  .chat.clear-search {
+    display: none;
+  }
+  .funding-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .funding .actions {
+    flex-direction: row;
+    align-items: center;
+  }
+  .funding h2,
+  .funding-intro p {
+    max-width: none;
+  }
+  .directory-overview a {
+    gap: 8px;
+  }
+  .directory-overview svg {
+    width: 24px;
+  }
+}
+@media (max-width: 640px) {
+  .directory-overview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 12px;
+    padding: 28px 0;
+  }
+  .directory-overview a {
+    justify-content: start;
+    padding-left: 10px;
+    gap: 12px;
+  }
+  .directory-overview a:nth-child(odd) {
+    border-left: none;
+    padding-left: 4px;
+  }
+  .directory-overview span {
+    font-size: 13px;
+  }
+  .directory-overview strong {
+    font-size: 23px;
+  }
+  .funding h2 {
+    font-size: 36px;
+  }
+  .funding-intro p {
+    font-size: 15px;
+    margin: 16px 0 22px;
+  }
+  .funding .actions > a {
+    font-size: 14px;
+  }
+  .funding .btn-gold {
+    padding-inline: 12px;
+  }
+  .tuition-finder select {
+    font-size: 16px;
+  }
+  .tuition-result .fee-item strong {
+    font-size: 18px;
+  }
+  .tuition-heading a {
+    font-size: 13px;
   }
 }

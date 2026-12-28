@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { ArrowRight, Search, GraduationCap, Landmark, BookOpen, ChevronDown } from 'lucide-react';
+import { ArrowRight, Search, GraduationCap, Landmark, BookOpen, ChevronDown, Award } from 'lucide-react';
 import { portal } from '@/lib/wordpress';
 import FaqAccordion from '@/components/FaqAccordion';
+import TuitionFinder from '@/components/TuitionFinder';
 import Pathways from '@/components/Pathways';
 import { steps } from '@/data/steps';
 import { STUDY_LEVELS, COURSES, FAQS } from '@/data/portalData';
@@ -10,7 +11,7 @@ import UniversityCard from '@/components/UniversityCard';
 import AdmissionForm from '@/components/AdmissionForm';
 
 export default async function Home() {
-  const { universities, programmes, slides, settings } = await portal();
+  const { universities, programmes, slides, settings, fees, scholarships } = await portal();
   const selected = ['taylors-university', 'universiti-malaya', 'university-of-nottingham-malaysia'];
   const featured = [
     ...new Set([
@@ -28,6 +29,12 @@ export default async function Home() {
     name: c.name,
     count: programmes.filter((p) => p.course === c.slug).length,
   })).filter((c) => c.count);
+  const overview = [
+    [Landmark, universities.length, 'Universities', '/universities'],
+    [BookOpen, programmes.length, 'Programmes', '/programmes'],
+    [GraduationCap, levels.filter((l) => l.count).length, 'Study levels', '/study-levels'],
+    [Award, scholarships.length, 'Scholarships', '/scholarships'],
+  ].filter(([, count]) => count);
   return (
     <>
       {slides.length ? (
@@ -81,6 +88,18 @@ export default async function Home() {
             Search
           </button>
         </form>
+        {!!overview.length && (
+          <nav className="directory-overview" aria-label="Explore the directory">
+            {overview.map(([Icon, count, title, url]) => (
+              <Link key={url} href={url}>
+                <Icon aria-hidden="true" size={32} strokeWidth={1.6} />
+                <span>
+                  <strong>{count}</strong> {title}
+                </span>
+              </Link>
+            ))}
+          </nav>
+        )}
       </div>
       {featured.length > 0 && (
         <section className="wrap block-space">
@@ -90,12 +109,12 @@ export default async function Home() {
               <h2>Featured universities</h2>
             </div>
             <Link className="text-link" href="/universities">
-              View all {universities.length} universities <ArrowRight size={18} />
+              View all universities <ArrowRight size={18} />
             </Link>
           </div>
           <div className="cards">
             {featured.map((u) => (
-              <UniversityCard key={u.slug} university={u} />
+              <UniversityCard key={u.slug} university={u} featured />
             ))}
           </div>
           <div className="university-types">
@@ -118,6 +137,7 @@ export default async function Home() {
         </section>
       )}
       <Pathways levels={levels} subjects={subjects} />
+      {fees.length > 0 && <TuitionFinder rows={fees} hasAwards={scholarships.length > 0} />}
       <section className="wrap block-space timeline">
         <div className="section-title">
           <div>

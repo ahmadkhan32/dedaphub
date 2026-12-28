@@ -2,7 +2,16 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ChevronDown, ArrowUpRight } from 'lucide-react';
+import {
+  Menu,
+  X,
+  ChevronDown,
+  ArrowUpRight,
+  Mail,
+  Phone,
+  MessageCircleQuestion,
+  UserRoundPlus,
+} from 'lucide-react';
 import { STUDY_LEVELS } from '@/data/portalData';
 import TransparentLogo from './TransparentLogo';
 
@@ -90,13 +99,43 @@ export default function Header({ settings }) {
     >
       <div className="wrap header-row">
         <TransparentLogo settings={settings} />
+        <div className="service-row">
+          <a className="phone-link" href={settings.tel}>
+            <Phone size={15} />
+            <span>{settings.phone}</span>
+            <span className="short-label">Call us</span>
+          </a>
+          <a className="email-link" href={'mailto:' + settings.email}>
+            <Mail size={16} />
+            {settings.email}
+          </a>
+          <Link className="enquiry-link" href="/enquiry" onClick={close}>
+            <MessageCircleQuestion size={16} />
+            <span>Student enquiry</span>
+            <span className="short-label">Enquiry</span>
+          </Link>
+          <Link className="register-link" href="/student-registration" onClick={close}>
+            <UserRoundPlus size={16} />
+            Student registration
+          </Link>
+        </div>
         <nav aria-label="Main navigation" id="main-nav" className={mobile ? 'nav shown' : 'nav'}>
           <Link href="/" aria-current={path === '/' ? 'page' : undefined} onClick={close}>
             Home
           </Link>
           {links.map(([label, href, items]) => (
             <div className="nav-item" key={label}>
-              <Link aria-current={path.startsWith(href) ? 'page' : undefined} href={href} onClick={close}>
+              <Link
+                aria-current={
+                  path === href
+                    ? 'page'
+                    : items?.some(([, url]) => path === url || path.startsWith(url + '/'))
+                      ? 'location'
+                      : undefined
+                }
+                href={href}
+                onClick={close}
+              >
                 {label}
               </Link>
               {items && (
