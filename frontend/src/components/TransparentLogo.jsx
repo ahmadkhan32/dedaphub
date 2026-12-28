@@ -1,22 +1,22 @@
 import Link from 'next/link';
 
-export default function TransparentLogo({ settings, light = false }) {
-  // Keep the full vertical artwork in the masthead. CMS logos retain their own aspect ratio.
-  const original = !light && !settings.logo;
-  const src = settings.logo || (light ? '/logos/dedaphub-light.webp' : '/images/dedaphub-logo.jpg');
+export default function TransparentLogo({ settings, footer = false, onClick }) {
+  const custom = Boolean(settings.logo);
   return (
     <Link
       href="/"
-      className={'wordmark' + (original ? ' original-logo' : '')}
+      onClick={onClick}
+      className={custom ? 'wordmark custom-logo' : 'wordmark'}
       aria-label="Dedap Hub Education consultancy home"
     >
       <img
-        src={src}
-        alt="Dedap Hub Education consultancy"
-        width={original ? 1220 : 794}
-        height={original ? 702 : 196}
-        loading={light ? 'lazy' : 'eager'}
+        src={settings.logo || '/logos/dedaphub-light.webp'}
+        alt={custom ? 'Dedap Hub Education consultancy' : 'Dedap Hub'}
+        width={794}
+        height={196}
+        loading={footer ? 'lazy' : 'eager'}
       />
+      {!custom && <span>Education consultancy</span>}
     </Link>
   );
 }

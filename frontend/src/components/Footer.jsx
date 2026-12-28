@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Mail, Phone, MessageCircle } from 'lucide-react';
 import TransparentLogo from './TransparentLogo';
 const groups = {
   Explore: [
@@ -16,7 +17,7 @@ const groups = {
     ['Intake dates', '/intakes'],
     ['Visa guidance', '/visa-guidance'],
   ],
-  DedaHub: [
+  Resources: [
     ['About us', '/about'],
     ['Student registration', '/student-registration'],
     ['Enquiry', '/enquiry'],
@@ -30,11 +31,21 @@ export default function Footer({ settings: s }) {
     <footer className="bottom">
       <div className="wrap">
         <div className="bottom-grid">
-          <div>
-            <TransparentLogo settings={s} light />
-            <p>University admissions guidance for students studying in Malaysia.</p>
-            <a href={s.tel}>{s.phone}</a>
-            <a href={'mailto:' + s.email}>{s.email}</a>
+          <div className="footer-contact">
+            <TransparentLogo settings={s} footer />
+            <p>Get help choosing a programme and applying to universities in Malaysia.</p>
+            <a href={s.tel}>
+              <Phone size={16} />
+              {s.phone}
+            </a>
+            <a href={'mailto:' + s.email}>
+              <Mail size={16} />
+              {s.email}
+            </a>
+            <a href={s.whatsapp}>
+              <MessageCircle size={16} />
+              Chat on WhatsApp
+            </a>
             {s.facebook && <a href={s.facebook}>Facebook</a>}
             {s.instagram && <a href={s.instagram}>Instagram</a>}
           </div>
@@ -50,7 +61,7 @@ export default function Footer({ settings: s }) {
           ))}
         </div>
         <div className="legal">
-          <span>© {new Date().getFullYear()} DedaHub Education Consultancy</span>
+          <span>© {new Date().getFullYear()} Dedap Hub Education Consultancy</span>
           <Link href="/countries">Countries</Link>
           <Link href="/privacy-policy">Privacy</Link>
           <Link href="/terms">Terms</Link>

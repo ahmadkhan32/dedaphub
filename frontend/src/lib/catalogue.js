@@ -193,3 +193,21 @@ export function feeGroups(rows) {
   }
   return [...result.values()];
 }
+
+// Keep programme previews small and show a second institution where possible.
+export function pathwayPreview(matches) {
+  const [first, ...rest] = matches;
+  const second =
+    rest.find((p) => p.universitySlug !== first.universitySlug && p.name !== first.name) ||
+    rest.find((p) => p.universitySlug !== first.universitySlug) ||
+    rest[0];
+  return {
+    count: matches.length,
+    examples: [first, second].filter(Boolean).map(({ name, slug, universityName, durationMonths }) => ({
+      name,
+      slug,
+      universityName,
+      durationMonths,
+    })),
+  };
+}

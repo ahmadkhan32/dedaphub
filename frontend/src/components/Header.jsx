@@ -63,7 +63,7 @@ const links = [
       ['Study in Malaysia', '/study-in-malaysia'],
       ['Student guides', '/blog'],
       ['FAQs', '/faq'],
-      ['About DedaHub', '/about'],
+      ['About us', '/about'],
       ['Student enquiry', '/enquiry'],
     ],
   ],
@@ -98,12 +98,10 @@ export default function Header({ settings }) {
       }}
     >
       <div className="wrap header-row">
-        <TransparentLogo settings={settings} />
         <div className="service-row">
           <a className="phone-link" href={settings.tel}>
             <Phone size={15} />
             <span>{settings.phone}</span>
-            <span className="short-label">Call us</span>
           </a>
           <a className="email-link" href={'mailto:' + settings.email}>
             <Mail size={16} />
@@ -119,6 +117,7 @@ export default function Header({ settings }) {
             Student registration
           </Link>
         </div>
+        <TransparentLogo settings={settings} onClick={close} />
         <nav aria-label="Main navigation" id="main-nav" className={mobile ? 'nav shown' : 'nav'}>
           <Link href="/" aria-current={path === '/' ? 'page' : undefined} onClick={close}>
             Home

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, Search, GraduationCap, Landmark, BookOpen, ChevronDown, Award } from 'lucide-react';
+import { pathwayPreview } from '@/lib/catalogue';
 import { portal } from '@/lib/wordpress';
 import FaqAccordion from '@/components/FaqAccordion';
 import TuitionFinder from '@/components/TuitionFinder';
@@ -22,12 +23,15 @@ export default async function Home() {
   const levels = STUDY_LEVELS.map((l) => ({
     href: '/study-levels/' + l.slug,
     name: l.shortName,
-    count: programmes.filter((p) => p.level === l.slug).length,
+    slug: l.slug,
+    ...pathwayPreview(programmes.filter((p) => p.level === l.slug)),
   }));
   const subjects = COURSES.map((c) => ({
     href: '/courses/' + c.slug,
     name: c.name,
-    count: programmes.filter((p) => p.course === c.slug).length,
+    slug: c.slug,
+    summary: c.summary,
+    ...pathwayPreview(programmes.filter((p) => p.course === c.slug)),
   })).filter((c) => c.count);
   const overview = [
     [Landmark, universities.length, 'Universities', '/universities'],
@@ -138,23 +142,41 @@ export default async function Home() {
       )}
       <Pathways levels={levels} subjects={subjects} />
       {fees.length > 0 && <TuitionFinder rows={fees} hasAwards={scholarships.length > 0} />}
-      <section className="wrap block-space timeline">
-        <div className="section-title">
-          <div>
-            <div className="eyebrow">Application process</div>
-            <h2>How to apply</h2>
-          </div>
+      <section className="wrap block-space application-guide">
+        <div>
+          <div className="eyebrow">Application process</div>
+          <h2>How to apply</h2>
+          <p>
+            From your first shortlist to your first day on campus, use these six steps to plan what comes
+            next.
+          </p>
           <Link className="text-link" href="/application-process">
-            Read the guide <ArrowRight size={18} />
+            Read the full guide <ArrowRight size={18} />
           </Link>
+          <img
+            src="/posters/library-720.webp"
+            srcSet="/posters/library-720.webp 720w, /posters/library-1440.webp 1440w"
+            sizes="(max-width: 800px) 90vw, (max-width: 1340px) 38vw, 490px"
+            width={720}
+            height={405}
+            alt="Two students studying together in a university library"
+            loading="lazy"
+          />
         </div>
         <ol>
-          {steps.map(([title], i) => (
-            <li key={title}>
-              <Link href={'/application-process#step-' + (i + 1)}>
-                <b>0{i + 1}</b>
-                {title}
-              </Link>
+          {steps.map(([title, detail, url, action], i) => (
+            <li key={url}>
+              <details name="admission-step" open={i === 0}>
+                <summary>
+                  <b aria-hidden="true">0{i + 1}</b>
+                  {title}
+                  <ChevronDown size={20} />
+                </summary>
+                <p>{detail}</p>
+                <Link className="text-link" href={url}>
+                  {action} <ArrowRight size={16} />
+                </Link>
+              </details>
             </li>
           ))}
         </ol>

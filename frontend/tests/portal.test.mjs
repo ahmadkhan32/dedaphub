@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { UNIVERSITIES } from '../src/data/portalData.js';
-import { catalogue, verified, allowedUrl } from '../src/lib/catalogue.js';
+import { catalogue, verified, allowedUrl, pathwayPreview } from '../src/lib/catalogue.js';
 import { validateSubmission, countryMatches } from '../src/lib/countries.js';
 import { getCountries, getCountryCallingCode } from 'libphonenumber-js/min';
 
@@ -145,4 +145,28 @@ test('fee revisions are scoped by year, student category, currency and period', 
   const slide = { heading: 'First', poster: 'poster.jpg', video: 'campus.mp4' };
   assert.equal(uniqueAwards([award, award, { ...award, university: 'Two' }]).length, 2);
   assert.equal(uniqueSlides([slide, slide, { ...slide, video: 'graduation.mp4' }]).length, 2);
+});
+
+test('home previews keep programme details paired with the right campus and handle sparse data', () => {
+  const { programmes } = catalogue(UNIVERSITIES);
+  for (const key of ['level', 'course']) {
+    for (const value of new Set(programmes.map((p) => p[key]))) {
+      const matches = programmes.filter((p) => p[key] === value);
+      const { count, examples } = pathwayPreview(matches);
+      assert.equal(count, matches.length);
+      assert.equal(examples.length, Math.min(2, count));
+      assert.equal(new Set(examples.map((p) => p.slug)).size, examples.length);
+      for (const p of examples) {
+        const match = matches.find((m) => m.slug === p.slug);
+        assert.equal(p.universityName, match.universityName);
+        assert.equal(p.name, match.name);
+        assert.equal(p.durationMonths, match.durationMonths);
+      }
+      if (new Set(matches.map((p) => p.universitySlug)).size > 1) {
+        assert.notEqual(examples[0].universityName, examples[1].universityName);
+      }
+    }
+  }
+  assert.equal(pathwayPreview(programmes.slice(0, 1)).examples.length, 1);
+  assert.deepEqual(pathwayPreview([]), { count: 0, examples: [] });
 });
