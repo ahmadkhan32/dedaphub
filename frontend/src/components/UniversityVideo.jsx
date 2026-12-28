@@ -19,6 +19,8 @@ export function usePlayback() {
         !motion.matches && !network?.saveData && !['slow-2g', '2g', '3g'].includes(network?.effectiveType),
       );
     }
+    // Keep the poster visible when the browser cannot track visibility.
+    if (!window.IntersectionObserver) return;
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
       update();
@@ -26,13 +28,15 @@ export function usePlayback() {
     observer.observe(ref.current);
     update();
     document.addEventListener('visibilitychange', update);
-    motion.addEventListener('change', update);
-    network?.addEventListener('change', update);
+    if (motion.addEventListener) motion.addEventListener('change', update);
+    else motion.addListener?.(update);
+    network?.addEventListener?.('change', update);
     return () => {
       observer.disconnect();
       document.removeEventListener('visibilitychange', update);
-      motion.removeEventListener('change', update);
-      network?.removeEventListener('change', update);
+      if (motion.removeEventListener) motion.removeEventListener('change', update);
+      else motion.removeListener?.(update);
+      network?.removeEventListener?.('change', update);
     };
   }, []);
   return {

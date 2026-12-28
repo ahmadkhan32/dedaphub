@@ -1,3 +1,4 @@
+import ReferenceTable from '@/components/ReferenceTable';
 import { portal } from '@/lib/wordpress';
 import Link from 'next/link';
 import { STUDY_LEVELS } from '@/data/portalData';
@@ -60,31 +61,20 @@ export default async function AdmissionRequirementsPage() {
             )}
           </div>
         </section>
-        <div className="overflow-x-auto bg-white border border-[#DFE3EC] rounded-lg">
-          <table className="w-full text-left border-collapse min-w-[700px] text-sm">
-            <thead>
-              <tr className="bg-[#222E68] text-white text-xs uppercase">
-                <th className="py-3 px-4">Study Level</th>
-                <th className="py-3 px-4">Duration</th>
-                <th className="py-3 px-4">Academic Qualification</th>
-                <th className="py-3 px-4">Indicative English level</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#EEF0F4]">
-              {STUDY_LEVELS.map((l) => (
-                <tr key={l.slug}>
-                  <td className="py-3 px-4 font-bold text-[#222E68]">
-                    <Link href={`/study-levels/${l.slug}`} className="hover:underline">
-                      {l.name}
-                    </Link>
-                  </td>
-                  <td className="py-3 px-4 whitespace-nowrap">{l.typicalDuration}</td>
-                  <td className="py-3 px-4">{l.entrySummary}</td>
-                  <td className="py-3 px-4">{l.englishSummary}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="overflow-hidden bg-white border border-[#DFE3EC] rounded-lg">
+          <ReferenceTable
+            label="Qualifications by study level"
+            columns={['Study Level', 'Duration', 'Academic Qualification', 'Indicative English level']}
+            rows={STUDY_LEVELS.map((l) => ({
+              key: l.slug,
+              cells: [
+                <Link href={'/study-levels/' + l.slug} className="hover:underline">{l.name}</Link>,
+                l.typicalDuration,
+                l.entrySummary,
+                l.englishSummary,
+              ],
+            }))}
+          />
         </div>
 
         <div className="bg-white border border-[#DFE3EC] rounded-lg p-6">

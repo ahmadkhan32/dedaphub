@@ -1,3 +1,4 @@
+import ReferenceTable from '@/components/ReferenceTable';
 import { EMGS_FEES_OFFICIAL } from '@/data/portalData';
 import { buildMetadata } from '@/lib/seo';
 
@@ -41,28 +42,22 @@ export default function VisaGuidancePage() {
           </a>
         </div>
 
-        <div className="bg-white border border-[#DFE3EC] rounded-lg p-6 overflow-x-auto">
+        <div className="bg-white border border-[#DFE3EC] rounded-lg p-4 sm:p-6">
           <h2 className="text-xl font-bold text-[#222E68] mb-3">EMGS Statutory Fee Table ({EMGS_FEES_OFFICIAL.academicYear})</h2>
-          <table className="w-full text-left border-collapse text-sm min-w-[600px]">
-            <thead>
-              <tr className="bg-[#222E68] text-white text-xs uppercase">
-                <th className="py-2.5 px-3">Item</th>
-                <th className="py-2.5 px-3">Base (MYR)</th>
-                <th className="py-2.5 px-3">With 8% Tax / Range</th>
-                <th className="py-2.5 px-3">Notes</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#EEF0F4]">
-              {EMGS_FEES_OFFICIAL.items.map((item) => (
-                <tr key={item.item}>
-                  <td className="py-2.5 px-3 font-medium">{item.item}</td>
-                  <td className="py-2.5 px-3">RM {item.baseMyr.toLocaleString()}</td>
-                  <td className="py-2.5 px-3 font-bold text-[#222E68]">RM {item.withTaxMyr.toLocaleString()}</td>
-                  <td className="py-2.5 px-3 text-xs text-[#5A6275]">{item.notes}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <ReferenceTable
+            compact
+            label="EMGS statutory fees"
+            columns={['Item', 'Base (MYR)', 'With 8% Tax / Range', 'Notes']}
+            rows={EMGS_FEES_OFFICIAL.items.map((item) => ({
+              key: item.item,
+              cells: [
+                item.item,
+                'RM ' + item.baseMyr.toLocaleString(),
+                <strong className="text-[#222E68]">RM {item.withTaxMyr.toLocaleString()}</strong>,
+                <span className="text-xs text-[#5A6275]">{item.notes}</span>,
+              ],
+            }))}
+          />
         </div>
       </div>
     </div>

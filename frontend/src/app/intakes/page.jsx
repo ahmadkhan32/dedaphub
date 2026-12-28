@@ -1,3 +1,4 @@
+import ReferenceTable from '@/components/ReferenceTable';
 import { portal } from '@/lib/wordpress';
 import Link from 'next/link';
 
@@ -11,7 +12,7 @@ export const metadata = buildMetadata({
 });
 
 export default async function IntakesPage() {
-  const { universities: UNIVERSITIES, programmes } = await portal();
+  const { universities: UNIVERSITIES } = await portal();
   return (
     <div>
       <section className="bg-[#222E68] text-white py-12 border-b-4 border-b-[#CCA847]">
@@ -23,31 +24,20 @@ export default async function IntakesPage() {
         </div>
       </section>
       <section className="dh-container py-12">
-        <div className="overflow-x-auto bg-white border border-[#DFE3EC] rounded-lg">
-          <table className="w-full text-left border-collapse min-w-[640px] text-sm">
-            <thead>
-              <tr className="bg-[#222E68] text-white text-xs uppercase">
-                <th className="py-3 px-4">University</th>
-                <th className="py-3 px-4">Type</th>
-                <th className="py-3 px-4">City</th>
-                <th className="py-3 px-4">Intake guide</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#EEF0F4]">
-              {UNIVERSITIES.map((u) => (
-                <tr key={u.slug} className="hover:bg-[#F9F9F7]">
-                  <td className="py-3 px-4 font-bold text-[#222E68]">
-                    <Link href={`/university/${u.slug}`} className="hover:underline">
-                      {u.name}
-                    </Link>
-                  </td>
-                  <td className="py-3 px-4 capitalize">{u.type.replace('_', ' ')}</td>
-                  <td className="py-3 px-4">{u.city}</td>
-                  <td className="py-3 px-4">{u.intakes.join(' • ')}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="overflow-hidden bg-white border border-[#DFE3EC] rounded-lg">
+          <ReferenceTable
+            label="Intakes by university"
+            columns={['University', 'Type', 'City', 'Intake guide']}
+            rows={UNIVERSITIES.map((u) => ({
+              key: u.slug,
+              cells: [
+                <Link href={'/universities/' + u.slug} className="hover:underline">{u.name}</Link>,
+                <span className="capitalize">{u.type.replace('_', ' ')}</span>,
+                u.city,
+                u.intakes.join(' • '),
+              ],
+            }))}
+          />
         </div>
       </section>
     </div>

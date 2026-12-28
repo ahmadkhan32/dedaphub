@@ -36,7 +36,7 @@ export default function StudyInMalaysiaPage() {
             <li>Clear EMGS Student Pass system and safe multicultural campuses.</li>
             <li>Low living costs compared with the UK, US, Canada, or Australia.</li>
           </ul>
-          <div className="mt-5 flex gap-3">
+          <div className="mt-5 flex flex-wrap gap-3">
             <Link href="/visa-guidance" className="btn-primary text-xs">EMGS Visa Guide</Link>
             <Link href="/fees" className="btn-outline-navy text-xs">Compare Tuition</Link>
           </div>

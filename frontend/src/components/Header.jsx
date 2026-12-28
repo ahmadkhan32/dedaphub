@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import {
   Menu,
@@ -73,6 +73,7 @@ export default function Header({ settings }) {
   const [open, setOpen] = useState(''),
     [mobile, setMobile] = useState(false);
   const path = usePathname();
+  const menuButton = useRef(null);
   function close() {
     setMobile(false);
     setOpen('');
@@ -84,17 +85,25 @@ export default function Header({ settings }) {
     function outside(e) {
       if (!e.target.closest('.site-header')) close();
     }
+    const desktop = window.matchMedia('(min-width: 1181px)');
+    desktop.addEventListener?.('change', close);
     document.addEventListener('pointerdown', outside);
-    return () => document.removeEventListener('pointerdown', outside);
+    return () => {
+      desktop.removeEventListener?.('change', close);
+      document.removeEventListener('pointerdown', outside);
+    };
   }, []);
   return (
     <header
       className="site-header"
       onKeyDown={(e) => {
-        if (e.key === 'Escape') close();
+        if (e.key !== 'Escape') return;
+        if (mobile) menuButton.current?.focus();
+        else e.target.closest('.nav-item')?.querySelector('button')?.focus();
+        close();
       }}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) close();
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close();
       }}
     >
       <div className="wrap header-row">
@@ -118,6 +127,19 @@ export default function Header({ settings }) {
           </Link>
         </div>
         <TransparentLogo settings={settings} onClick={close} />
+        <button
+          ref={menuButton}
+          className="menu-button"
+          aria-expanded={mobile}
+          aria-label="Navigation menu"
+          aria-controls="main-nav"
+          onClick={() => {
+            setMobile(!mobile);
+            setOpen('');
+          }}
+        >
+          {mobile ? <X /> : <Menu />}
+        </button>
         <nav aria-label="Main navigation" id="main-nav" className={mobile ? 'nav shown' : 'nav'}>
           <Link href="/" aria-current={path === '/' ? 'page' : undefined} onClick={close}>
             Home
@@ -162,18 +184,6 @@ export default function Header({ settings }) {
         <Link className="btn-primary" onClick={close} href="/apply-now">
           Apply Now <ArrowUpRight size={18} />
         </Link>
-        <button
-          className="menu-button"
-          aria-expanded={mobile}
-          aria-label="Navigation menu"
-          aria-controls="main-nav"
-          onClick={() => {
-            setMobile(!mobile);
-            setOpen('');
-          }}
-        >
-          {mobile ? <X /> : <Menu />}
-        </button>
       </div>
     </header>
   );
