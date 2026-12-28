@@ -1,6 +1,6 @@
 # DedaHub deployment and administrator guide
 
-The live Next.js app uses the existing Vercel project with `frontend/` as its root. Its default catalogue covers 15 Malaysian universities and 70 programmes. The searchable country field describes the student’s contact location. It includes the 249 ISO 3166-1 entries plus AC, TA and XK.
+The live Next.js app uses the existing Vercel project with `frontend/` as its root. Its default catalogue covers 15 Malaysian universities and 145 programmes. The searchable country field describes the student’s contact location. It includes the 249 ISO 3166-1 entries plus AC, TA and XK.
 
 ## Connect WordPress on a PHP host
 

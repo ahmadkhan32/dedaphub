@@ -15,7 +15,7 @@ function dh_theme_planner() {
   $programmes[]=array_merge($p,['type'=>$u['type'],'city'=>$u['city'],'universityName'=>$u['name'],'source'=>$p['url']?:$u['website'],'intakes'=>$u['intakes'],'awards'=>array_map(function($a){return ['name'=>$a['name'],'source'=>$a['sourceUrl']];},$u['scholarships']),'href'=>get_permalink($p['id']),'universityHref'=>get_permalink($u['id']),'fees'=>array_values(array_filter($u['fees'],function($f)use($p){return $f['programmeId']===$p['id'];}))]);
  }
  $links=[];foreach(['contact'=>'enquiry','fees'=>'fees','visa'=>'visa-guidance','intakes'=>'intakes','scholarships'=>'scholarships','programmes'=>'programmes','eligibility'=>'eligibility','cost'=>'study-cost','compare'=>'compare','guide'=>'student-guide','tracking'=>'track-application'] as $k=>$v) $links[$k]=home_url('/'.$v.'/');
- return ['countries'=>$d['countries'],'courses'=>array_values($courses),'programmes'=>$programmes,'whatsapp'=>'https://wa.me/'.preg_replace('/[^0-9]/','',dedaphub_get_setting('whatsapp_number','923320809686')),'links'=>$links];
+ return ['countries'=>$d['countries'],'courses'=>array_values($courses),'programmes'=>$programmes,'whatsapp'=>'https://wa.me/'.preg_replace('/[^0-9]/','',dedaphub_get_setting('whatsapp_number','601167988719')),'links'=>$links];
 }
 add_action('wp_enqueue_scripts',function(){
  wp_enqueue_style('dh-student-tools',DEDAPHUB_URI.'/assets/student-tools.css',[],DEDAPHUB_VERSION);
@@ -52,11 +52,21 @@ function dh_theme_form($type) {
  <label>Search country or territory<input type="search" data-country-search placeholder="Search countries"></label>
  <label>Country<select name="country_code" required><?php foreach($countries as $c):?><option value="<?php echo esc_attr($c['iso']); ?>" data-dial="<?php echo esc_attr($c['dial']); ?>" <?php selected($c['iso'],'PK'); ?>><?php echo esc_html($c['name'].' '.$c['dial']); ?></option><?php endforeach;?></select></label>
  <label>Full name<input name="full_name" required maxlength="120" autocomplete="name"></label>
- <label>Phone (optional) · <span data-dial></span><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+ <label>Phone (optional) · <span data-dial>+92</span><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
  <label>Email (optional)<input name="email" type="email" maxlength="254" autocomplete="email"></label>
  <label>Study level<select name="preferred_level"><option value="">Not decided</option><?php foreach(['foundation','diploma','bachelor','masters','phd'] as $l) echo '<option value="'.esc_attr($l).'">'.esc_html(ucfirst($l)).'</option>';?></select></label>
- <label>Preferred programme<input name="preferred_course" maxlength="150"></label>
- <label>Preferred university<input name="preferred_university_name" maxlength="150"></label>
+ <label class="tool-action">Preferred university
+   <select name="preferred_university_name">
+     <option value="">Help me choose</option>
+     <?php foreach(dh_theme_catalogue()['universities'] as $school):
+       $options = array_map(function($p){return [$p['level'], $p['name']];}, $school['programmes']); ?>
+       <option value="<?php echo esc_attr($school['name']); ?>" data-courses="<?php echo esc_attr(wp_json_encode($options)); ?>"><?php echo esc_html($school['name']); ?></option>
+     <?php endforeach; ?>
+   </select>
+ </label>
+ <label class="tool-action" data-course-picker hidden>Programme<select name="programme_choice" disabled></select></label>
+ <label data-course-manual>Course name<input name="preferred_course" maxlength="200" placeholder="Enter a course or subject"></label>
+ <label>Target intake<input name="preferred_intake" maxlength="100" placeholder="Month and year"></label>
  <label class="tool-action">Tell us what you need (qualification, budget, intake or preferred consultation time)<textarea name="message" rows="5" maxlength="2000"></textarea></label>
  <div class="tool-action"><p class="tool-muted">Your information is private and used to respond to your request. Do not upload passports or sensitive documents here. <?php echo dh_theme_link('privacy-policy','Privacy policy'); ?></p><button name="dh_native_submit" value="1" class="tool-primary">Send request</button></div>
  </form>

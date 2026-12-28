@@ -1,37 +1,44 @@
 import Link from 'next/link';
-import { Mail, Phone, MessageCircle } from 'lucide-react';
+import FooterGroup from './FooterGroup';
+import { Mail, Phone } from 'lucide-react';
+import { WhatsAppIcon } from './SocialIcons';
 import TransparentLogo from './TransparentLogo';
+
 const groups = {
   Explore: [
     ['Universities', '/universities'],
     ['Programmes', '/programmes'],
+    ['Compare programmes', '/compare'],
     ['Fields of study', '/courses'],
     ['Study levels', '/study-levels'],
     ['Study in Malaysia', '/study-in-malaysia'],
   ],
   Admissions: [
-    ['Eligibility','/eligibility'],
-    ['Track application','/track-application'],
-    ['How to apply', '/application-process'],
+    ['Check eligibility', '/eligibility'],
     ['Requirements', '/admission-requirements'],
-    ['Study cost calculator','/study-cost'],
-    ['Compare programmes','/compare'],
-    ['Tuition fees', '/fees'],
-    ['Scholarships', '/scholarships'],
+    ['How to apply', '/application-process'],
     ['Intake dates', '/intakes'],
-    ['Visa guidance', '/visa-guidance'],
-  ],
-  Resources: [
-    ['Student guide','/student-guide'],
-    ['Consultation','/consultation'],
-    ['About us', '/about'],
     ['Student registration', '/student-registration'],
+    ['Track application', '/track-application'],
+  ],
+  'Study planning': [
+    ['Tuition fees', '/fees'],
+    ['Cost calculator', '/study-cost'],
+    ['Scholarships', '/scholarships'],
+    ['Visa guidance', '/visa-guidance'],
+    ['Guide for Pakistan', '/study-in-malaysia-from-pakistan'],
+    ['Student articles', '/blog'],
+  ],
+  Support: [
+    ['Student guide', '/student-guide'],
+    ['Consultation', '/consultation'],
     ['Enquiry', '/enquiry'],
-    ['Contact', '/contact'],
-    ['Student guides', '/blog'],
     ['FAQs', '/faq'],
+    ['About us', '/about'],
+    ['Contact', '/contact'],
   ],
 };
+
 export default function Footer({ settings: s }) {
   return (
     <footer className="bottom">
@@ -39,39 +46,32 @@ export default function Footer({ settings: s }) {
         <div className="bottom-grid">
           <div className="footer-contact">
             <TransparentLogo settings={s} footer />
-            <p>Get help choosing a programme and applying to universities in Malaysia.</p>
-            <a href={s.tel}>
-              <Phone size={16} />
-              {s.phone}
-            </a>
-            <a href={'mailto:' + s.email}>
-              <Mail size={16} />
-              {s.email}
-            </a>
-            <a href={s.whatsapp}>
-              <MessageCircle size={16} />
-              Chat on WhatsApp
-            </a>
-            {s.facebook && <a href={s.facebook}>Facebook</a>}
-            {s.instagram && <a href={s.instagram}>Instagram</a>}
+            <div className="footer-channels">
+              <a href={s.tel}><Phone size={16} aria-hidden="true" />{s.phone}</a>
+              <a href={'mailto:' + s.email}><Mail size={16} aria-hidden="true" />{s.email}</a>
+              <a href={s.whatsapp} target="_blank" rel="noreferrer">
+                <WhatsAppIcon className="size-4" />Chat on WhatsApp
+              </a>
+              {(s.facebook || s.instagram) && (
+                <div className="flex gap-4">
+                  {s.facebook && <a href={s.facebook}>Facebook</a>}
+                  {s.instagram && <a href={s.instagram}>Instagram</a>}
+                </div>
+              )}
+            </div>
           </div>
           {Object.entries(groups).map(([group, links]) => (
-            <div key={group}>
-              <h3>{group}</h3>
-              {links.map(([label, href]) => (
-                <Link key={href} href={href}>
-                  {label}
-                </Link>
-              ))}
-            </div>
+            <FooterGroup key={group} title={group}>
+              {links.map(([label, href]) => <Link key={href} prefetch={false} href={href}>{label}</Link>)}
+            </FooterGroup>
           ))}
         </div>
         <div className="legal">
           <span>© {new Date().getFullYear()} Dedap Hub Education Consultancy</span>
-          <Link href="/countries">Countries</Link>
-          <Link href="/privacy-policy">Privacy</Link>
-          <Link href="/terms">Terms</Link>
-          <Link href="/media-credits">Media credits</Link>
+          <Link prefetch={false} href="/countries">Countries</Link>
+          <Link prefetch={false} href="/privacy-policy">Privacy</Link>
+          <Link prefetch={false} href="/terms">Terms</Link>
+          <Link prefetch={false} href="/media-credits">Media credits</Link>
         </div>
       </div>
     </footer>

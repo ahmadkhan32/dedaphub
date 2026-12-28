@@ -33,9 +33,9 @@ add_action('admin_init', 'dedaphub_register_settings');
 function dedaphub_sanitize_settings($input) {
     return array(
         'logo_url'        => esc_url_raw($input['logo_url'] ?? ''),
-        'contact_phone'   => sanitize_text_field($input['contact_phone'] ?? '+92 332 0809686'),
-        'whatsapp_number' => preg_replace('/[^\d]/', '', $input['whatsapp_number'] ?? '923320809686'),
-        'contact_email'   => sanitize_email($input['contact_email'] ?? 'info@dedaphub.com'),
+        'contact_phone'   => sanitize_text_field($input['contact_phone'] ?? '+60 11-6798 8719'),
+        'whatsapp_number' => preg_replace('/[^\d]/', '', $input['whatsapp_number'] ?? '601167988719'),
+        'contact_email'   => sanitize_email($input['contact_email'] ?? 'zulyca@dedaphub.com'),
         'facebook_url'    => esc_url_raw($input['facebook_url'] ?? ''),
         'instagram_url'   => esc_url_raw($input['instagram_url'] ?? ''),
         'github_url'      => esc_url_raw($input['github_url'] ?? 'https://github.com/ahmadkhan32/dedaphub'),
@@ -53,14 +53,14 @@ function dedaphub_render_settings_page() {
     ?>
     <div class="wrap">
       <h1>DedaHub Website & Brand Settings</h1>
-      <p>Manage logo, contact phone, WhatsApp (+92 332 0809686), social URLs (Facebook, Instagram, GitHub), and exact flat brand colors — no gradients.</p>
+      <p>Manage logo, contact phone, WhatsApp (+60 11-6798 8719), social URLs (Facebook, Instagram, GitHub), and exact flat brand colors — no gradients.</p>
       <form method="post" action="options.php">
         <?php settings_fields('dedaphub_settings_group'); ?>
         <table class="form-table">
           <tr><th>Logo Image URL</th><td><input class="regular-text" type="url" id="dh_site_logo" name="dedaphub_settings[logo_url]" value="<?php echo esc_attr($opts['logo_url'] ?? ''); ?>" placeholder="Leave blank for bundled DedaHub logo" /><button type="button" class="button dh-pick" data-field="dh_site_logo" data-type="image">Media Library</button></td></tr>
-          <tr><th>Contact Phone Display</th><td><input class="regular-text" type="text" name="dedaphub_settings[contact_phone]" value="<?php echo esc_attr($opts['contact_phone'] ?? '+92 332 0809686'); ?>" /></td></tr>
-          <tr><th>WhatsApp Number (digits only)</th><td><input class="regular-text" type="text" name="dedaphub_settings[whatsapp_number]" value="<?php echo esc_attr($opts['whatsapp_number'] ?? '923320809686'); ?>" /></td></tr>
-          <tr><th>Public Email</th><td><input class="regular-text" type="email" name="dedaphub_settings[contact_email]" value="<?php echo esc_attr($opts['contact_email'] ?? 'info@dedaphub.com'); ?>" /></td></tr>
+          <tr><th>Contact Phone Display</th><td><input class="regular-text" type="text" name="dedaphub_settings[contact_phone]" value="<?php echo esc_attr($opts['contact_phone'] ?? '+60 11-6798 8719'); ?>" /></td></tr>
+          <tr><th>WhatsApp Number (digits only)</th><td><input class="regular-text" type="text" name="dedaphub_settings[whatsapp_number]" value="<?php echo esc_attr($opts['whatsapp_number'] ?? '601167988719'); ?>" /></td></tr>
+          <tr><th>Public Email</th><td><input class="regular-text" type="email" name="dedaphub_settings[contact_email]" value="<?php echo esc_attr($opts['contact_email'] ?? 'zulyca@dedaphub.com'); ?>" /></td></tr>
           <tr><th>Facebook Page URL</th><td><input class="regular-text" type="url" name="dedaphub_settings[facebook_url]" value="<?php echo esc_attr($opts['facebook_url'] ?? ''); ?>" placeholder="https://facebook.com/yourpage" /></td></tr>
           <tr><th>Instagram Profile URL</th><td><input class="regular-text" type="url" name="dedaphub_settings[instagram_url]" value="<?php echo esc_attr($opts['instagram_url'] ?? ''); ?>" placeholder="https://instagram.com/yourprofile" /></td></tr>
           <tr><th>GitHub Repository URL</th><td><input class="regular-text" type="url" name="dedaphub_settings[github_url]" value="<?php echo esc_attr($opts['github_url'] ?? 'https://github.com/ahmadkhan32/dedaphub'); ?>" /></td></tr>

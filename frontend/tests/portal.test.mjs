@@ -35,7 +35,7 @@ test('all four request types accept both contact fields blank and derive trusted
   }
 });
 test('optional phone and email are validated independently', () => {
-  assert.equal(check({ phone: '0332 0809686' }).data.phone, '+923320809686');
+  assert.equal(check({ country_code: 'MY', phone: '011-6798 8719' }).data.phone, '+601167988719');
   assert.equal(check({ country_code: 'IE', phone: '+353 87 123 4567' }).data.phone, '+353871234567');
   assert.equal(check({ email: 'student@example.org' }).data.email, 'student@example.org');
   for (const input of [
@@ -51,7 +51,7 @@ test('optional phone and email are validated independently', () => {
 test('tuition is programme scoped with explicit sources, dates and years', () => {
   const { universities, programmes, fees } = catalogue(UNIVERSITIES);
   assert.equal(universities.length, 15);
-  assert.equal(new Set(programmes.map((p) => p.slug)).size, 70);
+  assert.equal(new Set(programmes.map((p) => p.slug)).size, 145);
   assert.equal(fees.length, 17);
   for (const u of universities) {
     assert.ok(u.programmes.some((p) => p.url && p.entry));
@@ -97,7 +97,7 @@ test('re-imports share programme and institution identities without losing disti
   const { programmes, universities, fees } = catalogue([...UNIVERSITIES, ...structuredClone(UNIVERSITIES)]);
   assert.deepEqual(
     [universities.length, programmes.length, fees.length, feeGroups(fees).length],
-    [15, 70, 17, 11],
+    [15, 145, 17, 11],
   );
   assert.equal(feeGroups(fees).filter((g) => g.amounts.length === 2).length, 6);
   const [u] = UNIVERSITIES;
@@ -169,4 +169,18 @@ test('home previews keep programme details paired with the right campus and hand
   }
   assert.equal(pathwayPreview(programmes.slice(0, 1)).examples.length, 1);
   assert.deepEqual(pathwayPreview([]), { count: 0, examples: [] });
+});
+
+test('every university has a distinct choice of courses and identical titles in the CMS seed', () => {
+  const seed = JSON.parse(readFileSync('../wordpress/wp-content/plugins/dedaphub-university-manager/includes/starter.json'));
+  for (const uni of UNIVERSITIES) {
+    const names = new Set(uni.programmes.map(p => p.name.toLowerCase().trim()));
+    assert.equal(names.size, uni.programmes.length);
+    assert.ok(names.size >= 8, uni.name);
+    assert.deepEqual(seed.universities.find(u => u.slug === uni.slug).programmes, uni.programmes);
+    for (const p of uni.programmes.filter(p => !p.durationMonths)) {
+      assert.match(p.url, /^https:\/\//);
+      assert.ok(!uni.fees.some(f => f.programme === p.name));
+    }
+  }
 });

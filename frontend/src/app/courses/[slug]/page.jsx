@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function CourseDetailPage({ params }) {
-  const { universities: UNIVERSITIES, programmes } = await portal();
+  const { universities: UNIVERSITIES, settings } = await portal();
   const { slug } = await params;
   const course = COURSES.find((x) => x.slug === slug);
   if (!course) notFound();
@@ -55,7 +55,7 @@ export default async function CourseDetailPage({ params }) {
                 <p className="text-sm text-[#5A6275] mt-1">
                   {uni.name} ({uni.city})
                 </p>
-                <p className="text-xs text-[#5A6275] mt-1">Duration: {prog.durationMonths} months</p>
+                {prog.durationMonths > 0 && <p className="text-xs text-[#5A6275] mt-1">Duration: {prog.durationMonths} months</p>}
                 <Link href={`/programmes/${prog.slug}`} className="btn-outline-navy mt-4 text-xs w-full">
                   View programme
                 </Link>
@@ -66,7 +66,7 @@ export default async function CourseDetailPage({ params }) {
           <div className="bg-white border border-[#DFE3EC] rounded-lg p-8">
             <p className="text-sm text-[#22283A]">
               Multiple public and private Malaysian universities offer {course.name}. Contact DedaHub on
-              WhatsApp (+92 332 0809686) for a custom shortlist and current fee sheet.
+              <a className="underline" href={settings.whatsapp}>WhatsApp ({settings.phone})</a> for a custom shortlist and current fee sheet.
             </p>
           </div>
         )}

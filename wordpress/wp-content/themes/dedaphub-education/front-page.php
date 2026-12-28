@@ -8,7 +8,7 @@ $unis = get_posts(array('post_type' => 'university', 'posts_per_page' => 6, 'pos
     <p>Compare Foundation, Diploma, Bachelor's (BS), Master's, and PhD programmes across Malaysian public research universities, private institutions, and international branch campuses.</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
       <a class="dh-btn dh-btn-gold" href="<?php echo esc_url(home_url('/universities/')); ?>">Explore Universities</a>
-      <a class="dh-btn dh-btn-outline" style="border-color:#FFFFFF;color:#FFFFFF;" href="https://wa.me/<?php echo esc_attr(dedaphub_get_setting('whatsapp_number', '923320809686')); ?>" target="_blank" rel="noopener noreferrer">Free WhatsApp Counselling</a>
+      <a class="dh-btn dh-btn-outline" style="border-color:#FFFFFF;color:#FFFFFF;" href="https://wa.me/<?php echo esc_attr(dedaphub_get_setting('whatsapp_number', '601167988719')); ?>" target="_blank" rel="noopener noreferrer">Free WhatsApp Counselling</a>
     </div>
   </div>
 </section>

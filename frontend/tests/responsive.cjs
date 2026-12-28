@@ -77,3 +77,42 @@ for (const engine of ['chromium', 'firefox', 'webkit']) {
     await check();
   });
 }
+
+test('university courses, custom draft and compact footer', async (t) => {
+  const browser = await playwright.chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport:{width:390, height:844}, reducedMotion:'reduce'});
+  await page.goto(base + '/enquiry');
+  const uni = page.locator('select[name=preferred_university_name]');
+  const course = page.locator('.student-form select').filter({has:page.locator('option[value=__other__]')});
+  let count = 0;
+  for (let index = 1; index < await uni.locator('option').count(); index++) {
+    await uni.selectOption({index});
+    const names = await course.locator('optgroup option').allTextContents();
+    assert.ok(names.length >= 8);
+    assert.equal(new Set(names).size, names.length);
+    count += names.length;
+  }
+  assert.equal(count, 145);
+  await uni.selectOption('Universiti Putra Malaysia');
+  await course.selectOption('Bachelor of Software Engineering with Honours');
+  await page.selectOption('[name=preferred_level]', 'masters');
+  assert.equal(await course.inputValue(), '');
+  await course.selectOption('__other__');
+  await page.fill('[name=full_name]', 'Draft preview');
+  const custom = page.locator('input[name=preferred_course]');
+  assert.equal(await custom.evaluate(field => field.checkValidity()), false);
+  await custom.fill('Robotics & Control');
+  await page.getByRole('button',{name:'Prepare WhatsApp draft'}).click();
+  const draft = new URL(await page.locator('.student-form a[href^="https://wa.me/"]').getAttribute('href'));
+  assert.equal(draft.pathname, '/601167988719');
+  assert.match(draft.searchParams.get('text'), /Programme: Robotics & Control/);
+  await page.locator('.bottom').scrollIntoViewIfNeeded();
+  await page.locator('.chat').waitFor({state:'hidden'});
+  const explore = page.getByRole('button',{name:'Explore', exact:true});
+  await explore.click();
+  assert.ok(await page.locator('.bottom a[href="/universities"]').isVisible());
+  await page.setViewportSize({width:1440,height:900});
+  await explore.waitFor({state:'detached'});
+  assert.equal(await page.locator('.bottom nav a:visible').count(),24);
+});

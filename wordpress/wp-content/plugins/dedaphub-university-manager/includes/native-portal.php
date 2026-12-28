@@ -13,6 +13,28 @@ function dh_native_submission() {
         $data[$key]=$key==='message'?sanitize_textarea_field($value):sanitize_text_field($value);
     }
     if (strlen($data['full_name'])>480 || strlen($data['email'])>254) return new WP_Error('invalid','Check your name and email.');
+    // The browser offers courses from the selected institution. Recheck the pair
+    // before saving and never store the internal Other marker as a course name.
+    if (isset($posted['programme_choice'])) {
+        if (!is_string($posted['programme_choice'])) return new WP_Error('course','Check your programme.');
+        $choice=sanitize_text_field($posted['programme_choice']);
+        if ($choice==='__other__') {
+            if (trim($data['preferred_course'])==='') return new WP_Error('course','Enter your course name.');
+        } elseif ($choice!=='') {
+            $matched=false;
+            foreach (dh_catalogue()['universities'] as $u) {
+                if ($u['name']!==$data['preferred_university_name']) continue;
+                foreach ($u['programmes'] as $p) {
+                    if ($p['name']!==$choice || ($data['preferred_level'] && $p['level']!==$data['preferred_level'])) continue;
+                    $data['preferred_course']=$p['name'];
+                    $data['preferred_level']=$p['level'];
+                    $matched=true;
+                    break 2;
+                }
+            }
+            if (!$matched) return new WP_Error('course','Choose a programme from this university or enter your own course.');
+        } else $data['preferred_course']='';
+    }
     $country=dh_countries()[$data['country_code']]??null;
     if (!$country) return new WP_Error('invalid','Select a country.');
     $phone=preg_replace('/[\s().-]/','',$data['phone']);

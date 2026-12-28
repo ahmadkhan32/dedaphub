@@ -50,6 +50,41 @@
           "level": "phd",
           "course": "computer-science-it",
           "durationMonths": 36
+        },
+        {
+          "name": "Bachelor of Computer Science (Software Engineering)",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://study.um.edu.my/faculty-of-computer-science",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Computer Science (Computer System and Network)",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://study.um.edu.my/faculty-of-computer-science",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Computer Science (Multimedia Computing)",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://study.um.edu.my/faculty-of-computer-science",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Computer Science (Data Science)",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://study.um.edu.my/faculty-of-computer-science",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Computer Science (Information System)",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://study.um.edu.my/faculty-of-computer-science",
+          "durationMonths": null
         }
       ],
       "fees": [
@@ -142,6 +177,34 @@
           "level": "phd",
           "course": "business-management",
           "durationMonths": 36
+        },
+        {
+          "name": "Bachelor of Computer Science with Honours",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://www.ukm.my/studyukm/computer-science-bachelors-hons/",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Information Technology with Honours",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://www.ukm.my/studyukm/information-technology-bachelors-hons/",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Civil Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://www.ukm.my/studyukm/civil-engineering-bachelors-hons/",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Mechanical Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://www.ukm.my/studyukm/mechanical-engineering-bachelors-hons/",
+          "durationMonths": null
         }
       ],
       "fees": []
@@ -191,6 +254,41 @@
           "level": "phd",
           "course": "medicine-health-sciences",
           "durationMonths": 36
+        },
+        {
+          "name": "Bachelor of Computer Science (Multimedia Computing) with Honours",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://upm.edu.my/admission/programmes/undergraduate-75800",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Computer Science (Computer Network) with Honours",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://upm.edu.my/admission/programmes/undergraduate-75800",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Software Engineering with Honours",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://fsktm.upm.edu.my/upload/dokumen/20260128092450Brochure_Undergraduate_Programme_%281%29.pdf#page=2",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Civil Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://eng.upm.edu.my/academic/undergraduate/bachelor_program_admission_requirements-2288",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Mechanical and Manufacturing Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://eng.upm.edu.my/academic/undergraduate/bachelor_program_admission_requirements-2288",
+          "durationMonths": null
         }
       ],
       "fees": []
@@ -241,6 +339,34 @@
           "level": "phd",
           "course": "medicine-health-sciences",
           "durationMonths": 36
+        },
+        {
+          "name": "Bachelor in Software Engineering with Honours",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://admission.usm.my/index.php/course-ug/us6481001-sarjana-muda-sains-komputer-kepujian-upu",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Accounting with Honours",
+          "course": "accounting-finance",
+          "level": "bachelor",
+          "url": "https://admission.usm.my/index.php/course-ug/us6344001-sarjana-muda-perakaunan-kepujian-upu",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor in Computer Science (Intelligent Computing) with Honours",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://admission.usm.my/index.php/course-ug-international/bachelor-of-computer-science-intelligent-computing-with-honours",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Management with Honours",
+          "course": "business-management",
+          "level": "bachelor",
+          "url": "https://admission.usm.my/index.php/course-ug-international/0020-bachelor-of-management-with-honours",
+          "durationMonths": null
         }
       ],
       "fees": []
@@ -290,6 +416,34 @@
           "level": "phd",
           "course": "engineering",
           "durationMonths": 36
+        },
+        {
+          "name": "Bachelor of Civil Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://admission.utm.my/wp-content/uploads/sites/461/2026/10/UG-PROGRAMME-FEB-2027-INTAKE-LATEST.pdf#page=3",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Chemical Process Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://admission.utm.my/wp-content/uploads/sites/461/2026/10/UG-PROGRAMME-FEB-2027-INTAKE-LATEST.pdf#page=3",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Mechanical Precision Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://admission.utm.my/wp-content/uploads/sites/461/2026/10/UG-PROGRAMME-FEB-2027-INTAKE-LATEST.pdf#page=3",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Electronic Systems Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://admission.utm.my/wp-content/uploads/sites/461/2026/10/UG-PROGRAMME-FEB-2027-INTAKE-LATEST.pdf#page=3",
+          "durationMonths": null
         }
       ],
       "fees": []
@@ -339,6 +493,41 @@
           "level": "phd",
           "course": "accounting-finance",
           "durationMonths": 36
+        },
+        {
+          "name": "Bachelor of Technology Management with Honours",
+          "course": "business-management",
+          "level": "bachelor",
+          "url": "https://www.uum.edu.my/admissions/application-guidelines/undergraduate-local/local",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Operations Management with Honours",
+          "course": "business-management",
+          "level": "bachelor",
+          "url": "https://www.uum.edu.my/admissions/application-guidelines/undergraduate-local/local",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Public Management with Honours",
+          "course": "business-management",
+          "level": "bachelor",
+          "url": "https://www.uum.edu.my/admissions/application-guidelines/undergraduate-local/local",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Science with Honours (Information Technology)",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://www.uum.edu.my/admissions/application-guidelines/undergraduate-local/local",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Tourism Management with Honours",
+          "course": "hospitality-tourism",
+          "level": "bachelor",
+          "url": "https://www.uum.edu.my/admissions/application-guidelines/undergraduate-local/local",
+          "durationMonths": null
         }
       ],
       "fees": []
@@ -394,6 +583,41 @@
           "level": "phd",
           "course": "computer-science-it",
           "durationMonths": 36
+        },
+        {
+          "name": "BSc (Hons) in Software Engineering",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://new.apu.edu.my/our-courses",
+          "durationMonths": null
+        },
+        {
+          "name": "BSc (Hons) in Computer Science",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://new.apu.edu.my/our-courses",
+          "durationMonths": null
+        },
+        {
+          "name": "BSc (Hons) in Computer Science (Data Analytics)",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://new.apu.edu.my/our-courses",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Computer Science (Hons) (Artificial Intelligence)",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://new.apu.edu.my/our-courses",
+          "durationMonths": null
+        },
+        {
+          "name": "BSc (Hons) in Computer Science (Quantum Computing)",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://new.apu.edu.my/our-courses",
+          "durationMonths": null
         }
       ],
       "fees": [
@@ -478,6 +702,41 @@
           "level": "phd",
           "course": "hospitality-tourism",
           "durationMonths": 36
+        },
+        {
+          "name": "Bachelor of Computer Science (Honours)",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://university.taylors.edu.my/en/study/explore-all-programmes.html?level-of-study=undergraduate",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Software Engineering (Honours)",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://university.taylors.edu.my/en/study/explore-all-programmes.html?level-of-study=undergraduate",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Information Technology (Honours)",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://university.taylors.edu.my/en/study/explore-all-programmes.html?level-of-study=undergraduate",
+          "durationMonths": null
+        },
+        {
+          "name": "Master in Applied Computing (Coursework)",
+          "course": "computer-science-it",
+          "level": "masters",
+          "url": "https://university.taylors.edu.my/en/study/explore-all-programmes.html",
+          "durationMonths": null
+        },
+        {
+          "name": "Master of Computer Science",
+          "course": "computer-science-it",
+          "level": "masters",
+          "url": "https://university.taylors.edu.my/en/study/explore-all-programmes.html",
+          "durationMonths": null
         }
       ],
       "fees": []
@@ -532,6 +791,48 @@
           "level": "phd",
           "course": "business-management",
           "durationMonths": 36
+        },
+        {
+          "name": "BSc (Honours) in Computer Science",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://sunwayuniversity.edu.my/faculty-of-engineering-and-technology/courses/bachelor-of-science-honours-computer-science",
+          "durationMonths": null
+        },
+        {
+          "name": "BSc (Honours) in Artificial Intelligence",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://sunwayuniversity.edu.my/sunway-university-lancaster-university/programmes",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Software Engineering (Hons)",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://sunwayuniversity.edu.my/sunway-university-lancaster-university/programmes",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Information Systems (Honours) (Data Analytics)",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://sunwayuniversity.edu.my/sunway-university-lancaster-university/programmes",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Mechanical Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://sunwayuniversity.edu.my/sunway-university-lancaster-university/programmes",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Chemical Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://sunwayuniversity.edu.my/sunway-university-lancaster-university/programmes",
+          "durationMonths": null
         }
       ],
       "fees": []
@@ -589,6 +890,48 @@
           "level": "phd",
           "course": "engineering",
           "durationMonths": 36
+        },
+        {
+          "name": "Bachelor of Mechatronics Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://www.ucsiuniversity.edu.my/undergraduate/english-language",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Mechanical Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://www.ucsiuniversity.edu.my/undergraduate/english-language",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Electrical and Electronics Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://www.ucsiuniversity.edu.my/undergraduate/english-language",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Computer Engineering (Artificial Intelligence) with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://www.ucsiuniversity.edu.my/undergraduate/english-language",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Civil Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://www.ucsiuniversity.edu.my/undergraduate/english-language",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Petroleum Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://www.ucsiuniversity.edu.my/undergraduate/english-language",
+          "durationMonths": null
         }
       ],
       "fees": []
@@ -645,6 +988,48 @@
           "level": "phd",
           "course": "engineering",
           "durationMonths": 36
+        },
+        {
+          "name": "Bachelor in Accounting (Honours)",
+          "course": "accounting-finance",
+          "level": "bachelor",
+          "url": "https://www.mmu.edu.my/pogrammes-all/undergraduate-all/degree/",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor in Finance (Honours)",
+          "course": "accounting-finance",
+          "level": "bachelor",
+          "url": "https://www.mmu.edu.my/pogrammes-all/undergraduate-all/degree/",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor in Business Management (Honours)",
+          "course": "business-management",
+          "level": "bachelor",
+          "url": "https://www.mmu.edu.my/pogrammes-all/undergraduate-all/degree/",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor in Marketing (Honours)",
+          "course": "business-management",
+          "level": "bachelor",
+          "url": "https://www.mmu.edu.my/pogrammes-all/undergraduate-all/degree/",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor in Digital Enterprise Management (Honours)",
+          "course": "business-management",
+          "level": "bachelor",
+          "url": "https://www.mmu.edu.my/pogrammes-all/undergraduate-all/degree/",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Science (Honours) in Applied Artificial Intelligence",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://www.mmu.edu.my/pogrammes-all/undergraduate-all/degree/",
+          "durationMonths": null
         }
       ],
       "fees": []
@@ -704,6 +1089,41 @@
           "level": "phd",
           "course": "business-management",
           "durationMonths": 36
+        },
+        {
+          "name": "Bachelor of Computer Science (Honours)",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://www.segi.edu.my/bachelor-of-computer-science-hons-1/",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Mechanical Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://university.segi.edu.my/course/bachelor-of-mechanical-engineering-hons/",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Civil Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://www.segi.edu.my/brochures/Engineering.pdf#page=12",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Electrical and Electronics Engineering with Honours",
+          "course": "engineering",
+          "level": "bachelor",
+          "url": "https://www.segi.edu.my/brochures/Engineering.pdf#page=12",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Accounting and Finance (Honours)",
+          "course": "accounting-finance",
+          "level": "bachelor",
+          "url": "https://www.segi.edu.my/wp-content/uploads/2024/08/Bachelor-of-Accounting-and-Finance-Honours.pdf",
+          "durationMonths": null
         }
       ],
       "fees": []
@@ -759,6 +1179,34 @@
           "level": "phd",
           "course": "engineering",
           "durationMonths": 36
+        },
+        {
+          "name": "Bachelor of Applied Data Science",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://www.monash.edu.my/science/courses/undergraduate/courses",
+          "durationMonths": 36
+        },
+        {
+          "name": "Bachelor of Medical Bioscience",
+          "course": "medicine-health-sciences",
+          "level": "bachelor",
+          "url": "https://www.monash.edu.my/science/courses/undergraduate/courses",
+          "durationMonths": 36
+        },
+        {
+          "name": "Bachelor of Pharmaceutical Science",
+          "course": "medicine-health-sciences",
+          "level": "bachelor",
+          "url": "https://www.monash.edu.my/study/undergraduate/pharmacy/bachelor-of-pharmaceutical-science",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Pharmacy (Honours)",
+          "course": "medicine-health-sciences",
+          "level": "bachelor",
+          "url": "https://www.monash.edu.my/study/undergraduate/pharmacy/bachelor-pharmacy",
+          "durationMonths": null
         }
       ],
       "fees": [
@@ -899,6 +1347,48 @@
           "level": "phd",
           "course": "law-social-sciences",
           "durationMonths": 36
+        },
+        {
+          "name": "BSc (Hons) Computer Science with Artificial Intelligence",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://www.nottingham.edu.my/Study/Undergraduate-courses/Find-an-undergraduate-course/Find-a-course.aspx",
+          "durationMonths": null
+        },
+        {
+          "name": "BSc (Hons) Mathematics and Data Science",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://www.nottingham.edu.my/Study/Undergraduate-courses/Find-an-undergraduate-course/Find-a-course.aspx",
+          "durationMonths": null
+        },
+        {
+          "name": "BSc (Hons) Biomedical Science",
+          "course": "medicine-health-sciences",
+          "level": "bachelor",
+          "url": "https://www.nottingham.edu.my/Study/Undergraduate-courses/Find-an-undergraduate-course/Find-a-course.aspx",
+          "durationMonths": null
+        },
+        {
+          "name": "BSc (Hons) Nutrition",
+          "course": "medicine-health-sciences",
+          "level": "bachelor",
+          "url": "https://www.nottingham.edu.my/Study/Undergraduate-courses/Find-an-undergraduate-course/Find-a-course.aspx",
+          "durationMonths": null
+        },
+        {
+          "name": "BPharm (Hons) Pharmacy",
+          "course": "medicine-health-sciences",
+          "level": "bachelor",
+          "url": "https://www.nottingham.edu.my/Study/Undergraduate-courses/Find-an-undergraduate-course/Find-a-course.aspx",
+          "durationMonths": null
+        },
+        {
+          "name": "BSc (Hons) Psychology",
+          "course": "medicine-health-sciences",
+          "level": "bachelor",
+          "url": "https://www.nottingham.edu.my/Study/Undergraduate-courses/Find-an-undergraduate-course/Find-a-course.aspx",
+          "durationMonths": null
         }
       ],
       "fees": []
@@ -954,6 +1444,41 @@
           "level": "phd",
           "course": "engineering",
           "durationMonths": 36
+        },
+        {
+          "name": "BSc (Hons) Computing Science",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://www.hw.ac.uk/malaysia/study/undergraduate/computing-science",
+          "durationMonths": null
+        },
+        {
+          "name": "BSc (Hons) Information Systems with Data Analytics",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://www.hw.ac.uk/malaysia/study/undergraduate/information-systems-with-data-analytics",
+          "durationMonths": null
+        },
+        {
+          "name": "BSc (Hons) Statistical Data Science",
+          "course": "computer-science-it",
+          "level": "bachelor",
+          "url": "https://www.hw.ac.uk/malaysia/study/undergraduate/statistical-data-science",
+          "durationMonths": null
+        },
+        {
+          "name": "Bachelor of Business Administration (Hons)",
+          "course": "business-management",
+          "level": "bachelor",
+          "url": "https://www.hw.ac.uk/malaysia/study/undergraduate/bachelor-business-administration-hons",
+          "durationMonths": null
+        },
+        {
+          "name": "BSc (Hons) Finance with Data Analytics",
+          "course": "accounting-finance",
+          "level": "bachelor",
+          "url": "https://www.hw.ac.uk/malaysia/study/undergraduate/finance-with-data-analytics",
+          "durationMonths": null
         }
       ],
       "fees": [

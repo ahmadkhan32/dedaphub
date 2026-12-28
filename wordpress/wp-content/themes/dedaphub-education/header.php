@@ -7,9 +7,9 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open();
-$phone = dedaphub_get_setting('contact_phone', '+92 332 0809686');
-$wa    = dedaphub_get_setting('whatsapp_number', '923320809686');
-$email = dedaphub_get_setting('contact_email', 'info@dedaphub.com');
+$phone = dedaphub_get_setting('contact_phone', '+60 11-6798 8719');
+$wa    = dedaphub_get_setting('whatsapp_number', '601167988719');
+$email = dedaphub_get_setting('contact_email', 'zulyca@dedaphub.com');
 $fb    = dedaphub_get_setting('facebook_url', '');
 $ig    = dedaphub_get_setting('instagram_url', '');
 $gh    = dedaphub_get_setting('github_url', 'https://github.com/ahmadkhan32/dedaphub');
@@ -34,7 +34,8 @@ $logo  = dedaphub_get_setting('logo_url', DEDAPHUB_URI . '/assets/images/dedaphu
 <header class="dh-header">
   <div class="dh-container dh-header-inner">
     <a class="dh-brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="<?php bloginfo('name'); ?>">
-      <img src="<?php echo esc_url($logo); ?>" alt="DedaHub Education Consultancy Logo" />
+      <img src="<?php echo esc_url($logo); ?>" alt="Dedap Hub" />
+      <?php if (!dedaphub_get_setting('logo_url')): ?><span>Education consultancy</span><?php endif; ?>
     </a>
 
     <button class="dh-mobile-toggle" type="button" id="dhMobileToggle" aria-expanded="false" aria-controls="dhPrimaryNav">

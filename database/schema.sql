@@ -78,7 +78,8 @@ create table if not exists public.programmes (
   slug text not null,
   faculty text,
   study_mode text not null default 'full_time' check (study_mode in ('full_time', 'part_time', 'research', 'coursework', 'mixed_mode')),
-  duration_months integer not null,
+  duration_months integer,
+  source_url text,
   credit_hours integer,
   description text,
   is_published boolean not null default true,
@@ -86,6 +87,10 @@ create table if not exists public.programmes (
   updated_at timestamptz not null default now(),
   unique (university_id, slug)
 );
+
+-- Allow a published programme title and official source before duration is confirmed.
+alter table public.programmes alter column duration_months drop not null;
+alter table public.programmes add column if not exists source_url text;
 
 -- 6. Fee Sources (audit trail for official fee schedules & publication dates)
 create table if not exists public.fee_sources (

@@ -1,11 +1,13 @@
 'use client';
-import { useState, useId, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { validateSubmission } from '@/lib/countries';
 import CountrySelect from './CountrySelect';
 import PhoneInput from './PhoneInput';
 import { levelName } from '@/lib/catalogue';
 
+const OTHER = '__other__';
+const levels = ['foundation', 'diploma', 'bachelor', 'masters', 'phd'];
 const titles = {
   application: 'Application request',
   counselling: 'Student enquiry',
@@ -26,10 +28,13 @@ export default function ContactForm({
     [level, setLevel] = useState(defaultLevel),
     [course, setCourse] = useState(defaultCourse);
   const attempt = useRef(null),
-    pending = useRef(false),
-    suggestions = useId();
+    pending = useRef(false);
   const programmes = options.find((u) => u.name === university)?.programmes || [];
-  const courses = [...new Set(programmes.filter((p) => !level || p.level === level).map((p) => p.name))];
+  const groups = levels.filter((key) => !level || level === key).map((key) => ({
+    level: key,
+    names: [...new Set(programmes.filter((p) => p.level === key).map((p) => p.name))].sort(),
+  })).filter((group) => group.names.length);
+  const custom = course === OTHER;
   const [country, setCountry] = useState(() => countries.find((c) => c.iso === 'PK') || countries[0]);
   const [error, setError] = useState(''),
     [sending, setSending] = useState(false),
@@ -40,6 +45,15 @@ export default function ContactForm({
     if (pending.current) return;
     const formData = new FormData(e.currentTarget);
     if (formData.get('website')) return;
+    if (custom && !formData.get('preferred_course')?.trim()) {
+      setError('Enter the name of the programme you want to study.');
+      e.currentTarget.elements.namedItem('preferred_course')?.focus();
+      return;
+    }
+    if (!level && course && !custom) {
+      const chosen = programmes.filter((p) => p.name === course);
+      if (chosen.length === 1) formData.set('preferred_level', chosen[0].level);
+    }
     const { data, error } = validateSubmission(
       { ...Object.fromEntries(formData), country_code: country.iso, enquiry_type: defaultType },
       countries,
@@ -82,8 +96,8 @@ export default function ContactForm({
         data.country + ' (' + country.iso + ')',
         data.phone,
         data.email,
-        data.preferred_university_name,
-        data.preferred_course,
+        data.preferred_university_name && 'University: ' + data.preferred_university_name,
+        data.preferred_course && 'Programme: ' + data.preferred_course,
         levelName(data.preferred_level),
         defaultType !== 'contact' && data.student_category + ' student',
         data.preferred_intake,
@@ -154,7 +168,7 @@ export default function ContactForm({
               }}
             >
               <option value="">Undecided</option>
-              {['foundation', 'diploma', 'bachelor', 'masters', 'phd'].map((key) => (
+              {levels.map((key) => (
                 <option key={key} value={key}>
                   {levelName(key)}
                 </option>
@@ -174,7 +188,7 @@ export default function ContactForm({
               name="preferred_university_name"
               value={university}
               onChange={(e) => {
-                if (programmes.some((p) => p.name === course)) setCourse('');
+                if (!custom) setCourse('');
                 setUniversity(e.target.value);
               }}
             >
@@ -184,30 +198,31 @@ export default function ContactForm({
               ))}
             </select>
           </label>
-          <label>
+          <label className="span">
             Programme
-            <input
-              name="preferred_course"
+            <select
+              name={custom ? 'programme_choice' : 'preferred_course'}
               value={course}
-              list={courses.length ? suggestions : undefined}
-              onChange={(e) => {
-                const value = e.target.value;
-                setCourse(value);
-                const selected = programmes.filter((p) => p.name === value);
-                if (selected.length === 1) setLevel(selected[0].level);
-              }}
-              maxLength={200}
-              placeholder={courses.length ? 'Choose or type a course' : 'Subject or degree'}
-            />
-            {courses.length > 0 && (
-              <datalist id={suggestions}>
-                {courses.map((name) => (
-                  <option key={name} value={name} />
-                ))}
-              </datalist>
-            )}
+              onChange={(e) => setCourse(e.target.value)}
+            >
+              <option value="">{!university ? 'Choose a university or enter your own course' :
+                groups.length ? 'Select a programme' : 'No listed courses at this level'}</option>
+              {groups.map((group) => (
+                <optgroup key={group.level} label={levelName(group.level)}>
+                  {group.names.map((name) => <option key={name} value={name}>{name}</option>)}
+                </optgroup>
+              ))}
+              <option value={OTHER}>Other — enter my own course</option>
+            </select>
           </label>
-          <label>
+          {custom && (
+            <label>
+              Your course name *
+              <input name="preferred_course" required maxLength={200} pattern=".*\S.*"
+                placeholder="Enter a course or subject" />
+            </label>
+          )}
+          <label className={custom ? '' : 'span'}>
             Target intake
             <input name="preferred_intake" maxLength={100} placeholder="Month and year" />
           </label>

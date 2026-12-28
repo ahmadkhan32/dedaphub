@@ -1,17 +1,22 @@
 import {admissions} from './admissions.js';
 import { publishedFees } from './fees.js';
 
+import { additionalProgrammes } from './additionalProgrammes.js';
+
+const phoneDisplay = process.env.NEXT_PUBLIC_CONTACT_PHONE || '+60 11-6798 8719';
+const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '601167988719').replace(/[^0-9]/g, '');
+
 export const SITE_CONFIG = {
   brandName: 'DedaHub',
   brandFull: 'DedaHub Education Consultancy',
   tagline:
     'Trusted Malaysia University Admission & Fee Portal covering Public, Private, and International Branch Campuses from Foundation to PhD.',
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://dedaphub.vercel.app',
-  contactPhoneDisplay: process.env.NEXT_PUBLIC_CONTACT_PHONE || '+92 332 0809686',
-  contactPhoneHref: 'tel:+923320809686',
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923320809686',
-  whatsappUrl: 'https://wa.me/923320809686',
-  email: 'info@dedaphub.com',
+  contactPhoneDisplay: phoneDisplay,
+  contactPhoneHref: 'tel:+' + phoneDisplay.replace(/[^0-9]/g, ''),
+  whatsappNumber,
+  whatsappUrl: 'https://wa.me/' + whatsappNumber,
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'zulyca@dedaphub.com',
   facebookUrl: process.env.NEXT_PUBLIC_FACEBOOK_URL || '',
   instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL || '',
   githubUrl: process.env.NEXT_PUBLIC_GITHUB_URL || 'https://github.com/ahmadkhan32/dedaphub',
@@ -514,7 +519,7 @@ const CATALOGUE = [
 
 export const UNIVERSITIES = CATALOGUE.map(university=>({
   ...university,
-  programmes:university.programmes.map(p=>{
+  programmes:[...university.programmes, ...(additionalProgrammes[university.slug] || [])].map(p=>{
     const guide=admissions[university.slug];
     return p.name===guide?.programme ? {...p,entry:guide.detail,url:guide.url} : p;
   }),
@@ -656,7 +661,7 @@ export const BLOG_POSTS = [
     content: [
       'Students completing O-Levels, SPM, or Matriculation (SSC) typically choose between a 1-year Foundation pathway (fast track directly into Year 1 of a Bachelor’s degree) or a 2–2.5 year Diploma (industry-oriented qualification that often grants credit exemptions into Year 2).',
       'High school graduates with A-Levels, STPM, IB, or HSSC/FSc enter directly into 3- to 4-year Bachelor’s (BS/Honours) degrees, while Medicine and Dentistry run 5 years. Graduates holding a recognised Bachelor’s can progress to 1–2 year Master’s degrees (Coursework, Mixed-Mode, or Research), and Master’s holders can pursue 3-year supervised PhD doctorates.',
-      'If you are unsure which level matches your transcript and budget, message DedaHub on WhatsApp (+92 332 0809686) for a personalized academic assessment.'
+      'If you are unsure which level matches your transcript and budget, message DedaHub on WhatsApp (' + phoneDisplay + ') for a personalized academic assessment.'
     ]
   }
 ];

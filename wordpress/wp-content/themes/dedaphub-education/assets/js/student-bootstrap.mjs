@@ -4,7 +4,7 @@ for(const node of document.querySelectorAll('.dh-student-tool')){
   catch{node.querySelector('.student-tool').textContent='Please reload or contact a counsellor.';}
 }
 for(const form of document.querySelectorAll('.dh-native-form')){
-  const country=form.querySelector('[name=country_code]'), search=form.querySelector('[data-country-search]'),dial=form.querySelector('[data-dial]');
+  const country=form.querySelector('[name=country_code]'), search=form.querySelector('[data-country-search]'),dial=form.querySelector('span[data-dial]');
   const options=Array.from(country.options).map(o=>o.cloneNode(true));
   const update=()=>{dial.textContent=country.selectedOptions[0]?.dataset.dial||'International phone';};
   country.addEventListener('change',update);
